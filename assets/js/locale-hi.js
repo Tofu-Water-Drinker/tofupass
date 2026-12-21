@@ -8,14 +8,13 @@ window.tofupassLocale = {
     "number": "Number",
     "symbol": "Symbol",
     "capitalPrefix": "बड़ा अक्षर",
-    "angryMascotPhrase": "...",
+    "angryMascotPhrase": "एक और आज़माएँ!",
     "passwordCopied": "पासवर्ड कॉपी हो गया.",
+    "previousCopied": "पिछला पासवर्ड कॉपी हो गया।",
     "copyFailed": "कॉपी नहीं हो सका। पासवर्ड चुनकर हाथ से कॉपी करें.",
     "passwordGenerated": "नया पासवर्ड जनरेट हुआ."
   },
   "numberNames": {"0": "शून्य", "1": "एक", "2": "दो", "3": "तीन", "4": "चार", "5": "पाँच", "6": "छह", "7": "सात", "8": "आठ", "9": "नौ"},
   "symbolNames": {"!": "विस्मयादिबोधक चिह्न", "@": "ऐट", "#": "हैश", "$": "डॉलर चिह्न", "?": "प्रश्न चिह्न", "*": "तारांकन"},
-  "mascotPhrases": [
-    "कॉपी हो गया"
-  ]
+  "mascotPhrases": ["मिसो को यह पसंद है!"]
 };

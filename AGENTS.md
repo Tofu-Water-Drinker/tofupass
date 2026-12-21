@@ -45,7 +45,7 @@ Putting the toggle as a standalone sibling breaks `justify-between` (it ends up 
 ### Clipboard
 `navigator.clipboard.writeText()` silently fails on HTTP or restricted mobile contexts. Any new copy-to-clipboard code must include a `textarea + document.execCommand('copy')` fallback, as in the shared `assets/js/clipboard.js` helper.
 
-The English generators use the public sample with a warning in Eleventy serve mode when the private file is missing. Never substitute the sample in production builds.
+The English generators use the public sample with a warning in Eleventy serve mode when the private file is missing. Never substitute the sample in production builds. Use `NODE_ENV=production npm run build` for deployment to enforce the private file check.
 
 ## Web generator
 

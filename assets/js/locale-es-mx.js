@@ -10,6 +10,7 @@ window.tofupassLocale = {
     "capitalPrefix": "mayúscula",
     "angryMascotPhrase": "Perdón, intentaré darte una contraseña que sí te guste.",
     "passwordCopied": "Contraseña copiada.",
+    "previousCopied": "Se copió la contraseña anterior.",
     "copyFailed": "No se pudo copiar. Selecciona la contraseña y cópiala manualmente.",
     "passwordGenerated": "Nueva contraseña generada."
   },

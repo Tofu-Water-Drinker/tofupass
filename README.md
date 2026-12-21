@@ -34,7 +34,8 @@ Requires Node.js 18+.
 ```bash
 npm install
 npm start      # dev server with live-reload at http://localhost:8080
-npm run build  # production build -> _site/
+npm run build  # local static build -> _site/
+NODE_ENV=production npm run build  # deployment build, requires private English lists
 npm run clean  # remove _site/
 ```
 
@@ -70,7 +71,7 @@ npm run clean  # remove _site/
 
 ## A note on the word lists
 
-The curated word lists used on the production site are **intentionally kept private** to keep password outputs less predictable. They are not distributed with this repo. When the private file is missing, `npm start` shows a warning and uses `assets/js/wordlists.sample.js` for local previews. Never use the sample output as credentials. Production builds expect `assets/js/wordlists.js` and do not fall back to the sample.
+The curated word lists used on the production site are **intentionally kept private** to keep password outputs less predictable. They are not distributed with this repo. When the private file is missing, `npm start` shows a warning and uses `assets/js/wordlists.sample.js` for local previews. Never use the sample output as credentials. Static builds never fall back to the sample. Set `NODE_ENV=production` for deployment so the build fails if `assets/js/wordlists.js` is missing. A local static build without that file warns and leaves both English generators unavailable.
 
 The current private English production list has 848 adjective entries and 3,344 noun entries, with 3,991 unique words across both pools. The public API and translated generators use separately maintained word lists, so do not reuse the English browser-generator count for those surfaces unless they are regenerated too.
 

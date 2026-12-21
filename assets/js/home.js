@@ -4,6 +4,7 @@
   const text = Object.assign(
     {
       passwordCopied: 'Password copied.',
+      previousCopied: 'Previous password copied.',
       copyFailed: 'Copy failed. Select the password and copy it manually.',
       passwordGenerated: 'New password generated.',
       capitalPrefix: 'capital',
@@ -364,14 +365,16 @@
   let reactionTimer;
   const note = document.querySelector('.privacy-note');
   const privacy = note.lastChild.textContent;
+  function resetReaction() {
+    clearTimeout(reactionTimer);
+    note.lastChild.textContent = privacy;
+    $('create').classList.remove('alert-miso');
+  }
   function reaction(message, angry = false) {
     clearTimeout(reactionTimer);
     note.lastChild.textContent = message;
     $('create').classList.toggle('alert-miso', angry);
-    reactionTimer = setTimeout(() => {
-      note.lastChild.textContent = privacy;
-      $('create').classList.remove('alert-miso');
-    }, 2600);
+    reactionTimer = setTimeout(resetReaction, 2600);
   }
   function generate(event) {
     clearTimeout(resetTimer);
@@ -424,6 +427,8 @@
   }
   copyButton.onclick = async () => {
     const attempt = ++copyAttempt;
+    const source = current;
+    resetReaction();
     clearTimeout(resetTimer);
     $('status').textContent = $('feedback').textContent = '';
     for (const effect of $('create').querySelector('.mascot').getAnimations({ subtree: true })) {
@@ -435,11 +440,23 @@
     if (repeat && !reduced.matches) void copyButton.offsetWidth;
     let copied = false;
     try {
-      copied = await copyToClipboard(current.password, () => attempt === copyAttempt);
+      copied = await copyToClipboard(source.password, () => attempt === copyAttempt);
     } catch {}
-    if (attempt !== copyAttempt) return;
+    if (attempt !== copyAttempt) {
+      // The browser can finish an already requested write after regeneration.
+      if (copied && current && source.password !== current.password) {
+        if ($('create').classList.contains('celebrate')) {
+          clearTimeout(resetTimer);
+          buttonText(copyLabel);
+        }
+        reaction(text.previousCopied);
+        $('status').textContent = text.previousCopied;
+      }
+      return;
+    }
     if (document.activeElement === document.body) copyButton.focus({ preventScroll: true });
     if (copied) {
+      resetReaction();
       buttonText(copyButton.dataset.copied, true);
       if (mascotPhrases.length && getSecureRandomInt(10) === 0)
         reaction(mascotPhrases[getSecureRandomInt(mascotPhrases.length)]);

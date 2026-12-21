@@ -1,7 +1,17 @@
+const fs = require("node:fs");
+
 module.exports = function (eleventyConfig) {
+  const hasWords = () => fs.existsSync("assets/js/wordlists.js");
+  eleventyConfig.on("eleventy.before", () => {
+    if (process.env.ELEVENTY_RUN_MODE !== "build" || hasWords()) return;
+    const message = "Missing assets/js/wordlists.js. The English generators will not work. Do not deploy this build.";
+    if (process.env.NODE_ENV === "production") throw new Error(message);
+    console.warn(message);
+  });
+
   // A local preview may use the public stub. Production always requests the real list.
   eleventyConfig.addGlobalData("useSampleWords", () =>
-    process.env.ELEVENTY_RUN_MODE === "serve" && !require("node:fs").existsSync("assets/js/wordlists.js")
+    process.env.ELEVENTY_RUN_MODE === "serve" && !hasWords()
   );
   eleventyConfig.addPassthroughCopy("assets");
   eleventyConfig.addPassthroughCopy("cheater");

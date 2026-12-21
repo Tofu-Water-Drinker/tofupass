@@ -56,7 +56,7 @@ lang: zh-CN
             <div id="quizPanel" class="quiz-panel" hidden>
               <p id="quizScenario" class="quiz-scenario"></p>
               <h3 id="quizQuestion" class="quiz-question"></h3>
-              <div id="quizOptions" class="quiz-options" role="list"></div>
+              <div id="quizOptions" class="quiz-options" role="group" aria-labelledby="quizQuestion"></div>
               <div id="quizFeedback" class="quiz-feedback" aria-live="polite" hidden></div>
 
               <div class="quiz-actions">
@@ -102,7 +102,7 @@ lang: zh-CN
           <article id="certificatePrintable" class="certificate-printable" aria-label="可打印完成证书">
             <div class="certificate-border">
               <img width="512" height="512" src="/tofu.webp" alt="" class="certificate-mascot" aria-hidden="true" />
-              <p class="certificate-kicker">豆腐塑料安全教程</p>
+              <p class="certificate-kicker">TofuPass 安全课程</p>
               <h3>完成证书</h3>
               <p class="certificate-awarded">获奖者</p>
               <p id="certificateStudentName" class="certificate-name">学生姓名</p>

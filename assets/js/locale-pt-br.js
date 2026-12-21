@@ -10,8 +10,23 @@ window.tofupassLocale = {
     "capitalPrefix": "maiúscula",
     "angryMascotPhrase": "Desculpa, vou tentar criar uma senha que você goste de verdade.",
     "passwordCopied": "Senha copiada.",
+    "previousCopied": "A senha anterior foi copiada.",
     "copyFailed": "Não foi possível copiar. Selecione a senha e copie manualmente.",
     "passwordGenerated": "Nova senha gerada."
+  },
+  "letterNames": {
+    "ç": "c cedilha",
+    "ã": "a com til",
+    "í": "i com acento agudo",
+    "á": "a com acento agudo",
+    "é": "e com acento agudo",
+    "ê": "e com circunflexo",
+    "ô": "o com circunflexo",
+    "ú": "u com acento agudo",
+    "ó": "o com acento agudo",
+    "â": "a com circunflexo",
+    "ü": "u com trema",
+    "õ": "o com til"
   },
   "kidAlphabet": {
     "a": "árvore",

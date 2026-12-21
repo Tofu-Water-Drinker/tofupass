@@ -1239,7 +1239,7 @@ const nouns = [
   "lantern",
   "riegel",
   "leinsamen",
-  "l347vom20122013s1",
+  "abendrot",
   "objektiv",
   "schreiben",
   "hebel",

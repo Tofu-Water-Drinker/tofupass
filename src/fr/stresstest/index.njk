@@ -1,6 +1,6 @@
 ---
 layout: base.njk
-title: Testeur de stress - TofuPass
+title: Test de mot de passe - TofuPass
 pageKey: stresstest
 extraCss:
 - /assets/css/stresstest.css
@@ -14,20 +14,21 @@ lang: fr
 
   <!-- CONTENT -->
   <main id="main-content" class="relative z-10 pt-28 pb-20 px-4">
-    <div class="max-w-xl mx-auto">
+    <div class="stress-stage mx-auto">
 
       <!-- Header -->
-      <div class="text-center mb-10">
-        <h1 class="text-4xl sm:text-5xl font-black mb-4 text-[#4A3728] dark:text-[#F0E6D8]"><span class="gradient-text">Stress</span> Testeur</h1>
-        <p class="text-[#8B7355] dark:text-[#B8A890] text-base max-w-sm mx-auto">Combien de temps ça prendrait un ordinateur pour casser votre mot de passe ? Et a-t-elle déjà fui ?</p>
+      <div class="stress-intro">
+        <img width="128" height="128" src="/alert.webp" class="mascot-glow" alt="" />
+        <h1 class="text-4xl sm:text-5xl font-black mb-4 text-primary">Test de <span class="gradient-text">mot de passe</span></h1>
+        <p class="text-secondary text-base max-w-sm mx-auto">Combien de temps ça prendrait un ordinateur pour casser votre mot de passe ? Et a-t-elle déjà fui ?</p>
       </div>
 
       <!-- MAIN CARD -->
-      <div class="main-card glass rounded-3xl p-6 sm:p-8 mb-6">
+      <div class="main-card paper">
 
         <!-- Password Input -->
         <div class="mb-6">
-          <label for="password" class="block text-xs font-bold text-[#8B7355] dark:text-[#B8A890] uppercase tracking-widest mb-2">Votre mot de passe</label>
+          <label for="password" class="block text-xs font-bold text-secondary uppercase tracking-widest mb-2">Votre mot de passe</label>
           <input
             id="password"
             type="password"
@@ -42,18 +43,24 @@ lang: fr
           <p id="passwordHelp" class="stress-helper">Analyse dans votre navigateur. TofuPass ne reçoit pas ce mot de passe.</p>
           <div class="flex items-center justify-between mt-2">
             <button type="button" onclick="toggleVisibility()" id="visBtn" aria-pressed="false" aria-controls="password"
-              class="text-xs text-[#8B7355]/50 dark:text-[#B8A890]/50 hover:text-[#4A3728] dark:hover:text-[#F0E6D8] transition-colors flex items-center gap-1">
-              <span id="visIcon" aria-hidden="true">👁</span> <span id="visText">Afficher</span>
+              class="text-xs text-secondary transition-colors flex items-center gap-1">
+              <span class="inline-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                  <path class="eye-slash" d="M3 3 21 21"/>
+                </svg>
+              </span> <span id="visText">Afficher</span>
             </button>
-            <div id="char-count" class="text-xs text-[#8B7355]/40 dark:text-[#B8A890]/40" aria-live="polite" aria-atomic="true"></div>
+            <div id="char-count" class="text-xs text-secondary" aria-live="polite" aria-atomic="true"></div>
           </div>
         </div>
 
         <!-- Strength Meter -->
         <div class="mb-6">
           <div class="flex items-center justify-between mb-2">
-            <span id="strengthText" class="text-xs font-bold text-[#8B7355] dark:text-[#B8A890] uppercase tracking-widest">Résistance</span>
-            <span id="strength-label" class="strength-label text-[#8B7355]/50 dark:text-[#B8A890]/50 bg-[#6BBF59]/5 dark:bg-[#7DD668]/10">Attendre</span>
+            <span id="strengthText" class="text-xs font-bold text-secondary uppercase tracking-widest">Résistance</span>
+            <span id="strength-label" class="strength-label text-secondary bg-[#6BBF59]/5 dark:bg-[#7DD668]/10">Attendre</span>
           </div>
           <div class="meter-track" role="meter" aria-labelledby="strengthText" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="En attente">
             <div id="meter-fill"></div>
@@ -63,11 +70,11 @@ lang: fr
         <!-- Hardware Select -->
         <div class="mb-6">
           <div class="flex items-center gap-2 mb-2">
-            <label class="text-xs font-bold text-[#8B7355] dark:text-[#B8A890] uppercase tracking-widest" for="hardware">Matériel d'attaque</label>
+            <label class="text-xs font-bold text-secondary uppercase tracking-widest" for="hardware">Matériel d'attaque</label>
             <div class="tooltip-wrap">
               <button type="button" class="tooltip-toggle" aria-expanded="false" aria-controls="hardwareHelp" aria-label="Ouvrir l’explication du matériel d’attaque">?</button>
               <div id="hardwareHelp" class="tooltip-content" hidden>
-                <strong class="text-[#4A3728] dark:text-[#F0E6D8]">Vitesse d'attaque</strong> représente combien de mots de passe par seconde le matériel peut faire. Les GPU modernes peuvent tester des milliards de hachages par seconde sur des bases de données hors ligne.
+                <strong class="text-primary">Vitesse d'attaque</strong> représente combien de mots de passe par seconde le matériel peut faire. Les GPU modernes peuvent tester des milliards de hachages par seconde sur des bases de données hors ligne.
               </div>
             </div>
           </div>
@@ -80,10 +87,10 @@ lang: fr
         </div>
 
         <!-- Time Display -->
-        <div class="mb-6 text-center py-6 border-y-2 border-[#6BBF59]/8 dark:border-[#7DD668]/12">
-          <div class="text-xs font-bold text-[#8B7355]/50 dark:text-[#B8A890]/50 uppercase tracking-widest mb-3">Durée estimée de la fissure</div>
+        <div class="perforated text-center">
+          <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-3">Durée estimée de la fissure</div>
           <div id="time-display">Pas encore</div>
-          <div id="scanning-text" class="text-xs text-[#8B7355]/40 dark:text-[#B8A890]/40 mt-2 h-4"></div>
+          <div id="scanning-text" class="text-xs text-secondary mt-2 h-4"></div>
         </div>
 
         <!-- Breach Alert -->
@@ -91,9 +98,9 @@ lang: fr
           <div class="flex items-start gap-3">
             <div class="text-2xl">🚨</div>
             <div>
-              <div class="font-bold text-[#FF7A7A] text-sm mb-1">Trouvé dans Breaches de données</div>
-              <p id="breach-text" class="text-[#4A3728]/70 dark:text-[#F0E6D8]/70 text-sm leading-relaxed"></p>
-              <p class="text-[#8B7355]/50 dark:text-[#B8A890]/50 text-xs mt-2">Arrêtez d'utiliser ce mot de passe immédiatement. Générez une nouvelle.</p>
+              <div class="font-bold text-berry text-sm mb-1">Mot de passe compromis</div>
+              <p id="breach-text" class="text-primary text-sm leading-relaxed"></p>
+              <p class="text-secondary text-xs mt-2">Changez ce mot de passe sur tous les comptes où vous l’avez utilisé. Choisissez-en un différent pour chaque compte.</p>
             </div>
           </div>
         </div>
@@ -101,37 +108,37 @@ lang: fr
       </div>
 
       <!-- How it works / Privacy note -->
-      <div class="glass rounded-2xl p-5 mb-6">
+      <div class="stress-privacy">
         <div class="flex items-start gap-3">
           <div class="text-xl mt-0.5">
             <div class="tooltip-wrap">
-              <button type="button" class="tooltip-toggle tooltip-key" aria-expanded="false" aria-controls="breachHelp" aria-label="Ouvrir l’explication de la vérification des fuites">🔑</button>
-              <div id="breachHelp" class="tooltip-content" style="left: 0; transform: none;" hidden>
-                <strong class="text-[#4A3728] dark:text-[#F0E6D8]">k-Anonymité</strong>: Seuls les 5 premiers caractères du hachage SHA-1 de votre mot de passe sont envoyés à Have I Been Pwned. Le hachage complet et votre mot de passe réel ne quittent jamais votre appareil. L'API retourne tous les hashes avec ce préfixe, et la correspondance est faite localement.
+              <button type="button" class="tooltip-toggle tooltip-key" aria-expanded="false" aria-controls="breachHelp" aria-label="Ouvrir l’explication de la vérification des fuites"><span class="inline-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6q0 5 8 9 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></span></button>
+              <div id="breachHelp" class="tooltip-content" hidden>
+                Grâce au k-anonymat, Have I Been Pwned renvoie les empreintes qui commencent par ces caractères. Votre navigateur les compare sur votre appareil.
               </div>
             </div>
           </div>
           <div>
-            <div class="font-semibold text-[#4A3728] dark:text-[#F0E6D8] text-sm mb-1">Vérification des fuites respectueuse de la vie privée</div>
-            <p class="text-[#8B7355] dark:text-[#B8A890] text-xs leading-relaxed">Utilisations de détection de rupture <strong class="text-[#4A3728] dark:text-[#F0E6D8]">k-Anonymité</strong> Par l'intermédiaire d'Ave I Been Pwned. Votre mot de passe n'est jamais transmis. Seul un préfixe de hachage à 5 caractères est envoyé. Déplacez l'icône clé pour en savoir plus.</p>
+            <div class="font-semibold text-primary text-sm mb-1">Vérification confidentielle des fuites</div>
+            <p class="text-secondary text-xs leading-relaxed">Votre navigateur transmet à Have I Been Pwned uniquement les 5 premiers caractères de l’empreinte SHA-1. Le mot de passe et son empreinte complète restent sur votre appareil.</p>
           </div>
         </div>
       </div>
       <div id="stressStatus" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
       <!-- Stats Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div class="stress-stats">
         <div class="stat-box">
-          <div class="text-lg font-black text-[#4A3728] dark:text-[#F0E6D8]" id="stat-length">0</div>
-          <div class="text-xs text-[#8B7355]/60 dark:text-[#B8A890]/60 mt-1">Personnages</div>
+          <div class="text-lg font-black text-primary" id="stat-length">0</div>
+          <div class="text-xs text-secondary mt-1">Caractères</div>
         </div>
         <div class="stat-box">
-          <div class="text-lg font-black text-[#4A3728] dark:text-[#F0E6D8]" id="stat-pool">0</div>
-          <div class="text-xs text-[#8B7355]/60 dark:text-[#B8A890]/60 mt-1">Taille de la piscine</div>
+          <div class="text-lg font-black text-primary" id="stat-pool">0</div>
+          <div class="text-xs text-secondary mt-1">Caractères possibles</div>
         </div>
         <div class="stat-box">
-          <div class="text-lg font-black text-[#4A3728] dark:text-[#F0E6D8]" id="stat-entropy">0</div>
-          <div class="text-xs text-[#8B7355]/60 dark:text-[#B8A890]/60 mt-1">Morceaux d'entropie</div>
+          <div class="text-lg font-black text-primary" id="stat-entropy">0</div>
+          <div class="text-xs text-secondary mt-1">Bits d’entropie</div>
         </div>
       </div>
 

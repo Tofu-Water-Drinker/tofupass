@@ -21,8 +21,8 @@ lang: hi
           <img width="500" height="500" src="/excited.webp" alt="" class="student-test-mascot" aria-hidden="true" />
           <p class="student-test-kicker">सुरक्षा प्रशिक्षण</p>
           <h1 id="studentTestTitle">छात्र सुरक्षा ट्यूटोरियल</h1>
-          <p class="student-test-lede">पासवर्ड, फ़िशिंग, दो-फैक्टर कोड, साझा कंप्यूटर, रिकवरी और क्या करना है जब कोई खाता असुरक्षित महसूस करता है, तो क्या करना है।</p>
-          <p class="student-test-facts">6 quizzes · 85% to pass · कोई जमा परिणाम नहीं</p>
+          <p class="student-test-lede">जानें कि कैसे सुरक्षित पासवर्ड चुनें, फ़िशिंग पहचानें, सत्यापन कोड संभालें और साझा कंप्यूटर पर अपना खाता सुरक्षित रखें।</p>
+          <p class="student-test-facts">6 क्विज़ · पास होने के लिए 85% अंक · नतीजे कहीं भेजे नहीं जाते</p>
         </div>
 
         <section class="student-quiz-shell" aria-labelledby="quizTitle">
@@ -57,7 +57,7 @@ lang: hi
             <div id="quizPanel" class="quiz-panel" hidden>
               <p id="quizScenario" class="quiz-scenario"></p>
               <h3 id="quizQuestion" class="quiz-question"></h3>
-              <div id="quizOptions" class="quiz-options" role="list"></div>
+              <div id="quizOptions" class="quiz-options" role="group" aria-labelledby="quizQuestion"></div>
               <div id="quizFeedback" class="quiz-feedback" aria-live="polite" hidden></div>
 
               <div class="quiz-actions">
@@ -122,7 +122,7 @@ lang: hi
     <section class="student-training-strip" aria-labelledby="trainingTitle">
       <div class="student-test-wrap training-grid">
         <div>
-          <p class="student-test-kicker student-test-kicker-blue">क्या quizzes कवर</p>
+          <p class="student-test-kicker student-test-kicker-blue">क्विज़ के विषय</p>
           <h2 id="trainingTitle">दोहराने के लायक छह आदतें।</h2>
         </div>
         <div class="training-points">

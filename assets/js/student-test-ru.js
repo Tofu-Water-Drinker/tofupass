@@ -1,14 +1,14 @@
 window.tofupassStudentTestLocale = {
   "dateLocale": "ru",
   "text": {
-    "passedSummary": "Пройденный (пройденный)",
-    "progress": "{текущее} {тотальное}",
+    "passedSummary": "Пройдено {passed} из {total}",
+    "progress": "{current} из {total}",
     "notTaken": "Не принимать",
     "passInstruction": "Справиться с {needed} из {total} правильно.",
     "startQuiz": "Начать игру",
     "retakeQuiz": "Скачать Quiz",
     "moduleKickerOf": "{kicker} of {total}",
-    "questionTitle": "{титул}: Вопрос {число}",
+    "questionTitle": "{title}, вопрос {number}",
     "next": "Следующий",
     "seeScore": "Смотреть Score",
     "correctPrefix": "Правильно.",
@@ -19,11 +19,11 @@ window.tofupassStudentTestLocale = {
     "retakeMessage": "Этот тест требует 85% или выше. Просмотрите пропущенные предметы, а затем повторите их.",
     "gotIt": "Понял.",
     "review": "Обзор",
-    "yourAnswer": "Ответ: (ответ)",
-    "bestAnswer": "Лучший ответ: (ответ)",
+    "yourAnswer": "Вы ответили «{answer}»",
+    "bestAnswer": "Лучший ответ — «{answer}»",
     "studentName": "Студенческая фамилия",
     "unlocked": "Разблокирован",
-    "passedBadge": "{пройденный} / {полный} пройденный",
+    "passedBadge": "Пройдено {passed} из {total}",
     "overallGrade": "Общий класс: {grade}%",
     "overallGradeBlank": "Общий класс: -",
     "date": "Дата: {date}",
@@ -35,7 +35,7 @@ window.tofupassStudentTestLocale = {
       "id": "password-basics",
       "title": "Основы паролей",
       "shortTitle": "Основы",
-      "kicker": "Кризис 1",
+      "kicker": "Тест 1",
       "description": "Выберите более сильные пароли, понимая длину, случайность и очевидные шаблоны.",
       "questions": [
         {
@@ -128,7 +128,7 @@ window.tofupassStudentTestLocale = {
       "id": "reuse-managers",
       "title": "Повторное использование и менеджеры",
       "shortTitle": "использовать",
-      "kicker": "Купить 2",
+      "kicker": "Тест 2",
       "description": "Узнайте, почему каждая учетная запись нуждается в своем собственном пароле и как менеджеры паролей помогают.",
       "questions": [
         {
@@ -221,7 +221,7 @@ window.tofupassStudentTestLocale = {
       "id": "phishing",
       "title": "Фишинг и ссылки",
       "shortTitle": "фишинг",
-      "kicker": "Купить 3",
+      "kicker": "Тест 3",
       "description": "Практика выявления срочных сообщений, поддельных страниц входа и подозрительных ссылок.",
       "questions": [
         {
@@ -314,7 +314,7 @@ window.tofupassStudentTestLocale = {
       "id": "mfa-recovery",
       "title": "MFA и восстановление",
       "shortTitle": "МИД",
-      "kicker": "Купить 4",
+      "kicker": "Тест 4",
       "description": "Защита кодов проверки, push-подсказок, кодов резервного копирования и опций восстановления.",
       "questions": [
         {
@@ -407,7 +407,7 @@ window.tofupassStudentTestLocale = {
       "id": "shared-devices",
       "title": "Общие устройства",
       "shortTitle": "устройства",
-      "kicker": "5-я серия",
+      "kicker": "Тест 5",
       "description": "Будьте безопаснее на компьютерах класса, заимствованных устройствах, общедоступном Wi-Fi и общих браузерах.",
       "questions": [
         {
@@ -500,7 +500,7 @@ window.tofupassStudentTestLocale = {
       "id": "incident-response",
       "title": "Когда дела идут не так",
       "shortTitle": "Ответ",
-      "kicker": "6-я серия",
+      "kicker": "Тест 6",
       "description": "Знайте, когда нужно изменить пароль, сообщите о подозрительной активности и обратитесь за помощью.",
       "questions": [
         {

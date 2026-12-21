@@ -1,6 +1,6 @@
 ---
 layout: base.njk
-title: ストレステスター - TofuPass
+title: パスワードの強度チェック - TofuPass
 pageKey: stresstest
 extraCss:
 - /assets/css/stresstest.css
@@ -14,20 +14,21 @@ lang: ja
 
   <!-- CONTENT -->
   <main id="main-content" class="relative z-10 pt-28 pb-20 px-4">
-    <div class="max-w-xl mx-auto">
+    <div class="stress-stage mx-auto">
 
       <!-- Header -->
-      <div class="text-center mb-10">
-        <h1 class="text-4xl sm:text-5xl font-black mb-4 text-[#4A3728] dark:text-[#F0E6D8]"><span class="gradient-text">ストレス</span> テスター</h1>
-        <p class="text-[#8B7355] dark:text-[#B8A890] text-base max-w-sm mx-auto">コンピュータがパスワードをクラックするのにどれくらいの時間がかかりますか? 既に漏れてしまいましたか?</p>
+      <div class="stress-intro">
+        <img width="128" height="128" src="/alert.webp" class="mascot-glow" alt="" />
+        <h1 class="text-4xl sm:text-5xl font-black mb-4 text-primary"><span class="gradient-text">パスワード</span>の強度チェック</h1>
+        <p class="text-secondary text-base max-w-sm mx-auto">コンピュータがパスワードをクラックするのにどれくらいの時間がかかりますか? 既に漏れてしまいましたか?</p>
       </div>
 
       <!-- MAIN CARD -->
-      <div class="main-card glass rounded-3xl p-6 sm:p-8 mb-6">
+      <div class="main-card paper">
 
         <!-- Password Input -->
         <div class="mb-6">
-          <label for="password" class="block text-xs font-bold text-[#8B7355] dark:text-[#B8A890] uppercase tracking-widest mb-2">パスワード</label>
+          <label for="password" class="block text-xs font-bold text-secondary uppercase tracking-widest mb-2">パスワード</label>
           <input
             id="password"
             type="password"
@@ -42,18 +43,24 @@ lang: ja
           <p id="passwordHelp" class="stress-helper">このブラウザ内で解析されます。TofuPass がこのパスワードを受け取ることはありません。</p>
           <div class="flex items-center justify-between mt-2">
             <button type="button" onclick="toggleVisibility()" id="visBtn" aria-pressed="false" aria-controls="password"
-              class="text-xs text-[#8B7355]/50 dark:text-[#B8A890]/50 hover:text-[#4A3728] dark:hover:text-[#F0E6D8] transition-colors flex items-center gap-1">
-              <span id="visIcon" aria-hidden="true">👁</span> <span id="visText">表示</span>
+              class="text-xs text-secondary transition-colors flex items-center gap-1">
+              <span class="inline-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                  <path class="eye-slash" d="M3 3 21 21"/>
+                </svg>
+              </span> <span id="visText">表示</span>
             </button>
-            <div id="char-count" class="text-xs text-[#8B7355]/40 dark:text-[#B8A890]/40" aria-live="polite" aria-atomic="true"></div>
+            <div id="char-count" class="text-xs text-secondary" aria-live="polite" aria-atomic="true"></div>
           </div>
         </div>
 
         <!-- Strength Meter -->
         <div class="mb-6">
           <div class="flex items-center justify-between mb-2">
-            <span id="strengthText" class="text-xs font-bold text-[#8B7355] dark:text-[#B8A890] uppercase tracking-widest">強み</span>
-            <span id="strength-label" class="strength-label text-[#8B7355]/50 dark:text-[#B8A890]/50 bg-[#6BBF59]/5 dark:bg-[#7DD668]/10">待ち合わせ</span>
+            <span id="strengthText" class="text-xs font-bold text-secondary uppercase tracking-widest">強み</span>
+            <span id="strength-label" class="strength-label text-secondary bg-[#6BBF59]/5 dark:bg-[#7DD668]/10">待ち合わせ</span>
           </div>
           <div class="meter-track" role="meter" aria-labelledby="strengthText" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="待機中">
             <div id="meter-fill"></div>
@@ -63,11 +70,11 @@ lang: ja
         <!-- Hardware Select -->
         <div class="mb-6">
           <div class="flex items-center gap-2 mb-2">
-            <label class="text-xs font-bold text-[#8B7355] dark:text-[#B8A890] uppercase tracking-widest" for="hardware">攻撃者ハードウェア</label>
+            <label class="text-xs font-bold text-secondary uppercase tracking-widest" for="hardware">攻撃者ハードウェア</label>
             <div class="tooltip-wrap">
               <button type="button" class="tooltip-toggle" aria-expanded="false" aria-controls="hardwareHelp" aria-label="攻撃用ハードウェアの説明を開く">?</button>
               <div id="hardwareHelp" class="tooltip-content" hidden>
-                <strong class="text-[#4A3728] dark:text-[#F0E6D8]">攻撃速度</strong> ハードウェアが作ることができる秒あたりのパスワードの数を表します。 現代のGPUは、オフラインデータベースに対して毎秒数億のハッシュをテストすることができます。
+                <strong class="text-primary">攻撃速度</strong> ハードウェアが作ることができる秒あたりのパスワードの数を表します。 現代のGPUは、オフラインデータベースに対して毎秒数億のハッシュをテストすることができます。
               </div>
             </div>
           </div>
@@ -80,10 +87,10 @@ lang: ja
         </div>
 
         <!-- Time Display -->
-        <div class="mb-6 text-center py-6 border-y-2 border-[#6BBF59]/8 dark:border-[#7DD668]/12">
-          <div class="text-xs font-bold text-[#8B7355]/50 dark:text-[#B8A890]/50 uppercase tracking-widest mb-3">推定ひびの時間</div>
+        <div class="perforated text-center">
+          <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-3">推定ひびの時間</div>
           <div id="time-display">未使用</div>
-          <div id="scanning-text" class="text-xs text-[#8B7355]/40 dark:text-[#B8A890]/40 mt-2 h-4"></div>
+          <div id="scanning-text" class="text-xs text-secondary mt-2 h-4"></div>
         </div>
 
         <!-- Breach Alert -->
@@ -91,9 +98,9 @@ lang: ja
           <div class="flex items-start gap-3">
             <div class="text-2xl">🚨</div>
             <div>
-              <div class="font-bold text-[#FF7A7A] text-sm mb-1">Data Breachesで発見された</div>
-              <p id="breach-text" class="text-[#4A3728]/70 dark:text-[#F0E6D8]/70 text-sm leading-relaxed"></p>
-              <p class="text-[#8B7355]/50 dark:text-[#B8A890]/50 text-xs mt-2">すぐにこのパスワードを使用して停止します。 上記の新しいものを生成します。</p>
+              <div class="font-bold text-berry text-sm mb-1">パスワードの漏えいが見つかりました</div>
+              <p id="breach-text" class="text-primary text-sm leading-relaxed"></p>
+              <p class="text-secondary text-xs mt-2">このパスワードを使用しているすべてのアカウントで、別々の新しいパスワードに変更してください。</p>
             </div>
           </div>
         </div>
@@ -101,37 +108,37 @@ lang: ja
       </div>
 
       <!-- How it works / Privacy note -->
-      <div class="glass rounded-2xl p-5 mb-6">
+      <div class="stress-privacy">
         <div class="flex items-start gap-3">
           <div class="text-xl mt-0.5">
             <div class="tooltip-wrap">
-              <button type="button" class="tooltip-toggle tooltip-key" aria-expanded="false" aria-controls="breachHelp" aria-label="漏えいチェックの説明を開く">🔑</button>
-              <div id="breachHelp" class="tooltip-content" style="left: 0; transform: none;" hidden>
-                <strong class="text-[#4A3728] dark:text-[#F0E6D8]">k-匿名性</strong>: パスワードの SHA-1 ハッシュの先頭 5 文字のみが、I Been Pwned に送信されます。 フルハッシュと実際のパスワードはデバイスを離れません。 API は、そのプレフィックスですべてのハッシュを返し、マッチングはローカルで行われます。
+              <button type="button" class="tooltip-toggle tooltip-key" aria-expanded="false" aria-controls="breachHelp" aria-label="漏えいチェックの説明を開く"><span class="inline-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6q0 5 8 9 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></span></button>
+              <div id="breachHelp" class="tooltip-content" hidden>
+                k-匿名性を利用し、Have I Been Pwned から先頭が一致するハッシュ値の一覧を取得します。ブラウザが端末内で照合します。
               </div>
             </div>
           </div>
           <div>
-            <div class="font-semibold text-[#4A3728] dark:text-[#F0E6D8] text-sm mb-1">プライバシーを守る漏えいチェック</div>
-            <p class="text-[#8B7355] dark:text-[#B8A890] text-xs leading-relaxed">漂流の検出の使用 <strong class="text-[#4A3728] dark:text-[#F0E6D8]">k-匿名性</strong> 経由して、私はPwned. 実際のパスワードは送信されません。 5文字のハッシュプレフィックスのみが送信されます。 キーアイコンをハバーして、もっと学びましょう。</p>
+            <div class="font-semibold text-primary text-sm mb-1">プライバシーを守る漏えいチェック</div>
+            <p class="text-secondary text-xs leading-relaxed">ブラウザは SHA-1 ハッシュ値の先頭 5 文字だけを Have I Been Pwned に送信します。パスワードとハッシュ値の全体は端末内にとどまります。</p>
           </div>
         </div>
       </div>
       <div id="stressStatus" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
       <!-- Stats Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div class="stress-stats">
         <div class="stat-box">
-          <div class="text-lg font-black text-[#4A3728] dark:text-[#F0E6D8]" id="stat-length">0</div>
-          <div class="text-xs text-[#8B7355]/60 dark:text-[#B8A890]/60 mt-1">キャラクター</div>
+          <div class="text-lg font-black text-primary" id="stat-length">0</div>
+          <div class="text-xs text-secondary mt-1">文字数</div>
         </div>
         <div class="stat-box">
-          <div class="text-lg font-black text-[#4A3728] dark:text-[#F0E6D8]" id="stat-pool">0</div>
-          <div class="text-xs text-[#8B7355]/60 dark:text-[#B8A890]/60 mt-1">プールのサイズ</div>
+          <div class="text-lg font-black text-primary" id="stat-pool">0</div>
+          <div class="text-xs text-secondary mt-1">文字の種類数</div>
         </div>
         <div class="stat-box">
-          <div class="text-lg font-black text-[#4A3728] dark:text-[#F0E6D8]" id="stat-entropy">0</div>
-          <div class="text-xs text-[#8B7355]/60 dark:text-[#B8A890]/60 mt-1">Entropyのビット</div>
+          <div class="text-lg font-black text-primary" id="stat-entropy">0</div>
+          <div class="text-xs text-secondary mt-1">エントロピー（ビット）</div>
         </div>
       </div>
 

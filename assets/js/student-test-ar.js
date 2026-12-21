@@ -1,41 +1,41 @@
 window.tofupassStudentTestLocale = {
   "dateLocale": "ar",
   "text": {
-    "passedSummary": "{معبرة}من {معبر }",
-    "progress": "{ حالياً} من { المجموع}",
+    "passedSummary": "نجحت في {passed} من {total}",
+    "progress": "{current} من {total}",
     "notTaken": "لم تؤخذ",
-    "passInstruction": "مرر مع {محتاجة} من {مجموع} صحيح",
+    "passInstruction": "للنجاح، أجب بشكل صحيح عن {needed} من أصل {total} سؤالًا.",
     "startQuiz": "البداية",
-    "retakeQuiz": "Retake Quiz",
+    "retakeQuiz": "أعد الاختبار",
     "moduleKickerOf": "{kicker} {total}",
-    "questionTitle": "السؤال {العدد}",
+    "questionTitle": "{title}، السؤال {number}",
     "next": "التالي",
-    "seeScore": "See Score",
+    "seeScore": "اعرض النتيجة",
     "correctPrefix": "صحيح",
     "reviewPrefix": "قم بمراجعة هذا",
-    "passed": "مربوطة",
-    "retakeNeeded": "المبلغ المطلوب",
+    "passed": "ناجح",
+    "retakeNeeded": "أعد المحاولة",
     "passedMessage": "عمل رائع هذه الامتحانات كاملة استمروا حتى ينتهي كل الستة",
     "retakeMessage": "هذا الامتحان يحتاج إلى 85٪ أو أعلى. استعراض البنود المفقودة، ثم الاستيلاء عليها.",
     "gotIt": "حصلت عليه",
     "review": "الاستعراض",
-    "yourAnswer": "جوابك:",
-    "bestAnswer": "أفضل إجابة:",
+    "yourAnswer": "إجابتك هي {answer}",
+    "bestAnswer": "أفضل إجابة هي {answer}",
     "studentName": "اسم الطلبة",
     "unlocked": "غير مقفل",
-    "passedBadge": "{متجاوز } / {معاد }",
-    "overallGrade": "الدرجة الإجمالية: {درجة}%",
+    "passedBadge": "نجحت في {passed} من {total}",
+    "overallGrade": "الدرجة الإجمالية {grade}٪",
     "overallGradeBlank": "الرتبة العامة:",
-    "date": "Date: {date}",
+    "date": "التاريخ {date}",
     "dateBlank": "التاريخ:",
-    "incomplete": "Incomplete"
+    "incomplete": "غير مكتمل"
   },
   "modules": [
     {
       "id": "password-basics",
       "title": "أساسيات كلمة السر",
       "shortTitle": "الأساسيات",
-      "kicker": "Quiz 1",
+      "kicker": "اختبار 1",
       "description": "اختر كلمات سر أقوى بفهم الطول والعشوائية والأنماط الواضحة",
       "questions": [
         {
@@ -128,7 +128,7 @@ window.tofupassStudentTestLocale = {
       "id": "reuse-managers",
       "title": "إعادة الاستخدام والمديرين",
       "shortTitle": "إعادة الاستخدام",
-      "kicker": "Quiz 2",
+      "kicker": "اختبار 2",
       "description": "تعلم لماذا يحتاج كل حساب إلى كلمة السر الخاصة به وكيف يساعد مديرو كلمة السر",
       "questions": [
         {
@@ -219,10 +219,10 @@ window.tofupassStudentTestLocale = {
     },
     {
       "id": "phishing",
-      "title": "Phishing and Links",
-      "shortTitle": "Phishing",
-      "kicker": "Quiz 3",
-      "description": "التمرين على إلقاء رسائل عاجلة، صفحات مزيفة للإشارة، ووصلات مشبوهة.",
+      "title": "التصيد والروابط",
+      "shortTitle": "التصيد",
+      "kicker": "اختبار 3",
+      "description": "تدرّب على كشف الرسائل العاجلة وصفحات تسجيل الدخول المزيفة والروابط المشبوهة.",
       "questions": [
         {
           "scenario": "تحصل على رسالة تقول أن حسابك سيحذف ما لم توقع في الآن.",
@@ -312,10 +312,10 @@ window.tofupassStudentTestLocale = {
     },
     {
       "id": "mfa-recovery",
-      "title": "MFA and Recovery",
-      "shortTitle": "MFA",
-      "kicker": "Quiz 4",
-      "description": "حماية رموز التحقق، والدفع، والرموز الاحتياطية، وخيارات الاسترداد.",
+      "title": "المصادقة متعددة العوامل واسترداد الحساب",
+      "shortTitle": "المصادقة",
+      "kicker": "اختبار 4",
+      "description": "تعرّف على كيفية حماية رموز التحقق وإشعارات الموافقة والرموز الاحتياطية وطرق استرداد الحساب.",
       "questions": [
         {
           "scenario": "الموقع يقدم شهادة المفاعلين",
@@ -407,7 +407,7 @@ window.tofupassStudentTestLocale = {
       "id": "shared-devices",
       "title": "الأجهزة المشتركة",
       "shortTitle": "الأجهزة",
-      "kicker": "Quiz 5",
+      "kicker": "اختبار 5",
       "description": "إبقوا أكثر أماناً على حواسيب الصف، الأجهزة المقترضة، الواي فاي العام، والمصفوفون المشتركون.",
       "questions": [
         {
@@ -500,7 +500,7 @@ window.tofupassStudentTestLocale = {
       "id": "incident-response",
       "title": "عندما تسوء الأمور",
       "shortTitle": "الرد",
-      "kicker": "Quiz 6",
+      "kicker": "اختبار 6",
       "description": "تعرف متى تغير كلمة السر، الإبلاغ عن النشاط المشبوه، وطلب المساعدة.",
       "questions": [
         {

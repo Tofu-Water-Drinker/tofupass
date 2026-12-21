@@ -22,37 +22,24 @@ No accounts. No ads. No analytics. No tracking pixels. The web generator works l
 ## Tech stack
 
 - [Eleventy](https://www.11ty.dev/) v3 — static site generator, Nunjucks templates
-- [Tailwind CSS](https://tailwindcss.com/) via CDN (dark mode: class-based)
-- Vanilla JS — no framework, no build step for scripts
-- [Electron](https://www.electronjs.org/) + electron-builder — optional desktop app packaging
-- [Alpine.js](https://alpinejs.dev/) (FAQ page only, via jsDelivr)
-- [Bunny Fonts](https://fonts.bunny.net/) — privacy-friendly Google Fonts alternative
+- [Tailwind CSS](https://tailwindcss.com/) compiled locally (class-based dark mode)
+- Vanilla JS and native HTML disclosures, with CSS and JS minified during the production build
+- [Electron](https://www.electronjs.org/) for rendering the printable API guide with `npm run build:api-pdf`
+- Locally hosted Nunito variable font in `assets/fonts/`
 
 ## Local development
 
-Requires Node.js 18+.
+Use Node.js 22.12 or newer for the development tools.
 
 ```bash
 npm install
 npm start      # dev server with live-reload at http://localhost:8080
-npm run build  # production build -> _site/
+npm run build  # local static build -> _site/
+NODE_ENV=production npm run build  # deployment build, requires private English lists
 npm run clean  # remove _site/
 ```
 
-## Desktop app builds
-
-`Offline/tofupass-offline.html` is the desktop download page by default. Electron loads the same file with `?shell=desktop`, which reveals the local-only generator and lets each OS show its native window controls.
-
-```bash
-npm run desktop      # open the Electron desktop app locally
-npm run dist:mac     # build a macOS .dmg on macOS
-npm run dist:win     # build a Windows .exe on Windows
-npm run dist:linux   # build a Linux .AppImage on Linux
-```
-
-Release artifacts are written to `release/`. Cross-platform downloadable builds are handled by `.github/workflows/desktop-release.yml`: push a `v*` tag or run the workflow manually to produce Windows `.exe`, macOS `.dmg`, and Linux `.AppImage` artifacts.
-
-The macOS build is currently unsigned/not notarized. That is fine for internal testing, but public macOS releases should be signed with an Apple Developer ID and notarized so users do not hit Gatekeeper warnings.
+Run `npm test` to build the site and check the generator, clipboard feedback and quiz in headless Chrome. Set `CHROME_PATH` to use a specific Chromium executable. The tests intercept word-list and clipboard requests locally.
 
 ## Project structure
 
@@ -79,11 +66,6 @@ The macOS build is currently unsigned/not notarized. That is fine for internal t
 │       ├── api.js, nav.js, theme.js, konami.js
 │       ├── wordlists.js          # (GITIGNORED — production lists)
 │       └── wordlists.sample.js   # public stub to keep clones working
-├── desktop/
-│   └── main.js             # Electron desktop wrapper
-├── Offline/
-│   ├── build.js            # single-file offline app generator
-│   └── tofupass-offline.html
 ├── tofu.png, alert.png, excited.png, favicon.ico
 ├── robots.txt, sitemap.xml
 └── LICENSE
@@ -91,9 +73,9 @@ The macOS build is currently unsigned/not notarized. That is fine for internal t
 
 ## A note on the word lists
 
-The curated word lists used on the production site are **intentionally kept private** to keep password outputs less predictable. They are not distributed with this repo. A minimal stub lives at `assets/js/wordlists.sample.js` that clones use automatically — the generator will work out of the box, it'll just draw from a smaller pool.
+The curated word lists used on the production site are **intentionally kept private** to keep password outputs less predictable. They are not distributed with this repo. When the private file is missing, `npm start` shows a warning and uses `assets/js/wordlists.sample.js` for local previews. Never use the sample output as credentials. Static builds never fall back to the sample. Set `NODE_ENV=production` for deployment so the build fails if `assets/js/wordlists.js` is missing. A local static build without that file warns and leaves both English generators unavailable.
 
-The current private English production list has 848 adjective entries and 3,344 noun entries, with 3,991 unique words across both pools. The public API, offline build, and translated generators use separately maintained word lists, so do not reuse the English browser-generator count for those surfaces unless they are regenerated too.
+The current private English production list has 848 adjective entries and 3,344 noun entries, with 3,991 unique words across both pools. The public API and translated generators use separately maintained word lists, so do not reuse the English browser-generator count for those surfaces unless they are regenerated too.
 
 If you want bigger lists, drop in your own `assets/js/wordlists.js` (same shape as the sample: `adjectives`, `nouns`, `specials` arrays on `window`). The real file is gitignored so your local copy won't leak into commits.
 

@@ -10,12 +10,6 @@ const stressLocale = window.tofupassStressLocale || {};
       instantCompromised: 'Instant (Compromised)',
       compromised: 'Compromised',
       instantaneous: 'Instantaneous',
-      seconds: 'Seconds',
-      minutes: 'Minutes',
-      hours: 'Hours',
-      days: 'Days',
-      years: 'Years',
-      millionYears: 'Million Years',
       eons: 'Eons',
       veryWeak: 'Very Weak',
       weak: 'Weak',
@@ -69,18 +63,17 @@ const pwdInput = document.getElementById('password');
       isVisible = !isVisible;
       pwdInput.type = isVisible ? 'text' : 'password';
       document.getElementById('visText').textContent = isVisible ? stressText.hide : stressText.show;
-      document.getElementById('visIcon').textContent = isVisible ? '🙈' : '👁';
       const visButton = document.getElementById('visBtn');
       if (visButton) visButton.setAttribute('aria-pressed', String(isVisible));
       announce(isVisible ? stressText.passwordVisible : stressText.passwordHidden, 100);
     }
 
     function getStrengthLabel(score) {
-      if (score < 25) return { text: stressText.veryWeak, color: '#FF7A7A', bg: 'rgba(255,122,122,0.1)' };
-      if (score < 50) return { text: stressText.weak, color: '#FF9F6B', bg: 'rgba(255,159,107,0.1)' };
-      if (score < 70) return { text: stressText.moderate, color: '#E6A800', bg: 'rgba(255,209,102,0.1)' };
-      if (score < 88) return { text: stressText.strong, color: '#6BBF59', bg: 'rgba(107,191,89,0.1)' };
-      return { text: stressText.veryStrong, color: '#6BBF59', bg: 'rgba(107,191,89,0.12)' };
+      if (score < 25) return { text: stressText.veryWeak, color: 'var(--symbol)', bg: 'rgba(255,122,122,0.1)' };
+      if (score < 50) return { text: stressText.weak, color: 'var(--symbol)', bg: 'rgba(255,159,107,0.1)' };
+      if (score < 70) return { text: stressText.moderate, color: 'var(--caution)', bg: 'rgba(255,209,102,0.1)' };
+      if (score < 88) return { text: stressText.strong, color: 'var(--accent)', bg: 'rgba(107,191,89,0.1)' };
+      return { text: stressText.veryStrong, color: 'var(--accent)', bg: 'rgba(107,191,89,0.12)' };
     }
 
     async function updateLogic() {
@@ -89,6 +82,7 @@ const pwdInput = document.getElementById('password');
 
       charCount.textContent = val ? `${val.length} ${stressText.chars}` : '';
 
+      clearTimeout(debounceTimer);
       if (!val) { resetUI(); return; }
 
       let pool = 0;
@@ -106,15 +100,15 @@ const pwdInput = document.getElementById('password');
       let theoreticalSeconds = combinations / speed;
       renderResults(theoreticalSeconds, false, 0);
 
-      // Breach check with debounce
-      clearTimeout(debounceTimer);
+      // Discard a result if the user has entered another password.
       if (val.length >= 4) {
         scanningText.textContent = stressText.checkingBreaches;
-        scanningText.className = 'text-xs text-[#8B7355]/50 mt-2 h-4 scanning';
+        scanningText.className = 'text-xs text-secondary mt-2 h-4 scanning';
         debounceTimer = setTimeout(async () => {
           const breachCount = await checkBreach(val);
+          if (pwdInput.value !== val) return;
           scanningText.textContent = '';
-          scanningText.className = 'text-xs text-[#8B7355]/30 mt-2 h-4';
+          scanningText.className = 'text-xs text-secondary mt-2 h-4';
           if (breachCount > 0) renderResults(0, true, breachCount);
         }, 600);
       } else {
@@ -138,38 +132,46 @@ const pwdInput = document.getElementById('password');
       } catch(e) { return 0; }
     }
 
+    const pageLanguage = document.documentElement.lang || 'en';
+
+    function formatDuration(seconds) {
+      if (seconds < 1) return stressText.instantaneous;
+      if (seconds >= 1e15) return stressText.eons;
+
+      const duration = (value, unit) => new Intl.NumberFormat(pageLanguage, {
+        style: 'unit', unit, unitDisplay: 'long', maximumSignificantDigits: 5,
+      }).format(Math.floor(value));
+
+      if (seconds < 60) return duration(seconds, 'second');
+      if (seconds < 3600) return duration(seconds / 60, 'minute');
+      if (seconds < 86400) return duration(seconds / 3600, 'hour');
+      if (seconds < 31536000) return duration(seconds / 86400, 'day');
+      return duration(seconds / 31536000, 'year');
+    }
+
     function renderResults(seconds, isBreached, breachCount) {
       if (isBreached) {
-        breachText.innerHTML = stressText.breached.replace('{count}', breachCount.toLocaleString());
+        breachText.innerHTML = stressText.breached.replace('{count}', breachCount.toLocaleString(pageLanguage));
         breachCard.style.display = 'block';
         meterFill.style.width = '100%';
-        meterFill.style.background = '#FF7A7A';
+        meterFill.style.background = 'var(--symbol)';
         timeDisplay.textContent = stressText.instantCompromised;
-        timeDisplay.style.color = '#FF7A7A';
+        timeDisplay.style.color = 'var(--symbol)';
         strengthLabel.textContent = stressText.compromised;
-        strengthLabel.style.color = '#FF7A7A';
+        strengthLabel.style.color = 'var(--symbol)';
         strengthLabel.style.background = 'rgba(255,122,122,0.1)';
         if (meterTrack) {
           meterTrack.setAttribute('aria-valuenow', '0');
           meterTrack.setAttribute('aria-valuetext', stressText.compromised);
         }
-        announce(formatText(stressText.breachedSummary, { count: breachCount.toLocaleString() }));
+        announce(formatText(stressText.breachedSummary, { count: breachCount.toLocaleString(pageLanguage) }));
       } else {
         breachCard.style.display = 'none';
-        let timeStr;
-        if (seconds < 1) timeStr = stressText.instantaneous;
-        else if (seconds < 60) timeStr = Math.floor(seconds) + ' ' + stressText.seconds;
-        else if (seconds < 3600) timeStr = Math.floor(seconds/60) + ' ' + stressText.minutes;
-        else if (seconds < 86400) timeStr = Math.floor(seconds/3600) + ' ' + stressText.hours;
-        else if (seconds < 31536000) timeStr = Math.floor(seconds/86400) + ' ' + stressText.days;
-        else if (seconds < 1e12) timeStr = Math.floor(seconds/31536000).toLocaleString() + ' ' + stressText.years;
-        else if (seconds < 1e15) timeStr = (seconds/31536000/1e6).toFixed(1) + ' ' + stressText.millionYears;
-        else timeStr = stressText.eons;
-
+        const timeStr = formatDuration(seconds);
         timeDisplay.textContent = timeStr;
 
         const score = Math.min(100, (Math.log10(seconds+1)/14)*100);
-        const color = score < 45 ? '#FF7A7A' : score < 75 ? '#E6A800' : '#6BBF59';
+        const color = score < 45 ? 'var(--symbol)' : score < 75 ? 'var(--caution)' : 'var(--accent)';
         meterFill.style.width = score + '%';
         meterFill.style.background = color;
         timeDisplay.style.color = color;
@@ -194,12 +196,12 @@ const pwdInput = document.getElementById('password');
 
     function resetUI() {
       timeDisplay.textContent = stressText.notYet;
-      timeDisplay.style.color = '#6BBF59';
+      timeDisplay.style.color = 'var(--accent)';
       meterFill.style.width = '0%';
       breachCard.style.display = 'none';
       scanningText.textContent = '';
       strengthLabel.textContent = stressText.waiting;
-      strengthLabel.style.color = '#8B7355';
+      strengthLabel.style.color = 'var(--text-secondary)';
       strengthLabel.style.background = 'rgba(139,195,74,0.06)';
       if (meterTrack) {
         meterTrack.setAttribute('aria-valuenow', '0');

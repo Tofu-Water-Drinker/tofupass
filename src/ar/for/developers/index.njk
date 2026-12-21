@@ -1,20 +1,18 @@
 ---
 layout: base.njk
-title: TofuPass for Developers - TofuPass
-description: كلمات السر الخاصة القابلة للقراءة للكشف عن البيانات، وحسابات الاستدلال،
-  ودروس التعليم، والاختبارات المحلية، وتدفقات العمل الإنمائية غير السرية.
+title: TofuPass للمطورين
+description: أنشئ كلمات مرور سهلة القراءة لحسابات الاختبار والعروض والشروحات والتطبيقات المحلية.
 pageKey: for
 extraCss:
 - /assets/css/for.css
 roleKey: developers
 kicker: للمطورين
-heroTitle: كلمات سر ديمو بدون سر عرضي
-lede: (TofuPass) مفيد عندما تحتاج لوثائق تفويض قابلة للقراءة لـ (المسرحيات) أو مستعملي
-  الاختبارات البذرية أو التلقيم أو التعليمات أو التطبيقات المحلية أو الوثائق الداعمة.
+heroTitle: كلمات مرور للعروض والتجارب
+lede: أنشئ كلمات مرور سهلة القراءة لحسابات الاختبار والعروض والشروحات والتطبيقات المحلية.
 mascot: /alert.png
-proof: ليس بديلاً لمفاتيح شركة API أو إدارة سرية الإنتاج. مثالية لكلمات المرور البشرية
+proof: احتفظ بمفاتيح واجهات البرمجة وأسرار الإنتاج في أدوات إدارة الأسرار المخصصة.
 actions:
-- label: يولد كلمة سر
+- label: إنشاء كلمة مرور
   href: /ar/
 - label: مشاهدة API
   href: /ar/api/
@@ -29,12 +27,12 @@ checks:
 - احتفظي بأسرار الإنتاج، ومفاتيح (آي بي آي) و(توكينز) في أدوات إدارة سرية حقيقية
 workflowTitle: خطة استخدام المطورين
 workflow:
-- term: Demo
+- term: العرض التوضيحي
   detail: استخدم كلمة سر قابلة للقراءة يمكن النطق بها أو طباعتها أثناء سيرها
 - term: الطعن
   detail: إعطاء مستعملي الاختبار وثائق تفويض فريدة بدلا من إعادة استخدام نفس كلمة
     السر المشتركة إلى الأبد.
-- term: Docs
+- term: التوثيق
   detail: تظهر أمثلة واقعية عن كلمة السر دون نشر إبداع حي.
 playbookKicker: دفتر اللعب
 playbookTitle: احتفظ بأمثلة مفيدة بدون تطبيع الأسرار السيئة
@@ -42,34 +40,30 @@ playbookIntro: (TofuPass) ليس من أجل الإنتاج إنها لكلما�
   في الأفلام، والكتب، و QA، والدعم، والاختبارات المحلية.
 modeTitle: أيّ طريقة تلائم مهمّة دي في
 modeRows:
-- label: سرقة
+- label: لين
   title: مسرحيات الرمي
   copy: مفيد عندما تظهر كلمة السر على الشاشة وسوف يتم التخلص منها بعد المسير
-- label: Firm
-  title: QA and staging users
-  copy: A readable default for seeded users, support testing, and accreditation a
-    human may need to type.
-- label: الصيغة
+- label: متماسك
+  title: حسابات الاختبار وبيئة التجهيز
+  copy: خيار سهل القراءة لحسابات الاختبار وتجارب الدعم التي تتطلب إدخال كلمة المرور يدويًا.
+- label: عبارة مرور
   title: نماذج الأفرقة المشتركة
-  copy: Use passphrases for longer-lived internal examples where readability matters
-    more than brevity.
+  copy: استخدم عبارات المرور في الأمثلة الداخلية طويلة الأمد عندما تكون سهولة القراءة أهم من الاختصار.
 scenarioTitle: السيناريوهات الإنمائية
 scenarios:
-- label: Docs
-  title: A tutorial needs accreditation
-  copy: وتمخض العرض عن أمثلة بدلاً من تعليم القارئين لتأليف الشعار وكلمة السر.
-- label: QA
+- label: التوثيق
+  title: مثال لتسجيل الدخول في درس تعليمي
+  copy: استخدم أمثلة مؤقتة حتى لا يعتاد القرّاء على إعادة استخدام كلمة المرور نفسها.
+- label: ضمان الجودة
   title: يحتاج مستعملو الاختبارات إلى التناوب
-  copy: أعطِ كُلّ مستعمل بذرّة a كلمة سرّ فريدة ويُدوّنُ وثائقَ إعتماد مشتركةَ على
-    a جدول.
-- label: Demo
+  copy: امنح كل حساب تجريبي كلمة مرور مختلفة وغيّر بيانات الدخول المشتركة بانتظام.
+- label: عرض توضيحي
   title: طريق مباشر قادم
   copy: استخدم كلمة سر قابلة للقراءة على الشاشة وآمنة لترميها بعد الدورة
-apiPitchKicker: API fit
+apiPitchKicker: استخدام واجهة البرمجة
 apiPitchTitle: هل تريد أن تولد كلمات سر في نص أو تدفق؟
-apiPitchIntro: Use the API for docs, QA data, staging setup, or demos where a human-readable
-  password is useful. حفظ أسرار الإنتاج في إدارة سرية حقيقية.
-apiPitchCta: View API reference
+apiPitchIntro: استخدم واجهة البرمجة للتوثيق وبيانات الاختبار وبيئات التجهيز والعروض التوضيحية. احتفظ بأسرار الإنتاج في أداة مخصصة لإدارة الأسرار.
+apiPitchCta: عرض مرجع واجهة البرمجة
 apiExampleLabel: نقطة نهاية كلمة السر
 apiExample: curl https://tofupass.com/api/password
 apiExampleNote: يُعيد كلمة سر واحدة فييرم باعتبارها نصاً سهلاً، بدعم لغة اختياري.
@@ -85,14 +79,14 @@ stripItems:
 lang: ar
 audiencePrefix: /ar
 apiHref: /ar/api/
-audienceNavLabel: جمهور آخر من طوفو باس
-audienceChooseKicker: اختر ملعب آخر
+audienceNavLabel: صفحات TofuPass لفئات أخرى
+audienceChooseKicker: اختر فئة أخرى
 audienceLabels:
   teachers: المعلمون
   helpdesk: مكتب المساعدة
   parents: الآباء
   students: الطلاب
-  homelab: Homelab
+  homelab: المختبر المنزلي
   developers: المطورون
 ---
 

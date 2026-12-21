@@ -7,13 +7,14 @@ window.tofupassLocale = {
     "uppercaseLetter": "Uppercase letter",
     "number": "Number",
     "symbol": "Symbol",
-    "capitalPrefix": "capital",
-    "angryMascotPhrase": "...",
+    "capitalPrefix": "حرف كبير",
+    "angryMascotPhrase": "لنجرب واحدة أخرى!",
     "passwordCopied": "تم نسخ كلمة المرور.",
+    "previousCopied": "تم نسخ كلمة المرور السابقة.",
     "copyFailed": "تعذر النسخ. حدِّد كلمة المرور وانسخها يدويًا.",
     "passwordGenerated": "تم إنشاء كلمة مرور جديدة."
   },
-  "mascotPhrases": [
-    "تم النسخ"
-  ]
+  "numberNames": {"0": "صفر", "1": "واحد", "2": "اثنان", "3": "ثلاثة", "4": "أربعة", "5": "خمسة", "6": "ستة", "7": "سبعة", "8": "ثمانية", "9": "تسعة"},
+  "symbolNames": {"!": "علامة تعجب", "@": "آت", "#": "علامة المربع", "$": "علامة الدولار", "?": "علامة استفهام", "*": "نجمة"},
+  "mascotPhrases": ["أعجبت ميسو هذه الكلمة!"]
 };

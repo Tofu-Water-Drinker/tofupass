@@ -1,23 +1,19 @@
 ---
 layout: base.njk
-title: TofuPass for Helpdesk Teams - TofuPass
-description: وتوليد كلمة سر خاصة قابلة للقراءة، وأجهزة النقل الأولى، ووثائق التفويض
-  فوق الهاتف.
+title: TofuPass لفرق الدعم الفني
+description: أنشئ كلمات مرور مؤقتة يسهل قراءتها عبر الهاتف عند تسجيل الدخول لأول مرة أو استعادة الحساب.
 pageKey: for
 extraCss:
 - /assets/css/for.css
 roleKey: helpdesk
-kicker: فريق المساعدة
-heroTitle: إعادة صياغة كلمات السر يمكن أن يطبع الناس في الواقع.
-lede: (TofuPass) يعطي مكاتب خدمة قابلة للقراءة، كلمات سرّية مراعية للسياسة العامة
-  للقطع الأولى، استرداد الحساب، وكل تلك "هل يمكنك تهجئة ذلك مرة أخرى"؟
+kicker: لفرق الدعم الفني
+heroTitle: كلمات مرور يسهل إملاؤها وكتابتها
+lede: أنشئ كلمات مرور مؤقتة يسهل قراءتها عبر الهاتف عند تسجيل الدخول لأول مرة أو استعادة الحساب.
 mascot: /alert.png
-proof: لا حسابات لا محللين لا توجد كلمة سر متولدة تترك الجهاز
+proof: يولّد المتصفح كلمات المرور محليًا من دون إرسالها إلى TofuPass.
 actions:
-- label: يولد كلمة سر
+- label: إنشاء كلمة مرور
   href: /ar/
-- label: الصيغة النهائية
-  href: /Offline/tofupass-offline.html
 useKicker: مكتب إعادة التشكيل
 useTitle: بناء لتوصيل، وليس المعمل.
 useIntro: وكلمات السر القوية مفيدة فقط إذا كان الشخص في الطرف الآخر يمكن أن يستقبلها،
@@ -32,30 +28,30 @@ workflow:
 - term: قلها
   detail: (ريفر)، (ميسو)، (كلاود)، نقطة تعجب، أربعة إثنان.
 - term: تأكد من ذلك
-  detail: Capital R, capital M, capital C. No spaces.
+  detail: اكتب الأحرف R وM وC كبيرة من دون مسافات.
 - term: أغلقه
   detail: اجعلهم يغيرونه في أول سجل و ينقذون الجديد في مديرهم
-playbookKicker: Reset playbook
+playbookKicker: دليل إعادة التعيين
 playbookTitle: تقليل الأخطاء خلال الجزء الأصعب من التذكرة
 playbookIntro: المغزى ليس مجرد جيل المغزى هو التسليم الأنظف الذي يقلل من التكرار والإطارات
   وعدم الأمان
 modeTitle: أي نمط يناسب إعادة التشكيل
 modeRows:
-- label: سرقة
+- label: لين
   title: عمليات التسليم القصيرة الأجل جدا
   copy: مستفيدة من كلمات السر المؤقتة المنخفضة المخاطر التي تتغير مباشرة بعد دخول
     أول.
-- label: Firm
+- label: متماسك
   title: استرداد الحسابات القياسية
   copy: قوي بما فيه الكفاية لتدفقات إعادة التشغيل العادية بينما لا تزال عملية لقراءة
     أكثر من مكالمة.
-- label: مبالغ إضافية
+- label: متين جدًا
   title: أعمال الإدارة والإنشاء
   copy: استعملوا المزيد من المفاصل أو السرقات عندما يمكن أن تعيش كلمة السر خارج المنفذ
     الأول
 scenarioTitle: سيناريوهات مكتب الخدمات
 scenarios:
-- label: Phone
+- label: الهاتف
   title: على (كالر) أن يطبعها مباشرة
   copy: اختر كلمة سر قابلة للقراءة، قل الكلمات أولا، ثم تأكيد العواصم والأرقام والرموز.
 - label: التذاكر
@@ -88,14 +84,14 @@ stripItems:
 lang: ar
 audiencePrefix: /ar
 apiHref: /ar/api/
-audienceNavLabel: جمهور آخر من طوفو باس
-audienceChooseKicker: اختر ملعب آخر
+audienceNavLabel: صفحات TofuPass لفئات أخرى
+audienceChooseKicker: اختر فئة أخرى
 audienceLabels:
   teachers: المعلمون
   helpdesk: مكتب المساعدة
   parents: الآباء
   students: الطلاب
-  homelab: Homelab
+  homelab: المختبر المنزلي
   developers: المطورون
 ---
 

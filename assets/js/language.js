@@ -15,19 +15,6 @@
     hi: 'HI',
     ru: 'RU',
   };
-  const languageNames = {
-    en: 'English',
-    es: 'Spanish',
-    pt: 'Portuguese',
-    fr: 'French',
-    de: 'German',
-    ja: 'Japanese',
-    'zh-cn': 'Simplified Chinese',
-    ar: 'Arabic',
-    id: 'Indonesian',
-    hi: 'Hindi',
-    ru: 'Russian',
-  };
   const localizedRoutes = [
     '/',
     '/passphrases/',
@@ -44,6 +31,8 @@
     '/for/parents/',
     '/for/homelab/',
     '/for/developers/',
+    '/for/students/',
+    '/students/',
     '/teachers/',
     '/helpdesk/',
     '/careers/',
@@ -157,23 +146,19 @@
     const options = menu ? Array.from(menu.querySelectorAll('[data-language-option]')) : [];
 
     function setActiveLanguage(language) {
+      const code = languageCodes[language] || language.toUpperCase();
       select.value = language;
       if (currentLabel) {
-        currentLabel.textContent = languageCodes[language] || language.toUpperCase();
+        currentLabel.textContent = code;
       }
       if (button) {
         const baseLabel = button.getAttribute('data-label') || button.getAttribute('aria-label') || 'Language';
         if (!button.getAttribute('data-label')) button.setAttribute('data-label', baseLabel);
-        button.setAttribute('aria-label', `${baseLabel}: ${languageNames[language] || language}`);
+        button.setAttribute('aria-label', `${code} — ${baseLabel}: ${select.selectedOptions[0]?.textContent || language}`);
       }
       options.forEach((option) => {
         const isSelected = option.dataset.languageCode === language;
         option.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-        option.setAttribute('aria-current', isSelected ? 'true' : 'false');
-        option.setAttribute(
-          'aria-label',
-          `${languageNames[option.dataset.languageCode] || option.dataset.languageCode}${isSelected ? ', current language' : ''}`
-        );
       });
     }
 
@@ -252,6 +237,10 @@
         const nextIndex = (index + offset + options.length) % options.length;
         options[nextIndex].focus();
       });
+    });
+
+    document.addEventListener('focusin', (event) => {
+      if (!switcher.contains(event.target)) closeMenu();
     });
 
     document.addEventListener('click', (event) => {

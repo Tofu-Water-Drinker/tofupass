@@ -1,5 +1,5 @@
-const linkClass = 'text-[#6BBF59] dark:text-[#7DD668] hover:text-[#4A9F3F] underline underline-offset-2 font-bold transition-colors';
-const gitClass = 'text-[#6BBF59] dark:text-[#7DD668] underline underline-offset-2 font-bold';
+const linkClass = 'text-accent underline underline-offset-2 font-bold transition-colors';
+const gitClass = 'text-accent underline underline-offset-2 font-bold';
 
 const githubSite = `<a href="https://github.com/Tofu-Water-Drinker/tofupass" target="_blank" rel="noopener noreferrer" class="${gitClass}">GitHub</a>`;
 const githubApi = `<a href="https://github.com/Tofu-Water-Drinker/tofupass-api" target="_blank" rel="noopener noreferrer" class="${gitClass}">API server</a>`;
@@ -21,7 +21,7 @@ module.exports = {
     heading: 'About',
     tagline: 'Everything you might want to know.',
     sections: [
-      section('About TofuPass', 'faq-label-green', 'text-[#9B6DD7]/15', [
+      section('The basics', 'faq-label-green', 'text-[#9B6DD7]/15', [
         {
           question: 'What is TofuPass?',
           answer: ['A privacy-first password generator for human handoff moments. It makes readable passwords that are easier to say, type, teach, reset, print, or share temporarily. It is not a password manager and does not store, sync, autofill, or remember passwords.'],
@@ -49,7 +49,7 @@ module.exports = {
       section('How it works', 'faq-label-purple', 'text-[#5B9FD6]/15', [
         {
           question: 'How does password generation work?',
-          answer: ['TofuPass combines curated word lists with numbers and symbols using <code>crypto.getRandomValues()</code> for browser randomness. <span class="text-[#FF7A7A] font-bold">Soft</span> = 2 words + symbol + number. <span class="text-[#6BBF59] font-bold">Firm</span> = 3 words + symbol + number. <span class="text-[#E6A800] font-bold">Extra Firm</span> = 4 words + symbol + number.'],
+          answer: ['TofuPass combines curated word lists with numbers and symbols using <code>crypto.getRandomValues()</code> for browser randomness. <span class="text-accent font-bold">Soft</span> = 2 words + symbol + number. <span class="text-accent font-bold">Firm</span> = 3 words + symbol + number. <span class="text-accent font-bold">Extra Firm</span> = 4 words + symbol + number.'],
         },
         {
           question: 'How secure are the passwords?',
@@ -67,7 +67,7 @@ module.exports = {
         },
         {
           question: 'Does TofuPass track anything?',
-          answer: [`No analytics, no advertising cookies, no tracking pixels, and no account system. Some pages load third-party assets such as fonts and front-end libraries, which the ${privacyLink('/privacy/', 'privacy policy')} explains.`],
+          answer: [`No analytics, no advertising cookies, no tracking pixels, and no account system. Read our ${privacyLink('/privacy/', 'privacy policy')}.`],
         },
         {
           question: 'Should I use a password manager too?',
@@ -123,7 +123,7 @@ module.exports = {
       section('Cómo funciona', 'faq-label-purple', 'text-[#5B9FD6]/15', [
         {
           question: '¿Cómo funciona la generación de contraseñas?',
-          answer: ['TofuPass combina listas curadas de palabras con números y símbolos usando <code>crypto.getRandomValues()</code> para la aleatoriedad del navegador. <span class="text-[#FF7A7A] font-bold">Soft</span> = 2 palabras + símbolo + número. <span class="text-[#6BBF59] font-bold">Firm</span> = 3 palabras + símbolo + número. <span class="text-[#E6A800] font-bold">Extra Firm</span> = 4 palabras + símbolo + número.'],
+          answer: ['TofuPass combina listas curadas de palabras con números y símbolos usando <code>crypto.getRandomValues()</code> para la aleatoriedad del navegador. <span class="text-accent font-bold">Soft</span> = 2 palabras + símbolo + número. <span class="text-accent font-bold">Firm</span> = 3 palabras + símbolo + número. <span class="text-accent font-bold">Extra Firm</span> = 4 palabras + símbolo + número.'],
         },
         {
           question: '¿Qué tan seguras son las contraseñas?',
@@ -141,7 +141,7 @@ module.exports = {
         },
         {
           question: '¿TofuPass rastrea algo?',
-          answer: [`No hay analítica, cookies de publicidad, píxeles de seguimiento ni sistema de cuentas. Algunas páginas cargan recursos de terceros, como fuentes y librerías de frontend; eso se explica en la ${privacyLink('/es/privacy/', 'política de privacidad')}.`],
+          answer: [`No hay analítica, cookies de publicidad, píxeles de seguimiento ni sistema de cuentas. Consulta nuestra ${privacyLink('/es/privacy/', 'política de privacidad')}.`],
         },
         {
           question: '¿También debería usar un gestor de contraseñas?',
@@ -197,7 +197,7 @@ module.exports = {
       section('Como funciona', 'faq-label-purple', 'text-[#5B9FD6]/15', [
         {
           question: 'Como funciona a geração de senhas?',
-          answer: ['TofuPass combina listas curadas de palavras com números e símbolos usando <code>crypto.getRandomValues()</code> para a aleatoriedade no navegador. <span class="text-[#FF7A7A] font-bold">Soft</span> = 2 palavras + símbolo + número. <span class="text-[#6BBF59] font-bold">Firm</span> = 3 palavras + símbolo + número. <span class="text-[#E6A800] font-bold">Extra Firm</span> = 4 palavras + símbolo + número.'],
+          answer: ['TofuPass combina listas curadas de palavras com números e símbolos usando <code>crypto.getRandomValues()</code> para a aleatoriedade no navegador. <span class="text-accent font-bold">Soft</span> = 2 palavras + símbolo + número. <span class="text-accent font-bold">Firm</span> = 3 palavras + símbolo + número. <span class="text-accent font-bold">Extra Firm</span> = 4 palavras + símbolo + número.'],
         },
         {
           question: 'Quão seguras são as senhas?',
@@ -215,7 +215,7 @@ module.exports = {
         },
         {
           question: 'O TofuPass rastreia alguma coisa?',
-          answer: [`Sem analytics, sem cookies de publicidade, sem pixels de rastreamento e sem sistema de contas. Algumas páginas carregam recursos de terceiros, como fontes e bibliotecas de frontend; isso é explicado na ${privacyLink('/pt/privacy/', 'política de privacidade')}.`],
+          answer: [`Sem analytics, sem cookies de publicidade, sem pixels de rastreamento e sem sistema de contas. Leia nossa ${privacyLink('/pt/privacy/', 'política de privacidade')}.`],
         },
         {
           question: 'Também devo usar um gerenciador de senhas?',
@@ -271,7 +271,7 @@ module.exports = {
       section('Fonctionnement', 'faq-label-purple', 'text-[#5B9FD6]/15', [
         {
           question: 'Comment fonctionne la génération de mots de passe ?',
-          answer: ['TofuPass combine des listes de mots sélectionnées avec des nombres et des symboles, en utilisant <code>crypto.getRandomValues()</code> pour l’aléatoire du navigateur. <span class="text-[#FF7A7A] font-bold">Soft</span> = 2 mots + symbole + nombre. <span class="text-[#6BBF59] font-bold">Firm</span> = 3 mots + symbole + nombre. <span class="text-[#E6A800] font-bold">Extra Firm</span> = 4 mots + symbole + nombre.'],
+          answer: ['TofuPass combine des listes de mots sélectionnées avec des nombres et des symboles, en utilisant <code>crypto.getRandomValues()</code> pour l’aléatoire du navigateur. <span class="text-accent font-bold">Soft</span> = 2 mots + symbole + nombre. <span class="text-accent font-bold">Firm</span> = 3 mots + symbole + nombre. <span class="text-accent font-bold">Extra Firm</span> = 4 mots + symbole + nombre.'],
         },
         {
           question: 'Ces mots de passe sont-ils sûrs ?',
@@ -289,7 +289,7 @@ module.exports = {
         },
         {
           question: 'TofuPass suit-il quelque chose ?',
-          answer: [`Pas d’analytics, pas de cookies publicitaires, pas de pixels de suivi et pas de système de compte. Certaines pages chargent des ressources tierces, comme des polices et des bibliothèques frontend ; la ${privacyLink('/fr/privacy/', 'politique de confidentialité')} l’explique.`],
+          answer: [`Pas d’analytics, pas de cookies publicitaires, pas de pixels de suivi et pas de système de compte. Consultez notre ${privacyLink('/fr/privacy/', 'politique de confidentialité')}.`],
         },
         {
           question: 'Dois-je aussi utiliser un gestionnaire de mots de passe ?',
@@ -345,7 +345,7 @@ module.exports = {
       section('Wie es funktioniert', 'faq-label-purple', 'text-[#5B9FD6]/15', [
         {
           question: 'Wie funktioniert die Passwortgenerierung?',
-          answer: ['TofuPass kombiniert kuratierte Wortlisten mit Zahlen und Symbolen und nutzt <code>crypto.getRandomValues()</code> für die Zufälligkeit im Browser. <span class="text-[#FF7A7A] font-bold">Soft</span> = 2 Wörter + Symbol + Zahl. <span class="text-[#6BBF59] font-bold">Firm</span> = 3 Wörter + Symbol + Zahl. <span class="text-[#E6A800] font-bold">Extra Firm</span> = 4 Wörter + Symbol + Zahl.'],
+          answer: ['TofuPass kombiniert kuratierte Wortlisten mit Zahlen und Symbolen und nutzt <code>crypto.getRandomValues()</code> für die Zufälligkeit im Browser. <span class="text-accent font-bold">Soft</span> = 2 Wörter + Symbol + Zahl. <span class="text-accent font-bold">Firm</span> = 3 Wörter + Symbol + Zahl. <span class="text-accent font-bold">Extra Firm</span> = 4 Wörter + Symbol + Zahl.'],
         },
         {
           question: 'Wie sicher sind die Passwörter?',
@@ -363,7 +363,7 @@ module.exports = {
         },
         {
           question: 'Trackt TofuPass irgendetwas?',
-          answer: [`Keine Analysen, keine Werbe-Cookies, keine Tracking-Pixel und kein Kontosystem. Einige Seiten laden Drittanbieter-Ressourcen wie Schriftarten und Frontend-Bibliotheken; das erklärt die ${privacyLink('/de/privacy/', 'Datenschutzerklärung')}.`],
+          answer: [`Keine Analysen, keine Werbe-Cookies, keine Tracking-Pixel und kein Kontosystem. Lies unsere ${privacyLink('/de/privacy/', 'Datenschutzerklärung')}.`],
         },
         {
           question: 'Sollte ich auch einen Passwortmanager verwenden?',
@@ -419,7 +419,7 @@ module.exports = {
       section('仕組み', 'faq-label-purple', 'text-[#5B9FD6]/15', [
         {
           question: 'パスワード生成はどのように動きますか？',
-          answer: ['TofuPassは、厳選した単語リストに数字と記号を組み合わせ、ブラウザの乱数として<code>crypto.getRandomValues()</code>を使います。<span class="text-[#FF7A7A] font-bold">Soft</span> = 2語 + 記号 + 数字。<span class="text-[#6BBF59] font-bold">Firm</span> = 3語 + 記号 + 数字。<span class="text-[#E6A800] font-bold">Extra Firm</span> = 4語 + 記号 + 数字。'],
+          answer: ['TofuPassは、厳選した単語リストに数字と記号を組み合わせ、ブラウザの乱数として<code>crypto.getRandomValues()</code>を使います。<span class="text-accent font-bold">Soft</span> = 2語 + 記号 + 数字。<span class="text-accent font-bold">Firm</span> = 3語 + 記号 + 数字。<span class="text-accent font-bold">Extra Firm</span> = 4語 + 記号 + 数字。'],
         },
         {
           question: 'パスワードの強さはどのくらいですか？',
@@ -437,7 +437,7 @@ module.exports = {
         },
         {
           question: 'TofuPassは何かを追跡しますか？',
-          answer: [`分析、広告Cookie、トラッキングピクセル、アカウントシステムはありません。一部のページではフォントやフロントエンドライブラリなどの第三者アセットを読み込みます。詳しくは${privacyLink('/ja/privacy/', 'プライバシーポリシー')}で説明しています。`],
+          answer: [`分析、広告Cookie、トラッキングピクセル、アカウントシステムはありません。詳しくは${privacyLink('/ja/privacy/', 'プライバシーポリシー')}をご覧ください。`],
         },
         {
           question: 'パスワードマネージャーも使うべきですか？',
@@ -493,7 +493,7 @@ module.exports = {
       section('工作方式', 'faq-label-purple', 'text-[#5B9FD6]/15', [
         {
           question: '密码生成是怎么工作的？',
-          answer: ['TofuPass 将精选词表与数字和符号组合，并使用 <code>crypto.getRandomValues()</code> 作为浏览器随机性来源。<span class="text-[#FF7A7A] font-bold">Soft</span> = 2 个词 + 符号 + 数字。<span class="text-[#6BBF59] font-bold">Firm</span> = 3 个词 + 符号 + 数字。<span class="text-[#E6A800] font-bold">Extra Firm</span> = 4 个词 + 符号 + 数字。'],
+          answer: ['TofuPass 将精选词表与数字和符号组合，并使用 <code>crypto.getRandomValues()</code> 作为浏览器随机性来源。<span class="text-accent font-bold">Soft</span> = 2 个词 + 符号 + 数字。<span class="text-accent font-bold">Firm</span> = 3 个词 + 符号 + 数字。<span class="text-accent font-bold">Extra Firm</span> = 4 个词 + 符号 + 数字。'],
         },
         {
           question: '这些密码有多安全？',
@@ -511,7 +511,7 @@ module.exports = {
         },
         {
           question: 'TofuPass 会跟踪什么吗？',
-          answer: [`没有分析统计、没有广告 Cookie、没有跟踪像素，也没有账户系统。有些页面会加载第三方资源，例如字体和前端库；${privacyLink('/zh-cn/privacy/', '隐私政策')}中有说明。`],
+          answer: [`没有分析统计、没有广告 Cookie、没有跟踪像素，也没有账户系统。请阅读我们的${privacyLink('/zh-cn/privacy/', '隐私政策')}。`],
         },
         {
           question: '我还应该使用密码管理器吗？',
@@ -567,7 +567,7 @@ module.exports = {
       section('كيف يعمل', 'faq-label-purple', 'text-[#5B9FD6]/15', [
         {
           question: 'كيف يعمل توليد كلمات المرور؟',
-          answer: ['يجمع TofuPass قوائم كلمات مختارة مع أرقام ورموز باستخدام <code>crypto.getRandomValues()</code> للعشوائية في المتصفح. <span class="text-[#FF7A7A] font-bold">Soft</span> = كلمتان + رمز + رقم. <span class="text-[#6BBF59] font-bold">Firm</span> = 3 كلمات + رمز + رقم. <span class="text-[#E6A800] font-bold">Extra Firm</span> = 4 كلمات + رمز + رقم.'],
+          answer: ['يجمع TofuPass قوائم كلمات مختارة مع أرقام ورموز باستخدام <code>crypto.getRandomValues()</code> للعشوائية في المتصفح. <span class="text-accent font-bold">Soft</span> = كلمتان + رمز + رقم. <span class="text-accent font-bold">Firm</span> = 3 كلمات + رمز + رقم. <span class="text-accent font-bold">Extra Firm</span> = 4 كلمات + رمز + رقم.'],
         },
         {
           question: 'ما مدى أمان كلمات المرور؟',
@@ -585,7 +585,7 @@ module.exports = {
         },
         {
           question: 'هل يتتبع TofuPass أي شيء؟',
-          answer: [`لا تحليلات، ولا ملفات تعريف ارتباط إعلانية، ولا بكسلات تتبع، ولا نظام حسابات. بعض الصفحات تحمل أصولا من أطراف ثالثة مثل الخطوط ومكتبات الواجهة؛ تشرح ${privacyLink('/ar/privacy/', 'سياسة الخصوصية')} ذلك.`],
+          answer: [`لا تحليلات، ولا ملفات تعريف ارتباط إعلانية، ولا بكسلات تتبع، ولا نظام حسابات. اقرأ ${privacyLink('/ar/privacy/', 'سياسة الخصوصية')}.`],
         },
         {
           question: 'هل يجب أن أستخدم مدير كلمات مرور أيضا؟',
@@ -641,7 +641,7 @@ module.exports = {
       section('Cara kerja', 'faq-label-purple', 'text-[#5B9FD6]/15', [
         {
           question: 'Bagaimana pembuatan kata sandi bekerja?',
-          answer: ['TofuPass menggabungkan daftar kata pilihan dengan angka dan simbol menggunakan <code>crypto.getRandomValues()</code> untuk keacakan di browser. <span class="text-[#FF7A7A] font-bold">Soft</span> = 2 kata + simbol + angka. <span class="text-[#6BBF59] font-bold">Firm</span> = 3 kata + simbol + angka. <span class="text-[#E6A800] font-bold">Extra Firm</span> = 4 kata + simbol + angka.'],
+          answer: ['TofuPass menggabungkan daftar kata pilihan dengan angka dan simbol menggunakan <code>crypto.getRandomValues()</code> untuk keacakan di browser. <span class="text-accent font-bold">Soft</span> = 2 kata + simbol + angka. <span class="text-accent font-bold">Firm</span> = 3 kata + simbol + angka. <span class="text-accent font-bold">Extra Firm</span> = 4 kata + simbol + angka.'],
         },
         {
           question: 'Seberapa aman kata sandinya?',
@@ -659,7 +659,7 @@ module.exports = {
         },
         {
           question: 'Apakah TofuPass melacak sesuatu?',
-          answer: [`Tidak ada analytics, tidak ada cookie iklan, tidak ada piksel pelacak, dan tidak ada sistem akun. Beberapa halaman memuat aset pihak ketiga seperti font dan library frontend; hal itu dijelaskan di ${privacyLink('/id/privacy/', 'kebijakan privasi')}.`],
+          answer: [`Tidak ada analytics, tidak ada cookie iklan, tidak ada piksel pelacak, dan tidak ada sistem akun. Baca ${privacyLink('/id/privacy/', 'kebijakan privasi')} kami.`],
         },
         {
           question: 'Haruskah saya memakai pengelola kata sandi juga?',
@@ -715,7 +715,7 @@ module.exports = {
       section('यह कैसे काम करता है', 'faq-label-purple', 'text-[#5B9FD6]/15', [
         {
           question: 'Password generation कैसे काम करती है?',
-          answer: ['TofuPass curated word lists को numbers और symbols के साथ combine करता है और browser randomness के लिए <code>crypto.getRandomValues()</code> use करता है। <span class="text-[#FF7A7A] font-bold">Soft</span> = 2 words + symbol + number। <span class="text-[#6BBF59] font-bold">Firm</span> = 3 words + symbol + number। <span class="text-[#E6A800] font-bold">Extra Firm</span> = 4 words + symbol + number।'],
+          answer: ['TofuPass curated word lists को numbers और symbols के साथ combine करता है और browser randomness के लिए <code>crypto.getRandomValues()</code> use करता है। <span class="text-accent font-bold">Soft</span> = 2 words + symbol + number। <span class="text-accent font-bold">Firm</span> = 3 words + symbol + number। <span class="text-accent font-bold">Extra Firm</span> = 4 words + symbol + number।'],
         },
         {
           question: 'Passwords कितने secure हैं?',
@@ -733,7 +733,7 @@ module.exports = {
         },
         {
           question: 'क्या TofuPass कुछ track करता है?',
-          answer: [`No analytics, no advertising cookies, no tracking pixels, और no account system। कुछ pages fonts और frontend libraries जैसे third-party assets load करते हैं; इसे ${privacyLink('/hi/privacy/', 'privacy policy')} explain करती है।`],
+          answer: [`हम विश्लेषण टूल, विज्ञापन कुकी या ट्रैकिंग पिक्सेल का इस्तेमाल नहीं करते। यहाँ कोई खाता नहीं बनाना पड़ता। हमारी ${privacyLink('/hi/privacy/', 'गोपनीयता नीति')} पढ़ें।`],
         },
         {
           question: 'क्या मुझे password manager भी use करना चाहिए?',
@@ -789,7 +789,7 @@ module.exports = {
       section('Как это работает', 'faq-label-purple', 'text-[#5B9FD6]/15', [
         {
           question: 'Как работает генерация паролей?',
-          answer: ['TofuPass объединяет подобранные списки слов с цифрами и символами, используя <code>crypto.getRandomValues()</code> для случайности в браузере. <span class="text-[#FF7A7A] font-bold">Soft</span> = 2 слова + символ + число. <span class="text-[#6BBF59] font-bold">Firm</span> = 3 слова + символ + число. <span class="text-[#E6A800] font-bold">Extra Firm</span> = 4 слова + символ + число.'],
+          answer: ['TofuPass объединяет подобранные списки слов с цифрами и символами, используя <code>crypto.getRandomValues()</code> для случайности в браузере. <span class="text-accent font-bold">Soft</span> = 2 слова + символ + число. <span class="text-accent font-bold">Firm</span> = 3 слова + символ + число. <span class="text-accent font-bold">Extra Firm</span> = 4 слова + символ + число.'],
         },
         {
           question: 'Насколько безопасны пароли?',
@@ -807,7 +807,7 @@ module.exports = {
         },
         {
           question: 'TofuPass что-нибудь отслеживает?',
-          answer: [`Нет аналитики, рекламных cookies, пикселей отслеживания и системы аккаунтов. Некоторые страницы загружают сторонние ресурсы, например шрифты и frontend-библиотеки; это объясняет ${privacyLink('/ru/privacy/', 'политика конфиденциальности')}.`],
+          answer: [`Нет аналитики, рекламных cookies, пикселей отслеживания и системы аккаунтов. Прочитайте ${privacyLink('/ru/privacy/', 'политику конфиденциальности')}.`],
         },
         {
           question: 'Стоит ли использовать менеджер паролей?',

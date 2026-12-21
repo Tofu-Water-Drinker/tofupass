@@ -1,6 +1,6 @@
 ---
 layout: base.njk
-title: 'Переводное издание: TofuPass'
+title: Парольные фразы — TofuPass
 pageKey: passphrases
 extraCss:
 - /assets/css/passphrases.css
@@ -13,31 +13,27 @@ lang: ru
 ---
 
 
-  <div class="passphrase-band" aria-hidden="true"></div>
 
   <main id="main-content" class="relative z-10 pt-24 pb-20 px-4">
     <div class="max-w-5xl mx-auto">
       <section class="passphrase-stage">
         <div class="passphrase-copy">
           <img width="500" height="500" src="/excited.webp" alt="Мисо в восторге" class="w-20 h-20 mb-5 mascot-glow" />
-          <p class="passphrase-kicker">Читать длинные секреты</p>
-          <h1 class="text-4xl sm:text-5xl font-black mb-4 text-[#4A3728] dark:text-[#F0E6D8]">Пасфразы</h1>
-          <p class="text-[#8B7355] dark:text-[#B8A890] text-base leading-relaxed max-w-md">Длинные секреты с меньшим трением для мест, где длина приветствуется, а запоминаемость важнее, чем соблюдение правил суетливого символа.</p>
-          <div class="passphrase-example" aria-hidden="true">цветущий-тигр-лист-туман</div>
+          <h1 class="text-4xl sm:text-5xl font-black mb-4 text-primary">Парольные фразы</h1>
+          <p class="text-secondary text-base leading-relaxed max-w-md">Длинные секреты с меньшим трением для мест, где длина приветствуется, а запоминаемость важнее, чем соблюдение правил суетливого символа.</p>
         </div>
 
-        <div class="passphrase-tool" aria-labelledby="passphraseToolTitle">
+        <div class="passphrase-tool paper" aria-labelledby="passphraseToolTitle">
           <div class="passphrase-tool-head">
             <div>
-              <p class="passphrase-kicker">генератор</p>
-              <h2 id="passphraseToolTitle" class="text-xl font-black text-[#4A3728] dark:text-[#F0E6D8]">Свежие фразы</h2>
+              <h2 id="passphraseToolTitle" class="text-xl font-black text-primary">Свежие фразы</h2>
             </div>
             <span class="passphrase-badge" id="passphraseCountBadge">4 слова</span>
           </div>
 
-          <button type="button" id="passphrasePanel" class="passphrase-panel" aria-labelledby="passphraseLabel passphraseDisplay" aria-describedby="passphraseHint">
-            <span id="passphraseLabel" class="sr-only">Сгенерированная парольная фраза</span>
-            <output id="passphraseDisplay" class="passphrase-display" aria-labelledby="passphraseLabel">Генерировать...</output>
+          <button type="button" id="passphrasePanel" class="passphrase-panel">
+            <span class="sr-only">Сгенерированная парольная фраза</span>
+            <span id="passphraseDisplay" class="passphrase-display" dir="auto">Генерировать...</span>
             <span id="passphraseHint" class="passphrase-hint">Нажмите Passphrase для копирования</span>
           </button>
 
@@ -46,7 +42,7 @@ lang: ru
           </div>
           <div id="passphraseStatus" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
-          <div class="passphrase-controls" aria-label="Варианты перефразирования">
+          <div class="passphrase-controls perforated" aria-label="Варианты перефразирования">
             <div>
               <div class="control-label" id="passphraseWordsLabel">Слова</div>
               <div class="segmented-control" data-control="count" role="group" aria-labelledby="passphraseWordsLabel">

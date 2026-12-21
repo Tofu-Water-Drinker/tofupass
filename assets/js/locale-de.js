@@ -7,13 +7,49 @@ window.tofupassLocale = {
     "uppercaseLetter": "Uppercase letter",
     "number": "Number",
     "symbol": "Symbol",
-    "capitalPrefix": "capital",
-    "angryMascotPhrase": "...",
+    "capitalPrefix": "groß",
+    "angryMascotPhrase": "Noch ein Versuch?",
     "passwordCopied": "Passwort kopiert.",
+    "previousCopied": "Vorheriges Passwort kopiert.",
     "copyFailed": "Kopieren fehlgeschlagen. Wählen Sie das Passwort aus und kopieren Sie es manuell.",
     "passwordGenerated": "Neues Passwort generiert."
   },
-  "mascotPhrases": [
-    "Kopiert"
-  ]
+  "letterNames": {
+    "ü": "U-Umlaut",
+    "ä": "A-Umlaut",
+    "ö": "O-Umlaut",
+    "ß": "Eszett",
+    "é": "E mit Akut"
+  },
+  "kidAlphabet": {
+    "a": "Apfel",
+    "b": "Ball",
+    "c": "Clown",
+    "d": "Dach",
+    "e": "Elefant",
+    "f": "Fisch",
+    "g": "Garten",
+    "h": "Hund",
+    "i": "Igel",
+    "j": "Jacke",
+    "k": "Katze",
+    "l": "Löwe",
+    "m": "Maus",
+    "n": "Nase",
+    "o": "Ohr",
+    "p": "Panda",
+    "q": "Qualle",
+    "r": "Regen",
+    "s": "Sonne",
+    "t": "Tiger",
+    "u": "Uhr",
+    "v": "Vogel",
+    "w": "Wolke",
+    "x": "Xylophon",
+    "y": "Yak",
+    "z": "Zebra"
+  },
+  "numberNames": {"0": "null", "1": "eins", "2": "zwei", "3": "drei", "4": "vier", "5": "fünf", "6": "sechs", "7": "sieben", "8": "acht", "9": "neun"},
+  "symbolNames": {"!": "Ausrufezeichen", "@": "At-Zeichen", "#": "Raute", "$": "Dollarzeichen", "?": "Fragezeichen", "*": "Sternchen"},
+  "mascotPhrases": ["Miso gefällt das!"]
 };

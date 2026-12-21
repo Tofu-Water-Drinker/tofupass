@@ -220,6 +220,13 @@ output span {
   display: inline-block;
   max-width: 100%;
 }
+output.measuring span {
+  width: max-content;
+  max-width: none;
+}
+output::highlight(word-digits) {
+  color: var(--number);
+}
 output::highlight(spoken) {
   color: var(--accent);
   text-decoration: underline 0.1em var(--accent);

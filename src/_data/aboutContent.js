@@ -67,7 +67,7 @@ module.exports = {
         },
         {
           question: 'Does TofuPass track anything?',
-          answer: [`No analytics, no advertising cookies, no tracking pixels, and no account system. ${privacyLink('/privacy/', 'privacy policy')}`],
+          answer: [`No analytics, no advertising cookies, no tracking pixels, and no account system. Read our ${privacyLink('/privacy/', 'privacy policy')}.`],
         },
         {
           question: 'Should I use a password manager too?',
@@ -141,7 +141,7 @@ module.exports = {
         },
         {
           question: '¿TofuPass rastrea algo?',
-          answer: [`No hay analítica, cookies de publicidad, píxeles de seguimiento ni sistema de cuentas. ${privacyLink('/es/privacy/', 'política de privacidad')}`],
+          answer: [`No hay analítica, cookies de publicidad, píxeles de seguimiento ni sistema de cuentas. Consulta nuestra ${privacyLink('/es/privacy/', 'política de privacidad')}.`],
         },
         {
           question: '¿También debería usar un gestor de contraseñas?',
@@ -215,7 +215,7 @@ module.exports = {
         },
         {
           question: 'O TofuPass rastreia alguma coisa?',
-          answer: [`Sem analytics, sem cookies de publicidade, sem pixels de rastreamento e sem sistema de contas. ${privacyLink('/pt/privacy/', 'política de privacidade')}`],
+          answer: [`Sem analytics, sem cookies de publicidade, sem pixels de rastreamento e sem sistema de contas. Leia nossa ${privacyLink('/pt/privacy/', 'política de privacidade')}.`],
         },
         {
           question: 'Também devo usar um gerenciador de senhas?',
@@ -289,7 +289,7 @@ module.exports = {
         },
         {
           question: 'TofuPass suit-il quelque chose ?',
-          answer: [`Pas d’analytics, pas de cookies publicitaires, pas de pixels de suivi et pas de système de compte. ${privacyLink('/fr/privacy/', 'politique de confidentialité')}`],
+          answer: [`Pas d’analytics, pas de cookies publicitaires, pas de pixels de suivi et pas de système de compte. Consultez notre ${privacyLink('/fr/privacy/', 'politique de confidentialité')}.`],
         },
         {
           question: 'Dois-je aussi utiliser un gestionnaire de mots de passe ?',
@@ -363,7 +363,7 @@ module.exports = {
         },
         {
           question: 'Trackt TofuPass irgendetwas?',
-          answer: [`Keine Analysen, keine Werbe-Cookies, keine Tracking-Pixel und kein Kontosystem. ${privacyLink('/de/privacy/', 'Datenschutzerklärung')}`],
+          answer: [`Keine Analysen, keine Werbe-Cookies, keine Tracking-Pixel und kein Kontosystem. Lies unsere ${privacyLink('/de/privacy/', 'Datenschutzerklärung')}.`],
         },
         {
           question: 'Sollte ich auch einen Passwortmanager verwenden?',
@@ -437,7 +437,7 @@ module.exports = {
         },
         {
           question: 'TofuPassは何かを追跡しますか？',
-          answer: [`分析、広告Cookie、トラッキングピクセル、アカウントシステムはありません。 ${privacyLink('/ja/privacy/', 'プライバシーポリシー')}`],
+          answer: [`分析、広告Cookie、トラッキングピクセル、アカウントシステムはありません。詳しくは${privacyLink('/ja/privacy/', 'プライバシーポリシー')}をご覧ください。`],
         },
         {
           question: 'パスワードマネージャーも使うべきですか？',
@@ -511,7 +511,7 @@ module.exports = {
         },
         {
           question: 'TofuPass 会跟踪什么吗？',
-          answer: [`没有分析统计、没有广告 Cookie、没有跟踪像素，也没有账户系统。 ${privacyLink('/zh-cn/privacy/', '隐私政策')}`],
+          answer: [`没有分析统计、没有广告 Cookie、没有跟踪像素，也没有账户系统。请阅读我们的${privacyLink('/zh-cn/privacy/', '隐私政策')}。`],
         },
         {
           question: '我还应该使用密码管理器吗？',
@@ -585,7 +585,7 @@ module.exports = {
         },
         {
           question: 'هل يتتبع TofuPass أي شيء؟',
-          answer: [`لا تحليلات، ولا ملفات تعريف ارتباط إعلانية، ولا بكسلات تتبع، ولا نظام حسابات. ${privacyLink('/ar/privacy/', 'سياسة الخصوصية')}`],
+          answer: [`لا تحليلات، ولا ملفات تعريف ارتباط إعلانية، ولا بكسلات تتبع، ولا نظام حسابات. اقرأ ${privacyLink('/ar/privacy/', 'سياسة الخصوصية')}.`],
         },
         {
           question: 'هل يجب أن أستخدم مدير كلمات مرور أيضا؟',
@@ -659,7 +659,7 @@ module.exports = {
         },
         {
           question: 'Apakah TofuPass melacak sesuatu?',
-          answer: [`Tidak ada analytics, tidak ada cookie iklan, tidak ada piksel pelacak, dan tidak ada sistem akun. ${privacyLink('/id/privacy/', 'kebijakan privasi')}`],
+          answer: [`Tidak ada analytics, tidak ada cookie iklan, tidak ada piksel pelacak, dan tidak ada sistem akun. Baca ${privacyLink('/id/privacy/', 'kebijakan privasi')} kami.`],
         },
         {
           question: 'Haruskah saya memakai pengelola kata sandi juga?',
@@ -733,7 +733,7 @@ module.exports = {
         },
         {
           question: 'क्या TofuPass कुछ track करता है?',
-          answer: [`No analytics, no advertising cookies, no tracking pixels, और no account system। ${privacyLink('/hi/privacy/', 'privacy policy')}`],
+          answer: [`हम विश्लेषण टूल, विज्ञापन कुकी या ट्रैकिंग पिक्सेल का इस्तेमाल नहीं करते। यहाँ कोई खाता नहीं बनाना पड़ता। हमारी ${privacyLink('/hi/privacy/', 'गोपनीयता नीति')} पढ़ें।`],
         },
         {
           question: 'क्या मुझे password manager भी use करना चाहिए?',
@@ -807,7 +807,7 @@ module.exports = {
         },
         {
           question: 'TofuPass что-нибудь отслеживает?',
-          answer: [`Нет аналитики, рекламных cookies, пикселей отслеживания и системы аккаунтов. ${privacyLink('/ru/privacy/', 'политика конфиденциальности')}`],
+          answer: [`Нет аналитики, рекламных cookies, пикселей отслеживания и системы аккаунтов. Прочитайте ${privacyLink('/ru/privacy/', 'политику конфиденциальности')}.`],
         },
         {
           question: 'Стоит ли использовать менеджер паролей?',

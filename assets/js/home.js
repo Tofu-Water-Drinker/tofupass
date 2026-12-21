@@ -40,6 +40,7 @@
     y: 'yankee',
     z: 'zulu',
   };
+  const hasKidAlphabet = document.documentElement.lang === 'en' || !!localeConfig.kidAlphabet;
   const kidAlphabet = localeConfig.kidAlphabet || {
     a: 'apple',
     b: 'bear',
@@ -197,14 +198,14 @@
   }
   function describe(char) {
     const lower = char.toLowerCase();
-    const dict = selection('mode') === 'nato' ? natoAlphabet : kidAlphabet;
+    const dict = hasKidAlphabet && selection('mode') === 'friendly' ? kidAlphabet : natoAlphabet;
     if (symbolNames[char]) return { char, kind: 'symbol', say: symbolNames[char] };
     if (numberNames[char]) return { char, kind: 'number', say: numberNames[char] };
     const upper = char !== lower;
     return {
       char,
       kind: upper ? 'upper' : 'lower',
-      say: (upper ? text.capitalPrefix + ' ' : '') + (dict[lower] || lower),
+      say: [upper && text.capitalPrefix, dict[lower]].filter(Boolean).join(' '),
     };
   }
   const $ = (id) => document.getElementById(id);
@@ -228,8 +229,13 @@
     output.style.fontSize = '';
     const max = parseFloat(getComputedStyle(output).fontSize);
     const available = output.clientWidth - 2;
+    if (available <= 0) return;
+    // Measure unwrapped words, including those wider than the ticket.
+    output.classList.add('measuring');
     const widths = [...output.children].map((el) => el.getBoundingClientRect().width);
+    output.classList.remove('measuring');
     const total = widths.reduce((a, b) => a + b, 0);
+    if (total <= 0) return;
     const floor = Math.min(max, innerWidth <= 700 ? 24 : 32);
     let next = (max * available) / total;
     if (next < floor) {
@@ -247,6 +253,23 @@
       next = Math.max(floor, Math.min(twoLines, (max * available) / widest));
     }
     output.style.fontSize = Math.min(max, Math.floor(next)) + 'px';
+  }
+
+  // Some translated words contain digits. Keep each word intact for wrapping and copying.
+  function markWordDigits() {
+    if (!CSS.highlights) return;
+    CSS.highlights.delete('word-digits');
+    const digits = new Highlight();
+    for (const part of output.querySelectorAll('.word')) {
+      const text = part.firstChild;
+      for (const match of text.data.matchAll(/\d+/g)) {
+        const range = new Range();
+        range.setStart(text, match.index);
+        range.setEnd(text, match.index + match[0].length);
+        digits.add(range);
+      }
+    }
+    if (digits.size) CSS.highlights.set('word-digits', digits);
   }
 
   // Highlight the matching character without splitting words or changing copied text.
@@ -283,7 +306,7 @@
     resizeGuide?.cancel();
     guide.style.setProperty('--start', oldHeight ? '0ms' : '200ms');
     const units = characters(current.password);
-    $('modes').hidden = !units.some((char) => {
+    $('modes').hidden = !hasKidAlphabet || !units.some((char) => {
       const key = char.toLowerCase();
       return natoAlphabet[key] !== kidAlphabet[key];
     });
@@ -297,11 +320,11 @@
         if (char === '*') letter.classList.add('asterisk');
         letter.textContent = char;
         pronunciation.dir = 'auto';
-        pronunciation.textContent = say === char ? '' : say;
+        pronunciation.textContent = say;
         pronunciation.hidden = !pronunciation.textContent;
         button.style.setProperty('--i', i);
         button.append(letter, ' ', pronunciation);
-        button.setAttribute('aria-label', (say === char ? char : char + ' ' + say) + ', ' + (i + 1) + ' / ' + letters.length);
+        button.setAttribute('aria-label', (say ? char + ' ' + say : char) + ', ' + (i + 1) + ' / ' + letters.length);
         button.onclick = () => mark(marked === i ? -1 : i);
         button.onkeydown = (event) => {
           const last = letters.length - 1;
@@ -395,6 +418,7 @@
         }),
       );
       fitPassword();
+      markWordDigits();
       marked = -1;
       stopIndex = 0;
       spell();

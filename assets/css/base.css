@@ -545,6 +545,11 @@ body .quiz-primary {
     justify-content: center;
   }
 }
+@media (max-width: 420px) {
+  .footer-support-link {
+    flex-basis: 100%;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   @keyframes arrive {
     from {

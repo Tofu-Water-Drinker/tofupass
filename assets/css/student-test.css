@@ -321,11 +321,9 @@
   align-items: start;
   width: 100%;
   min-height: 3.4rem;
-  padding: 0.85rem 0.4rem 0.85rem 0.75rem;
-  border: 0;
-  border-top: 2px solid var(--border-subtle);
-  border-inline-start: 4px solid transparent;
-  border-radius: 0;
+  padding: 14px;
+  border: 2px solid var(--cut);
+  border-radius: 14px;
   background: transparent;
   color: var(--text-primary);
   font-weight: 850;
@@ -336,24 +334,28 @@
     background 0.18s ease;
 }
 
-.quiz-option:last-child {
-  border-bottom: 2px solid var(--border-subtle);
+.quiz-option:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--tint);
 }
-
-.quiz-option:hover:not(:disabled),
-.quiz-option.is-selected {
-  border-inline-start-color: var(--accent);
-  background: rgba(91, 159, 214, 0.09);
-}
-
+.quiz-option.is-selected:not(:disabled),
 .quiz-option.is-correct {
-  border-inline-start-color: var(--accent);
-  background: rgba(107, 191, 89, 0.12);
+  background: var(--selected);
+  color: var(--on-selected);
+  border-color: var(--accent);
 }
-
 .quiz-option.is-wrong {
-  border-inline-start-color: var(--symbol);
-  background: rgba(255, 122, 122, 0.11);
+  border-color: var(--symbol);
+  background: var(--paper);
+}
+.quiz-option.is-correct .option-letter::after {
+  content: '✓';
+}
+.quiz-option.is-wrong .option-letter {
+  color: var(--symbol);
+}
+.quiz-option.is-wrong .option-letter::after {
+  content: '✗';
 }
 
 .option-letter {
@@ -821,8 +823,8 @@
   }
 
   .quiz-option {
-    grid-template-columns: 1.25rem 1fr;
-    padding: 0.8rem 0 0.8rem 0.65rem;
+    grid-template-columns: 1.5rem 1fr;
+    padding: 0.8rem;
   }
 
   .quiz-primary,
@@ -841,25 +843,6 @@
 .quiz-progress,
 .quiz-progress span {
   border-radius: 99px;
-}
-.quiz-options .quiz-option {
-  border-radius: 14px;
-  border: 2px solid var(--cut);
-  padding: 14px;
-  text-align: start;
-}
-.quiz-options .quiz-option.is-selected {
-  background: var(--selected);
-  color: var(--on-selected);
-  border-color: var(--accent);
-}
-.quiz-options .is-correct {
-  border-color: var(--accent);
-  background: var(--tint);
-}
-.quiz-options .is-wrong {
-  border-color: var(--symbol);
-  background: var(--paper);
 }
 @media (max-width: 980px) {
   .student-test-intro {

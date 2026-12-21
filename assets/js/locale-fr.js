@@ -7,12 +7,14 @@ window.tofupassLocale = {
     "uppercaseLetter": "Uppercase letter",
     "number": "Number",
     "symbol": "Symbol",
-    "capitalPrefix": "capital",
+    "capitalPrefix": "majuscule",
     "angryMascotPhrase": "...",
     "passwordCopied": "Mot de passe copié.",
     "copyFailed": "La copie a échoué. Sélectionnez le mot de passe et copiez-le manuellement.",
     "passwordGenerated": "Nouveau mot de passe généré."
   },
+  "numberNames": {"0": "zéro", "1": "un", "2": "deux", "3": "trois", "4": "quatre", "5": "cinq", "6": "six", "7": "sept", "8": "huit", "9": "neuf"},
+  "symbolNames": {"!": "point d’exclamation", "@": "arobase", "#": "dièse", "$": "dollar", "?": "point d’interrogation", "*": "astérisque"},
   "mascotPhrases": [
     "Copié"
   ]

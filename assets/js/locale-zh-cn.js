@@ -7,12 +7,14 @@ window.tofupassLocale = {
     "uppercaseLetter": "Uppercase letter",
     "number": "Number",
     "symbol": "Symbol",
-    "capitalPrefix": "capital",
+    "capitalPrefix": "大写",
     "angryMascotPhrase": "...",
     "passwordCopied": "密码已复制。",
     "copyFailed": "复制失败。请选择密码并手动复制。",
     "passwordGenerated": "已生成新密码。"
   },
+  "numberNames": {"0": "零", "1": "一", "2": "二", "3": "三", "4": "四", "5": "五", "6": "六", "7": "七", "8": "八", "9": "九"},
+  "symbolNames": {"!": "感叹号", "@": "艾特", "#": "井号", "$": "美元符号", "?": "问号", "*": "星号"},
   "mascotPhrases": [
     "已复制"
   ]

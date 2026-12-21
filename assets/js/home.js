@@ -211,6 +211,7 @@
   const output = $('password');
   const copyButton = $('copy');
   const guide = $('spell');
+  const rtl = document.documentElement.dir === 'rtl';
   const copyLabel = copyButton.textContent.trim();
   let current,
     marked = -1,
@@ -280,7 +281,12 @@
     const oldHeight = guide.getBoundingClientRect().height;
     resizeGuide?.cancel();
     guide.style.setProperty('--start', oldHeight ? '0ms' : '200ms');
-    const letters = characters(current.password).map(describe);
+    const units = characters(current.password);
+    $('modes').hidden = !units.some((char) => {
+      const key = char.toLowerCase();
+      return natoAlphabet[key] !== kidAlphabet[key];
+    });
+    const letters = units.map(describe);
     guide.replaceChildren(
       ...letters.map(({ char, kind, say }, i) => {
         const button = document.createElement('button');
@@ -289,16 +295,20 @@
         letter.className = kind;
         if (char === '*') letter.classList.add('asterisk');
         letter.textContent = char;
-        pronunciation.textContent = say;
+        pronunciation.dir = 'auto';
+        pronunciation.textContent = say === char ? '' : say;
+        pronunciation.hidden = !pronunciation.textContent;
         button.style.setProperty('--i', i);
         button.append(letter, ' ', pronunciation);
-        button.setAttribute('aria-label', char + ' ' + say + ', ' + (i + 1) + ' / ' + letters.length);
+        button.setAttribute('aria-label', (say === char ? char : char + ' ' + say) + ', ' + (i + 1) + ' / ' + letters.length);
         button.onclick = () => mark(marked === i ? -1 : i);
         button.onkeydown = (event) => {
           const last = letters.length - 1;
+          const next = Math.min(last, i + 1);
+          const previous = Math.max(0, i - 1);
           const byKey = {
-            ArrowRight: Math.min(last, i + 1),
-            ArrowLeft: Math.max(0, i - 1),
+            ArrowRight: rtl ? previous : next,
+            ArrowLeft: rtl ? next : previous,
             Home: 0,
             End: last,
           };
@@ -375,6 +385,7 @@
           const part = document.createElement('span');
           part.style.setProperty('--i', i);
           part.className = type;
+          part.dir = 'auto';
           if (text === '*') part.classList.add('asterisk');
           part.textContent = text;
           return part;

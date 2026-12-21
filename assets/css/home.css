@@ -678,6 +678,25 @@ dd {
     letter-spacing: -0.04em;
   }
 }
+/* Without relational selectors, let each radio show its own checked state. */
+@supports not selector(:has(*)) {
+  .choices:before {
+    content: none;
+  }
+  .choices label {
+    flex-direction: column;
+  }
+  .choices input.sr {
+    position: static;
+    width: 1rem;
+    height: 1rem;
+    clip-path: none;
+    accent-color: var(--accent);
+  }
+  .levels label span:before {
+    content: none;
+  }
+}
 @media (forced-colors: active) {
   .choices {
     border: 1px solid ButtonText;

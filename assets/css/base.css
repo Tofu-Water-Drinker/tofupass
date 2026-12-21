@@ -51,7 +51,10 @@ body {
     system-ui,
     sans-serif;
 }
-:focus-visible,
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
 label:has(input:focus-visible) {
   outline: 3px solid var(--focus);
   outline-offset: 4px;

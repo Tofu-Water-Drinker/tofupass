@@ -159,14 +159,15 @@
     const options = menu ? Array.from(menu.querySelectorAll('[data-language-option]')) : [];
 
     function setActiveLanguage(language) {
+      const code = languageCodes[language] || language.toUpperCase();
       select.value = language;
       if (currentLabel) {
-        currentLabel.textContent = languageCodes[language] || language.toUpperCase();
+        currentLabel.textContent = code;
       }
       if (button) {
         const baseLabel = button.getAttribute('data-label') || button.getAttribute('aria-label') || 'Language';
         if (!button.getAttribute('data-label')) button.setAttribute('data-label', baseLabel);
-        button.setAttribute('aria-label', `${baseLabel}: ${languageNames[language] || language}`);
+        button.setAttribute('aria-label', `${code} — ${baseLabel}: ${languageNames[language] || language}`);
       }
       options.forEach((option) => {
         const isSelected = option.dataset.languageCode === language;

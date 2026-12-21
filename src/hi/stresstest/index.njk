@@ -14,20 +14,21 @@ lang: hi
 
   <!-- CONTENT -->
   <main id="main-content" class="relative z-10 pt-28 pb-20 px-4">
-    <div class="max-w-xl mx-auto">
+    <div class="stress-stage mx-auto">
 
       <!-- Header -->
-      <div class="text-center mb-10">
-        <h1 class="text-4xl sm:text-5xl font-black mb-4 text-[#4A3728] dark:text-[#F0E6D8]"><span class="gradient-text">तनाव</span> परीक्षक</h1>
-        <p class="text-[#8B7355] dark:text-[#B8A890] text-base max-w-sm mx-auto">आपके पासवर्ड को क्रैक करने में कितना समय लगता है? क्या यह पहले से ही लीक हो चुका है?</p>
+      <div class="stress-intro">
+        <img width="128" height="128" src="/alert.webp" class="mascot-glow" alt="" />
+        <h1 class="text-4xl sm:text-5xl font-black mb-4 text-primary"><span class="gradient-text">तनाव</span> परीक्षक</h1>
+        <p class="text-secondary text-base max-w-sm mx-auto">आपके पासवर्ड को क्रैक करने में कितना समय लगता है? क्या यह पहले से ही लीक हो चुका है?</p>
       </div>
 
       <!-- MAIN CARD -->
-      <div class="main-card glass rounded-3xl p-6 sm:p-8 mb-6">
+      <div class="main-card paper">
 
         <!-- Password Input -->
         <div class="mb-6">
-          <label for="password" class="block text-xs font-bold text-[#8B7355] dark:text-[#B8A890] uppercase tracking-widest mb-2">आपका पासवर्ड</label>
+          <label for="password" class="block text-xs font-bold text-secondary uppercase tracking-widest mb-2">आपका पासवर्ड</label>
           <input
             id="password"
             type="password"
@@ -42,18 +43,24 @@ lang: hi
           <p id="passwordHelp" class="stress-helper">आपके ब्राउज़र में विश्लेषण होता है। TofuPass यह पासवर्ड प्राप्त नहीं करता.</p>
           <div class="flex items-center justify-between mt-2">
             <button type="button" onclick="toggleVisibility()" id="visBtn" aria-pressed="false" aria-controls="password"
-              class="text-xs text-[#8B7355]/50 dark:text-[#B8A890]/50 hover:text-[#4A3728] dark:hover:text-[#F0E6D8] transition-colors flex items-center gap-1">
-              <span id="visIcon" aria-hidden="true">👁</span> <span id="visText">दिखाएँ</span>
+              class="text-xs text-secondary transition-colors flex items-center gap-1">
+              <span class="inline-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                  <path class="eye-slash" d="M3 3 21 21"/>
+                </svg>
+              </span> <span id="visText">दिखाएँ</span>
             </button>
-            <div id="char-count" class="text-xs text-[#8B7355]/40 dark:text-[#B8A890]/40" aria-live="polite" aria-atomic="true"></div>
+            <div id="char-count" class="text-xs text-secondary" aria-live="polite" aria-atomic="true"></div>
           </div>
         </div>
 
         <!-- Strength Meter -->
         <div class="mb-6">
           <div class="flex items-center justify-between mb-2">
-            <span id="strengthText" class="text-xs font-bold text-[#8B7355] dark:text-[#B8A890] uppercase tracking-widest">शक्ति</span>
-            <span id="strength-label" class="strength-label text-[#8B7355]/50 dark:text-[#B8A890]/50 bg-[#6BBF59]/5 dark:bg-[#7DD668]/10">प्रतीक्षा</span>
+            <span id="strengthText" class="text-xs font-bold text-secondary uppercase tracking-widest">शक्ति</span>
+            <span id="strength-label" class="strength-label text-secondary bg-[#6BBF59]/5 dark:bg-[#7DD668]/10">प्रतीक्षा</span>
           </div>
           <div class="meter-track" role="meter" aria-labelledby="strengthText" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="प्रतीक्षा">
             <div id="meter-fill"></div>
@@ -63,11 +70,11 @@ lang: hi
         <!-- Hardware Select -->
         <div class="mb-6">
           <div class="flex items-center gap-2 mb-2">
-            <label class="text-xs font-bold text-[#8B7355] dark:text-[#B8A890] uppercase tracking-widest" for="hardware">हमलावर हार्डवेयर</label>
+            <label class="text-xs font-bold text-secondary uppercase tracking-widest" for="hardware">हमलावर हार्डवेयर</label>
             <div class="tooltip-wrap">
               <button type="button" class="tooltip-toggle" aria-expanded="false" aria-controls="hardwareHelp" aria-label="हमले के हार्डवेयर की व्याख्या खोलें">?</button>
               <div id="hardwareHelp" class="tooltip-content" hidden>
-                <strong class="text-[#4A3728] dark:text-[#F0E6D8]">हमला गति</strong> यह दर्शाता है कि हार्डवेयर प्रति सेकंड कितने पासवर्ड अनुमान लगा सकता है। आधुनिक जीपीयू ऑफ़लाइन डेटाबेस के खिलाफ प्रति सेकंड अरबों हैश का परीक्षण कर सकते हैं।
+                <strong class="text-primary">हमला गति</strong> यह दर्शाता है कि हार्डवेयर प्रति सेकंड कितने पासवर्ड अनुमान लगा सकता है। आधुनिक जीपीयू ऑफ़लाइन डेटाबेस के खिलाफ प्रति सेकंड अरबों हैश का परीक्षण कर सकते हैं।
               </div>
             </div>
           </div>
@@ -80,10 +87,10 @@ lang: hi
         </div>
 
         <!-- Time Display -->
-        <div class="mb-6 text-center py-6 border-y-2 border-[#6BBF59]/8 dark:border-[#7DD668]/12">
-          <div class="text-xs font-bold text-[#8B7355]/50 dark:text-[#B8A890]/50 uppercase tracking-widest mb-3">अनुमानित क्रैक टाइम</div>
+        <div class="perforated text-center">
+          <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-3">अनुमानित क्रैक टाइम</div>
           <div id="time-display">अभी तक नहीं</div>
-          <div id="scanning-text" class="text-xs text-[#8B7355]/40 dark:text-[#B8A890]/40 mt-2 h-4"></div>
+          <div id="scanning-text" class="text-xs text-secondary mt-2 h-4"></div>
         </div>
 
         <!-- Breach Alert -->
@@ -91,9 +98,9 @@ lang: hi
           <div class="flex items-start gap-3">
             <div class="text-2xl">🚨</div>
             <div>
-              <div class="font-bold text-[#FF7A7A] text-sm mb-1">डेटा ब्रेच में पाया गया</div>
-              <p id="breach-text" class="text-[#4A3728]/70 dark:text-[#F0E6D8]/70 text-sm leading-relaxed"></p>
-              <p class="text-[#8B7355]/50 dark:text-[#B8A890]/50 text-xs mt-2">तुरंत इस पासवर्ड का उपयोग करना बंद करें। ऊपर एक नया जनरेट करें।</p>
+              <div class="font-bold text-berry text-sm mb-1">डेटा ब्रेच में पाया गया</div>
+              <p id="breach-text" class="text-primary text-sm leading-relaxed"></p>
+              <p class="text-secondary text-xs mt-2">तुरंत इस पासवर्ड का उपयोग करना बंद करें। ऊपर एक नया जनरेट करें।</p>
             </div>
           </div>
         </div>
@@ -101,37 +108,37 @@ lang: hi
       </div>
 
       <!-- How it works / Privacy note -->
-      <div class="glass rounded-2xl p-5 mb-6">
+      <div class="stress-privacy">
         <div class="flex items-start gap-3">
           <div class="text-xl mt-0.5">
             <div class="tooltip-wrap">
-              <button type="button" class="tooltip-toggle tooltip-key" aria-expanded="false" aria-controls="breachHelp" aria-label="ब्रीच जांच की व्याख्या खोलें">🔑</button>
-              <div id="breachHelp" class="tooltip-content" style="left: 0; transform: none;" hidden>
-                <strong class="text-[#4A3728] dark:text-[#F0E6D8]">K-Anonymity</strong>केवल आपके पासवर्ड के पहले 5 अक्षरों को मैं Been Pwned हूँ। पूर्ण हैश और आपका वास्तविक पासवर्ड कभी भी आपके डिवाइस को छोड़ नहीं देता है। एपीआई उस उपसर्ग के साथ सभी हैश लौटाता है और मिलान स्थानीय रूप से किया जाता है।
+              <button type="button" class="tooltip-toggle tooltip-key" aria-expanded="false" aria-controls="breachHelp" aria-label="ब्रीच जांच की व्याख्या खोलें"><span class="inline-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6q0 5 8 9 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></span></button>
+              <div id="breachHelp" class="tooltip-content" hidden>
+                <strong class="text-primary">K-Anonymity</strong>केवल आपके पासवर्ड के पहले 5 अक्षरों को मैं Been Pwned हूँ। पूर्ण हैश और आपका वास्तविक पासवर्ड कभी भी आपके डिवाइस को छोड़ नहीं देता है। एपीआई उस उपसर्ग के साथ सभी हैश लौटाता है और मिलान स्थानीय रूप से किया जाता है।
               </div>
             </div>
           </div>
           <div>
-            <div class="font-semibold text-[#4A3728] dark:text-[#F0E6D8] text-sm mb-1">गोपनीयता-संरक्षित ब्रीच जांच</div>
-            <p class="text-[#8B7355] dark:text-[#B8A890] text-xs leading-relaxed">ब्रीच डिटेक्शन का उपयोग करता है <strong class="text-[#4A3728] dark:text-[#F0E6D8]">K-Anonymity</strong> I Been Pwned. आपका वास्तविक पासवर्ड कभी संचारित नहीं होता है। केवल 5-character hash prefix भेजा जाता है। अधिक जानने के लिए कुंजी आइकन होवर करें।</p>
+            <div class="font-semibold text-primary text-sm mb-1">गोपनीयता-संरक्षित ब्रीच जांच</div>
+            <p class="text-secondary text-xs leading-relaxed">ब्रीच डिटेक्शन का उपयोग करता है <strong class="text-primary">K-Anonymity</strong> I Been Pwned. आपका वास्तविक पासवर्ड कभी संचारित नहीं होता है। केवल 5-character hash prefix भेजा जाता है। अधिक जानने के लिए कुंजी आइकन होवर करें।</p>
           </div>
         </div>
       </div>
       <div id="stressStatus" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
       <!-- Stats Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div class="stress-stats">
         <div class="stat-box">
-          <div class="text-lg font-black text-[#4A3728] dark:text-[#F0E6D8]" id="stat-length">0</div>
-          <div class="text-xs text-[#8B7355]/60 dark:text-[#B8A890]/60 mt-1">वर्ण</div>
+          <div class="text-lg font-black text-primary" id="stat-length">0</div>
+          <div class="text-xs text-secondary mt-1">वर्ण</div>
         </div>
         <div class="stat-box">
-          <div class="text-lg font-black text-[#4A3728] dark:text-[#F0E6D8]" id="stat-pool">0</div>
-          <div class="text-xs text-[#8B7355]/60 dark:text-[#B8A890]/60 mt-1">पूल का आकार</div>
+          <div class="text-lg font-black text-primary" id="stat-pool">0</div>
+          <div class="text-xs text-secondary mt-1">पूल का आकार</div>
         </div>
         <div class="stat-box">
-          <div class="text-lg font-black text-[#4A3728] dark:text-[#F0E6D8]" id="stat-entropy">0</div>
-          <div class="text-xs text-[#8B7355]/60 dark:text-[#B8A890]/60 mt-1">Entropy के बिट्स</div>
+          <div class="text-lg font-black text-primary" id="stat-entropy">0</div>
+          <div class="text-xs text-secondary mt-1">Entropy के बिट्स</div>
         </div>
       </div>
 

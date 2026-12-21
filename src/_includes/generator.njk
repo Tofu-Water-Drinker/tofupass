@@ -1,0 +1,85 @@
+{% set locale = page.url.split('/')[1] or 'en' %}
+{% set g = generator[locale] %}
+{% set prefix = '' if locale == 'en' else '/' + locale %}
+<svg aria-hidden="true" style="position:absolute;width:0;height:0">
+ <defs>
+  <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="14" rx="3"/><path d="M15.5 5a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v9a3 3 0 0 0 2 2.8"/></symbol>
+ </defs>
+</svg>
+<main class="wrap" id="main-content">
+ <h1 class="sr">{{ g.title }}</h1>
+ <div class="ticket" id="create">
+  <div class="top">
+   <a class="mascot" href="{{ prefix }}/miso/" aria-label="Miso">
+    <div class="miso">
+     <!-- Match the original 512px artwork so only the expression changes. -->
+     <svg class="excited" viewBox="0 0 512 512" aria-hidden="true">
+      <ellipse cx="272" cy="303" rx="27" ry="31"/>
+      <ellipse cx="400" cy="303" rx="27" ry="31"/>
+      <g fill="#fff"><circle cx="280" cy="292" r="8"/><circle cx="408" cy="292" r="8"/></g>
+      <path d="M303 329Q303 319 313 319H359Q369 319 369 329C369 379 303 379 303 329Z"/>
+      <g fill="#fd9ea9">
+       <path d="M316 332H356C353 360 319 360 316 332Z"/>
+       <ellipse cx="254" cy="339" rx="30" ry="24"/>
+       <ellipse cx="418" cy="339" rx="30" ry="24"/>
+      </g>
+     </svg>
+    </div>
+    <svg class="glints" viewBox="0 0 320 290" aria-hidden="true">
+     <path d="M65 40Q67 57 81 59Q67 61 65 78Q63 61 49 59Q63 57 65 40"/>
+     <path d="M38 74Q39 84 47 85Q39 86 38 96Q37 86 29 85Q37 84 38 74"/>
+     <path d="M272 66Q274 79 284 80Q274 81 272 94Q270 81 260 80Q270 79 272 66"/>
+    </svg>
+   </a>
+   <div class="work">
+    <fieldset class="choices levels" id="levels" disabled>
+     <legend class="sr">{{ g.choose }}</legend>
+     <label><input class="sr" type="radio" name="level" value="soft" checked>{{ g.soft }} <span>2 {{ g.words }}</span></label>
+     <label><input class="sr" type="radio" name="level" value="firm">{{ g.firm }} <span>3 {{ g.words }}</span></label>
+     <label><input class="sr" type="radio" name="level" value="extra">{{ g.extra }} <span>4 {{ g.words }}</span></label>
+    </fieldset>
+    <div class="output"><output id="password" dir="ltr" aria-label="{{ g.title }}" aria-live="off"></output></div>
+    <div class="actions">
+     <button class="primary action" id="copy" data-copied="{{ g.copied }}" disabled><svg class="sheets" aria-hidden="true"><use href="#copy-icon"/></svg><svg class="tick" aria-hidden="true" viewBox="0 0 24 24"><path pathLength="1" d="m4 12 5 5L20 6"/></svg><span>{{ g.copy }}</span></button>
+     <button class="action" id="another" disabled aria-label="{{ g.generate }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v6h-6M4 20v-6h6M4.5 8A8.3 8.3 0 0 1 20 10M4 14a8.3 8.3 0 0 0 15.5 2"/></svg><span><span class="wide">{{ g.generate }}</span><span class="compact">{{ g.short }}</span></span></button>
+    </div>
+    <p class="privacy-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>{{ g.privacy }}</p>
+    <div id="feedback" data-error="{{ g.error }}" role="alert"></div>
+    <div id="status" class="sr" role="status"></div>
+    <noscript>{% if locale == "en" %}Enable JavaScript to generate a password in your browser.{% else %}{{ g.error }} (JavaScript){% endif %}</noscript>
+   </div>
+  </div>
+  <div class="perf" aria-hidden="true"><div class="perf-line"></div></div>
+  <section class="guide" aria-labelledby="guideTitle">
+   <div class="guide-head">
+    <div>
+     <h2 id="guideTitle"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11.5a9 9 0 0 1-9 9c-1.5 0-3-.4-4.2-1L3 21l1.3-4.8a9 9 0 1 1 16.7-4.7Z"/><path d="M8 11v1m4-4v7m4-5v3"/></svg>{{ g.read }}</h2>
+     <p id="instructions">{{ g.hint }}{% if locale == "en" %}<span class="sr"> Use the left and right arrow keys to move through the password.</span>{% endif %}</p>
+    </div>
+    <fieldset class="choices modes" id="modes" disabled>
+     <legend class="sr">{{ g.read }}</legend>
+     <label><input type="radio" class="sr" name="mode" value="nato" checked>NATO</label>
+     <label><input type="radio" class="sr" name="mode" value="friendly">{{ g.friendly }}</label>
+    </fieldset>
+   </div>
+   <div id="spell" dir="ltr" role="group" aria-label="{{ g.read }}" aria-describedby="instructions"></div>
+  </section>
+ </div>
+ <div class="closing">
+  <section class="why">
+   <h2>{{ g.phone }}</h2>
+   <p>{{ g.help }}</p>
+   {% if locale == "en" %}<p>For a classroom login, try {{ g.friendly }}. “B as in bear” might be easier to follow than “B as in bravo.”</p>{% endif %}
+  </section>
+  <section class="recipes">
+   <h2>{{ g.choose }}</h2>
+   <p>{{ g.detail }}</p>
+   <dl>
+    <div class="recipe"><dt>{{ g.soft }}</dt><dd dir="ltr">CalmFern!42</dd></div>
+    <div class="recipe"><dt>{{ g.firm }}</dt><dd dir="ltr">CalmFernIris!42</dd></div>
+    <div class="recipe"><dt>{{ g.extra }}</dt><dd dir="ltr">CalmFernSoftIris!42</dd></div>
+   </dl>
+   <p>{% if locale == "en" %}Need a longer string of words? {% endif %}<a href="{{ prefix }}/passphrases/">{{ g.phrase }}</a></p>
+  </section>
+ </div>
+</main>

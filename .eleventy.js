@@ -1,4 +1,8 @@
 module.exports = function (eleventyConfig) {
+  // A local preview may use the public stub. Production always requests the real list.
+  eleventyConfig.addGlobalData("useSampleWords", () =>
+    process.env.ELEVENTY_RUN_MODE === "serve" && !require("node:fs").existsSync("assets/js/wordlists.js")
+  );
   eleventyConfig.addPassthroughCopy("assets");
   eleventyConfig.addPassthroughCopy("cheater");
   eleventyConfig.addPassthroughCopy("tofu.png");
@@ -12,7 +16,6 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("favicon.ico");
   eleventyConfig.addPassthroughCopy("robots.txt");
   eleventyConfig.addPassthroughCopy("sitemap.xml");
-  eleventyConfig.addPassthroughCopy("Offline");
 
   return {
     dir: {

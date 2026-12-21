@@ -13,31 +13,27 @@ lang: hi
 ---
 
 
-  <div class="passphrase-band" aria-hidden="true"></div>
 
   <main id="main-content" class="relative z-10 pt-24 pb-20 px-4">
     <div class="max-w-5xl mx-auto">
       <section class="passphrase-stage">
         <div class="passphrase-copy">
           <img width="500" height="500" src="/excited.webp" alt="Miso देख उत्साहित" class="w-20 h-20 mb-5 mascot-glow" />
-          <p class="passphrase-kicker">लंबे समय तक रहस्य</p>
-          <h1 class="text-4xl sm:text-5xl font-black mb-4 text-[#4A3728] dark:text-[#F0E6D8]">पास्फ्रास</h1>
-          <p class="text-[#8B7355] dark:text-[#B8A890] text-base leading-relaxed max-w-md">लंबे समय तक, निचले-घर्षण रहस्य उन जगहों के लिए जहां लंबाई का स्वागत है और यादगारता भविष्य के प्रतीक नियमों की बैठक की तुलना में अधिक होती है।</p>
-          <div class="passphrase-example" aria-hidden="true">खिलना</div>
+          <h1 class="text-4xl sm:text-5xl font-black mb-4 text-primary">पास्फ्रास</h1>
+          <p class="text-secondary text-base leading-relaxed max-w-md">लंबे समय तक, निचले-घर्षण रहस्य उन जगहों के लिए जहां लंबाई का स्वागत है और यादगारता भविष्य के प्रतीक नियमों की बैठक की तुलना में अधिक होती है।</p>
         </div>
 
-        <div class="passphrase-tool" aria-labelledby="passphraseToolTitle">
+        <div class="passphrase-tool paper" aria-labelledby="passphraseToolTitle">
           <div class="passphrase-tool-head">
             <div>
-              <p class="passphrase-kicker">जेनरेटर</p>
-              <h2 id="passphraseToolTitle" class="text-xl font-black text-[#4A3728] dark:text-[#F0E6D8]">ताजा passphrase</h2>
+              <h2 id="passphraseToolTitle" class="text-xl font-black text-primary">ताजा passphrase</h2>
             </div>
             <span class="passphrase-badge" id="passphraseCountBadge">4 शब्द</span>
           </div>
 
           <button type="button" id="passphrasePanel" class="passphrase-panel" aria-labelledby="passphraseLabel passphraseDisplay" aria-describedby="passphraseHint">
             <span id="passphraseLabel" class="sr-only">जनरेट किया गया पासफ्रेज</span>
-            <output id="passphraseDisplay" class="passphrase-display" aria-labelledby="passphraseLabel">जनरेटिंग ...</output>
+            <output id="passphraseDisplay" class="passphrase-display" dir="auto" aria-labelledby="passphraseLabel">जनरेटिंग ...</output>
             <span id="passphraseHint" class="passphrase-hint">कॉपी करने के लिए पासफ्रेज़ पर क्लिक करें</span>
           </button>
 
@@ -46,7 +42,7 @@ lang: hi
           </div>
           <div id="passphraseStatus" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
-          <div class="passphrase-controls" aria-label="Passphrase विकल्प">
+          <div class="passphrase-controls perforated" aria-label="Passphrase विकल्प">
             <div>
               <div class="control-label" id="passphraseWordsLabel">शब्द</div>
               <div class="segmented-control" data-control="count" role="group" aria-labelledby="passphraseWordsLabel">

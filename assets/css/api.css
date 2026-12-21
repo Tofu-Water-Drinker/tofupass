@@ -8,7 +8,7 @@
 }
 
 .api-kicker {
-  color: #6BBF59;
+  color: var(--accent);
   font-size: 0.72rem;
   font-weight: 900;
   letter-spacing: 0.12em;
@@ -26,37 +26,27 @@
 .api-action-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  min-height: 2rem;
-  padding: 0.1rem 0;
-  border-bottom: 2px solid rgba(107, 191, 89, 0.32);
-  color: #5AA84D;
-  font-size: 0.82rem;
-  font-weight: 900;
-  text-decoration: none;
-  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-  white-space: nowrap;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  background: var(--leaf);
+  color: var(--on-leaf);
+  font-weight: 850;
+  border-radius: 99px;
+  padding: 12px 22px;
+  min-height: 48px;
 }
-
-html.dark .api-action-link {
-  color: #7DD668;
-}
-
 .api-action-link.secondary {
-  color: var(--text-secondary);
-  border-bottom-color: rgba(139, 115, 85, 0.28);
+  background: var(--paper);
+  color: var(--text-primary);
 }
-
 .api-action-link:hover {
-  transform: translateY(-1px);
-  border-color: rgba(107, 191, 89, 0.7);
-  color: #6BBF59;
+  background: var(--text-primary);
+  color: var(--paper);
 }
-
-.api-action-link .inline-icon {
-  font-size: 1rem;
+.api-hero-actions {
+  gap: 10px;
 }
-
 .api-spec-row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -102,15 +92,17 @@ html.dark .api-action-link {
 
 .api-section {
   padding: 1.1rem 0;
-  border-top: 2px solid rgba(139, 195, 74, 0.11);
+  border-top: 4px dotted var(--cut);
 }
 
 /* Code blocks */
 .code-block,
 .api-mini-code {
-  background: var(--code-bg);
+  background: var(--paper);
+  direction: ltr;
+  min-width: 0;
   border: 2px solid rgba(139, 195, 74, 0.12);
-  border-radius: 8px;
+  border-radius: 18px;
   padding: 16px 20px;
   overflow-x: auto;
   position: relative;
@@ -127,75 +119,39 @@ html.dark .api-action-link {
   color: var(--text-primary);
   font-size: 0.85rem;
   line-height: 1.7;
-  white-space: pre;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .copy-code-btn {
-  position: absolute;
-  top: 10px;
-  right: 12px;
-  background: rgba(107, 191, 89, 0.08);
-  border: 1px solid rgba(107, 191, 89, 0.15);
-  color: #6BBF59;
-  font-size: 0.72rem;
-  padding: 4px 10px;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
-  font-family: 'Nunito', 'Inter', sans-serif;
+  display: block;
+  background: var(--paper);
+  color: var(--accent);
+  padding: 8px 18px;
+  border-radius: 100px;
+  min-height: 42px;
   font-weight: 900;
+  margin: 0 0 12px auto;
 }
-
-.copy-code-btn:hover {
-  background: rgba(107, 191, 89, 0.15);
-  color: #5AA84D;
-  transform: translateY(-1px);
-}
-
-/* Gradient text */
-.gradient-text {
-  background: linear-gradient(135deg, #FF9EAF 0%, #9B6DD7 40%, #5B9FD6 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Glass card (warm) */
-.glass {
-  background: var(--bg-surface);
-  border: 2px solid rgba(139, 195, 74, 0.1);
-  border-radius: 8px;
-}
-
-/* Method badge */
+.copy-code-btn:hover,
 .method-get {
-  background: rgba(107, 191, 89, 0.1);
-  color: #6BBF59;
-  border: 1px solid rgba(107, 191, 89, 0.2);
-  border-radius: 6px !important;
+  color: var(--on-selected);
+  background: var(--selected);
 }
-
-/* Endpoint cards */
+.method-get {
+  border-radius: 99px;
+}
 .endpoint-card {
-  background: color-mix(in srgb, var(--bg-surface) 66%, transparent);
-  border: 1px solid rgba(139, 195, 74, 0.14);
-  border-radius: 8px;
-  box-shadow: none;
-  transition: border-color 0.25s ease, background 0.25s ease;
+  background: var(--paper);
+  border-radius: var(--radius);
 }
-
-.endpoint-card:hover {
-  border-color: rgba(107, 191, 89, 0.25);
-  background: color-mix(in srgb, var(--bg-surface) 82%, transparent);
-}
-
 .endpoint-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   padding: 1.25rem 1.5rem;
-  border-bottom: 1px solid rgba(107, 191, 89, 0.1);
+  border-bottom: 4px dotted var(--cut);
 }
 
 .endpoint-title {
@@ -213,14 +169,14 @@ html.dark .api-action-link {
 }
 
 .response-type {
-  color: color-mix(in srgb, var(--text-secondary) 72%, transparent);
+  color: var(--text-secondary);
 }
 
 /* Parameter tables */
 .param-table {
   overflow: hidden;
   border: 2px solid rgba(139, 195, 74, 0.1);
-  border-radius: 8px;
+  border-radius: 18px;
   background: var(--bg-surface);
 }
 
@@ -240,7 +196,7 @@ html.dark .api-action-link {
 }
 
 .param-head {
-  color: color-mix(in srgb, var(--text-secondary) 60%, transparent);
+  color: var(--text-secondary);
   font-size: 0.7rem;
   font-weight: 900;
   letter-spacing: 0.08em;
@@ -264,7 +220,7 @@ html.dark .api-action-link {
   gap: 0.45rem;
   padding: 1rem;
   border: 2px solid rgba(139, 195, 74, 0.1);
-  border-radius: 8px;
+  border-radius: 18px;
   background: rgba(107, 191, 89, 0.035);
 }
 
@@ -289,34 +245,73 @@ html.dark .api-action-link {
 /* Status badges */
 .status-200 {
   background: rgba(107, 191, 89, 0.08);
-  color: #6BBF59;
+  color: var(--accent);
   border: 1px solid rgba(107, 191, 89, 0.2);
 }
 
 .status-400 {
   background: rgba(255, 122, 122, 0.08);
-  color: #FF7A7A;
+  color: var(--symbol);
   border: 1px solid rgba(255, 122, 122, 0.2);
 }
 
 .status-429 {
   background: rgba(255, 209, 102, 0.12);
-  color: #D59A00;
+  color: var(--caution);
   border: 1px solid rgba(255, 209, 102, 0.3);
 }
 
 html.dark .status-429 {
-  color: #FFD166;
+  color: #ffd166;
 }
 
 /* Syntax colors */
-.tok-key { color: #9B6DD7; }
-.tok-str { color: #6BBF59; }
-.tok-num { color: #E6A800; }
-.tok-url { color: #5B9FD6; }
-.tok-comment { color: rgba(139, 115, 85, 0.5); }
-html.dark .tok-comment { color: rgba(184, 168, 144, 0.55); }
-
+.tok-key {
+  color: var(--symbol);
+}
+.tok-str {
+  color: var(--accent);
+}
+.tok-num {
+  color: var(--caution);
+}
+.tok-url {
+  color: var(--number);
+}
+.tok-comment {
+  color: var(--text-secondary);
+}
+.endpoint-card .code-block,
+.glass .code-block {
+  background: var(--tint);
+}
+.api-section .text-sm,
+.param-row,
+.endpoint-desc {
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+.api-section .text-xs,
+.api-spec-label,
+.api-kicker {
+  font-size: 0.82rem;
+  letter-spacing: 0.045em;
+}
+.api-section .flex-1,
+.api-hero > div {
+  min-width: 0;
+}
+.api-section .mono,
+code {
+  unicode-bidi: isolate;
+  direction: ltr;
+}
+.api-hero {
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 32%);
+}
+.api-spec-row {
+  border-block: 3px dotted var(--cut);
+}
 @media (max-width: 860px) {
   .api-hero {
     grid-template-columns: 1fr;

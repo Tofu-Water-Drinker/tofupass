@@ -15,17 +15,17 @@
 {% set isPortuguese = currentLang == 'pt' %}
 {% set isLocalized = currentLang != 'en' %}
 {% set localeMeta = {
-  en: { lang: 'en', prefix: '', home: 'Home', passphrases: 'Passphrases', stresstest: 'Stress Tester', good: 'Guide', api: 'API', about: 'About', why: 'Why TofuPass', privacy: 'Privacy', source: 'Source', tagline: 'Open source · No tracking · No accounts', made: 'Made with', by: 'by', theme: 'Toggle dark mode', menu: 'Toggle navigation menu', homeAria: 'TofuPass Home', label: 'Language', dir: 'ltr', announceTitle: 'TofuPass speaks more languages now!', announceBody: 'Generate friendly passwords in Spanish, Portuguese, French, German, Japanese, Chinese, Arabic, Indonesian, Hindi, and Russian. Pick your language from the menu and TofuPass will remember it.', announceDismiss: 'Dismiss announcement' },
-  es: { lang: 'es-MX', prefix: '/es', home: 'Inicio', passphrases: 'Frases', stresstest: 'Probador', good: 'Guía', api: 'API', about: 'Acerca de', why: 'Por qué TofuPass', privacy: 'Privacidad', source: 'Código', tagline: 'Código abierto · Sin rastreo · Sin cuentas', made: 'Hecho con', by: 'por', theme: 'Cambiar modo oscuro', menu: 'Abrir menú de navegación', homeAria: 'Inicio de TofuPass', label: 'Idioma', dir: 'ltr', announceTitle: '¡TofuPass ahora habla más idiomas!', announceBody: 'Genera contraseñas amigables en español, portugués, francés, alemán, japonés, chino, árabe, indonesio, hindi y ruso. Elige tu idioma en el menú y TofuPass lo recordará.', announceDismiss: 'Cerrar aviso' },
-  pt: { lang: 'pt-BR', prefix: '/pt', home: 'Início', passphrases: 'Frases', stresstest: 'Teste', good: 'Guia', api: 'API', about: 'Sobre', why: 'Por que TofuPass', privacy: 'Privacidade', source: 'Código', tagline: 'Código aberto · Sem rastreamento · Sem contas', made: 'Feito com', by: 'por', theme: 'Alternar modo escuro', menu: 'Abrir menu de navegação', homeAria: 'Início do TofuPass', label: 'Idioma', dir: 'ltr', announceTitle: 'TofuPass fala mais idiomas agora!', announceBody: 'Gere senhas amigáveis em espanhol, português, francês, alemão, japonês, chinês, árabe, indonésio, hindi e russo. Escolha seu idioma no menu e o TofuPass vai lembrar.', announceDismiss: 'Fechar aviso' },
-  fr: { lang: 'fr', prefix: '/fr', home: 'Accueil', passphrases: 'Phrases', stresstest: 'Test', good: 'Guide', api: 'API', about: 'À propos', why: 'Pourquoi TofuPass', privacy: 'Confidentialité', source: 'Code', tagline: 'Code ouvert · Sans suivi · Sans compte', made: 'Fait avec', by: 'par', theme: 'Basculer le mode sombre', menu: 'Ouvrir le menu', homeAria: 'Accueil TofuPass', label: 'Langue', dir: 'ltr', announceTitle: 'TofuPass parle plus de langues maintenant !', announceBody: 'Générez des mots de passe conviviaux en espagnol, portugais, français, allemand, japonais, chinois, arabe, indonésien, hindi et russe. Choisissez votre langue dans le menu et TofuPass s’en souviendra.', announceDismiss: 'Fermer l’annonce' },
-  de: { lang: 'de', prefix: '/de', home: 'Start', passphrases: 'Phrasen', stresstest: 'Tester', good: 'Leitfaden', api: 'API', about: 'Über', why: 'Warum TofuPass', privacy: 'Datenschutz', source: 'Code', tagline: 'Open Source · Kein Tracking · Keine Konten', made: 'Gemacht mit', by: 'von', theme: 'Dunkelmodus umschalten', menu: 'Navigation öffnen', homeAria: 'TofuPass Start', label: 'Sprache', dir: 'ltr', announceTitle: 'TofuPass spricht jetzt mehr Sprachen!', announceBody: 'Erzeuge freundliche Passwörter auf Spanisch, Portugiesisch, Französisch, Deutsch, Japanisch, Chinesisch, Arabisch, Indonesisch, Hindi und Russisch. Wähle deine Sprache im Menü und TofuPass merkt sie sich.', announceDismiss: 'Hinweis schließen' },
-  ja: { lang: 'ja', prefix: '/ja', home: 'ホーム', passphrases: 'フレーズ', stresstest: 'テスト', good: 'ガイド', api: 'API', about: '概要', why: 'TofuPassの理由', privacy: 'プライバシー', source: 'コード', tagline: 'オープンソース · 追跡なし · アカウント不要', made: '作成', by: 'by', theme: 'ダークモード切替', menu: 'ナビゲーションを開く', homeAria: 'TofuPass ホーム', label: '言語', dir: 'ltr', announceTitle: 'TofuPass がさらに多くの言語に対応しました！', announceBody: 'スペイン語、ポルトガル語、フランス語、ドイツ語、日本語、中国語、アラビア語、インドネシア語、ヒンディー語、ロシア語で使いやすいパスワードを生成できます。メニューで言語を選ぶと、TofuPass が記憶します。', announceDismiss: 'お知らせを閉じる' },
-  'zh-cn': { lang: 'zh-CN', prefix: '/zh-cn', home: '首页', passphrases: '短语', stresstest: '测试', good: '指南', api: 'API', about: '关于', why: '为什么 TofuPass', privacy: '隐私', source: '代码', tagline: '开源 · 无跟踪 · 无账户', made: '用心制作', by: '作者', theme: '切换深色模式', menu: '打开导航菜单', homeAria: 'TofuPass 首页', label: '语言', dir: 'ltr', announceTitle: 'TofuPass 现在支持更多语言！', announceBody: '可以用西班牙语、葡萄牙语、法语、德语、日语、中文、阿拉伯语、印尼语、印地语和俄语生成友好的密码。在菜单中选择语言，TofuPass 会记住它。', announceDismiss: '关闭公告' },
-  ar: { lang: 'ar', prefix: '/ar', home: 'الرئيسية', passphrases: 'عبارات', stresstest: 'اختبار', good: 'دليل', api: 'API', about: 'حول', why: 'لماذا TofuPass', privacy: 'الخصوصية', source: 'الكود', tagline: 'مفتوح المصدر · بلا تتبع · بلا حسابات', made: 'صنع بـ', by: 'بواسطة', theme: 'تبديل الوضع الداكن', menu: 'فتح قائمة التنقل', homeAria: 'TofuPass الرئيسية', label: 'اللغة', dir: 'rtl', announceTitle: 'TofuPass يدعم لغات أكثر الآن!', announceBody: 'أنشئ كلمات مرور سهلة بلغات الإسبانية والبرتغالية والفرنسية والألمانية واليابانية والصينية والعربية والإندونيسية والهندية والروسية. اختر لغتك من القائمة وسيتذكرها TofuPass.', announceDismiss: 'إغلاق الإعلان' },
-  id: { lang: 'id', prefix: '/id', home: 'Beranda', passphrases: 'Frasa', stresstest: 'Tes', good: 'Panduan', api: 'API', about: 'Tentang', why: 'Mengapa TofuPass', privacy: 'Privasi', source: 'Kode', tagline: 'Sumber terbuka · Tanpa pelacakan · Tanpa akun', made: 'Dibuat dengan', by: 'oleh', theme: 'Alihkan mode gelap', menu: 'Buka menu', homeAria: 'Beranda TofuPass', label: 'Bahasa', dir: 'ltr', announceTitle: 'TofuPass sekarang mendukung lebih banyak bahasa!', announceBody: 'Buat kata sandi yang ramah dalam bahasa Spanyol, Portugis, Prancis, Jerman, Jepang, Tionghoa, Arab, Indonesia, Hindi, dan Rusia. Pilih bahasa dari menu dan TofuPass akan mengingatnya.', announceDismiss: 'Tutup pengumuman' },
-  hi: { lang: 'hi', prefix: '/hi', home: 'होम', passphrases: 'वाक्यांश', stresstest: 'परीक्षक', good: 'गाइड', api: 'API', about: 'परिचय', why: 'TofuPass क्यों', privacy: 'गोपनीयता', source: 'कोड', tagline: 'ओपन सोर्स · कोई ट्रैकिंग नहीं · कोई खाते नहीं', made: 'बनाया गया', by: 'द्वारा', theme: 'डार्क मोड बदलें', menu: 'नेविगेशन खोलें', homeAria: 'TofuPass होम', label: 'भाषा', dir: 'ltr', announceTitle: 'TofuPass अब और भाषाएँ बोलता है!', announceBody: 'स्पेनिश, पुर्तगाली, फ्रेंच, जर्मन, जापानी, चीनी, अरबी, इंडोनेशियाई, हिंदी और रूसी में आसान पासवर्ड बनाएँ। मेनू से भाषा चुनें और TofuPass उसे याद रखेगा।', announceDismiss: 'सूचना बंद करें' },
-  ru: { lang: 'ru', prefix: '/ru', home: 'Главная', passphrases: 'Фразы', stresstest: 'Тест', good: 'Гид', api: 'API', about: 'О проекте', why: 'Почему TofuPass', privacy: 'Приватность', source: 'Код', tagline: 'Открытый код · Без отслеживания · Без аккаунтов', made: 'Сделано с', by: 'от', theme: 'Переключить тёмный режим', menu: 'Открыть навигацию', homeAria: 'Главная TofuPass', label: 'Язык', dir: 'ltr', announceTitle: 'TofuPass теперь говорит на большем числе языков!', announceBody: 'Создавайте удобные пароли на испанском, португальском, французском, немецком, японском, китайском, арабском, индонезийском, хинди и русском. Выберите язык в меню, и TofuPass запомнит его.', announceDismiss: 'Закрыть объявление' }
+  en: { lang: 'en', prefix: '', home: 'Home', passphrases: 'Passphrases', stresstest: 'Stress Tester', good: 'Guide', api: 'API', about: 'About', why: 'Why TofuPass', privacy: 'Privacy', source: 'Source', tagline: 'Open source · No tracking · No accounts', made: 'Made with', by: 'by', theme: 'Toggle dark mode', menu: 'Toggle navigation menu', homeAria: 'TofuPass Home', label: 'Language', dir: 'ltr' },
+  es: { lang: 'es-MX', prefix: '/es', home: 'Inicio', passphrases: 'Frases', stresstest: 'Probador', good: 'Guía', api: 'API', about: 'Acerca de', why: 'Por qué TofuPass', privacy: 'Privacidad', source: 'Código', tagline: 'Código abierto · Sin rastreo · Sin cuentas', made: 'Hecho con', by: 'por', theme: 'Cambiar modo oscuro', menu: 'Abrir menú de navegación', homeAria: 'Inicio de TofuPass', label: 'Idioma', dir: 'ltr' },
+  pt: { lang: 'pt-BR', prefix: '/pt', home: 'Início', passphrases: 'Frases', stresstest: 'Teste', good: 'Guia', api: 'API', about: 'Sobre', why: 'Por que TofuPass', privacy: 'Privacidade', source: 'Código', tagline: 'Código aberto · Sem rastreamento · Sem contas', made: 'Feito com', by: 'por', theme: 'Alternar modo escuro', menu: 'Abrir menu de navegação', homeAria: 'Início do TofuPass', label: 'Idioma', dir: 'ltr' },
+  fr: { lang: 'fr', prefix: '/fr', home: 'Accueil', passphrases: 'Phrases', stresstest: 'Test', good: 'Guide', api: 'API', about: 'À propos', why: 'Pourquoi TofuPass', privacy: 'Confidentialité', source: 'Code', tagline: 'Code ouvert · Sans suivi · Sans compte', made: 'Fait avec', by: 'par', theme: 'Basculer le mode sombre', menu: 'Ouvrir le menu', homeAria: 'Accueil TofuPass', label: 'Langue', dir: 'ltr' },
+  de: { lang: 'de', prefix: '/de', home: 'Start', passphrases: 'Phrasen', stresstest: 'Tester', good: 'Leitfaden', api: 'API', about: 'Über', why: 'Warum TofuPass', privacy: 'Datenschutz', source: 'Code', tagline: 'Open Source · Kein Tracking · Keine Konten', made: 'Gemacht mit', by: 'von', theme: 'Dunkelmodus umschalten', menu: 'Navigation öffnen', homeAria: 'TofuPass Start', label: 'Sprache', dir: 'ltr' },
+  ja: { lang: 'ja', prefix: '/ja', home: 'ホーム', passphrases: 'フレーズ', stresstest: 'テスト', good: 'ガイド', api: 'API', about: '概要', why: 'TofuPassの理由', privacy: 'プライバシー', source: 'コード', tagline: 'オープンソース · 追跡なし · アカウント不要', made: '作成', by: 'by', theme: 'ダークモード切替', menu: 'ナビゲーションを開く', homeAria: 'TofuPass ホーム', label: '言語', dir: 'ltr' },
+  'zh-cn': { lang: 'zh-CN', prefix: '/zh-cn', home: '首页', passphrases: '短语', stresstest: '测试', good: '指南', api: 'API', about: '关于', why: '为什么 TofuPass', privacy: '隐私', source: '代码', tagline: '开源 · 无跟踪 · 无账户', made: '用心制作', by: '作者', theme: '切换深色模式', menu: '打开导航菜单', homeAria: 'TofuPass 首页', label: '语言', dir: 'ltr' },
+  ar: { lang: 'ar', prefix: '/ar', home: 'الرئيسية', passphrases: 'عبارات', stresstest: 'اختبار', good: 'دليل', api: 'API', about: 'حول', why: 'لماذا TofuPass', privacy: 'الخصوصية', source: 'الكود', tagline: 'مفتوح المصدر · بلا تتبع · بلا حسابات', made: 'صنع بـ', by: 'بواسطة', theme: 'تبديل الوضع الداكن', menu: 'فتح قائمة التنقل', homeAria: 'TofuPass الرئيسية', label: 'اللغة', dir: 'rtl' },
+  id: { lang: 'id', prefix: '/id', home: 'Beranda', passphrases: 'Frasa', stresstest: 'Tes', good: 'Panduan', api: 'API', about: 'Tentang', why: 'Mengapa TofuPass', privacy: 'Privasi', source: 'Kode', tagline: 'Sumber terbuka · Tanpa pelacakan · Tanpa akun', made: 'Dibuat dengan', by: 'oleh', theme: 'Alihkan mode gelap', menu: 'Buka menu', homeAria: 'Beranda TofuPass', label: 'Bahasa', dir: 'ltr' },
+  hi: { lang: 'hi', prefix: '/hi', home: 'होम', passphrases: 'वाक्यांश', stresstest: 'परीक्षक', good: 'गाइड', api: 'API', about: 'परिचय', why: 'TofuPass क्यों', privacy: 'गोपनीयता', source: 'कोड', tagline: 'ओपन सोर्स · कोई ट्रैकिंग नहीं · कोई खाते नहीं', made: 'बनाया गया', by: 'द्वारा', theme: 'डार्क मोड बदलें', menu: 'नेविगेशन खोलें', homeAria: 'TofuPass होम', label: 'भाषा', dir: 'ltr' },
+  ru: { lang: 'ru', prefix: '/ru', home: 'Главная', passphrases: 'Фразы', stresstest: 'Тест', good: 'Гид', api: 'API', about: 'О проекте', why: 'Почему TofuPass', privacy: 'Приватность', source: 'Код', tagline: 'Открытый код · Без отслеживания · Без аккаунтов', made: 'Сделано с', by: 'от', theme: 'Переключить тёмный режим', menu: 'Открыть навигацию', homeAria: 'Главная TofuPass', label: 'Язык', dir: 'ltr' }
 } %}
 {% set m = localeMeta[currentLang] %}
 {% set localizedNav = [
@@ -132,6 +132,8 @@
 } %}
 {% set trustLine = localizedTrustLine[currentLang] | default(localizedTrustLine.en) %}
 {% set localizedFooter = [
+  { key: 'miso', label: 'Miso', href: m.prefix + '/miso/' },
+  { key: 'why', label: m.why, href: m.prefix + '/why/' },
   { key: 'good', label: m.good, href: m.prefix + '/good/' },
   { key: 'api', label: m.api, href: m.prefix + '/api/' },
   { key: 'about', label: m.about, href: m.prefix + '/about/' },
@@ -161,11 +163,9 @@
   {% if description %}<meta name="twitter:description" content="{{ description }}" />{% endif %}
   {# TODO(pwa): TofuPass does not currently ship a manifest or service worker. Add both before describing the web site as installable. #}
   {% if noindex %}<meta name="robots" content="noindex, nofollow" />{% endif %}
+  <link rel="preload" href="/assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="icon" href="/favicon.ico" />
-  <script>(function(){var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('dark');})()</script>
-  {% if extraFonts %}<link rel="preconnect" href="https://fonts.bunny.net" crossorigin />
-  {% endif %}{% for font in extraFonts %}<link rel="stylesheet" href="{{ font }}" />
-  {% endfor %}
+  <script>(function(){var t;try{t=localStorage.getItem('theme')}catch{}if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('dark');})()</script>
   {% for script in headScripts %}<script defer src="{{ script }}"></script>
   {% endfor %}
   <link rel="stylesheet" href="/assets/css/tailwind.css" />
@@ -173,66 +173,22 @@
   {% for css in extraCss %}<link rel="stylesheet" href="{{ css }}" />
   {% endfor %}
 </head>
-<body class="overflow-x-hidden">
+<body data-page="{{ pageKey }}">
   <a class="skip-link" href="#main-content">{{ skipLabel }}</a>
 
-  {% if backgroundDecor == "leaves" %}
-  <div class="bg-deco">
-    <div class="bg-leaf bg-leaf-1"></div>
-    <div class="bg-leaf bg-leaf-2"></div>
-    <div class="bg-leaf bg-leaf-3"></div>
-    <div class="bg-leaf bg-leaf-4"></div>
-    <div class="bg-leaf bg-leaf-5"></div>
-    <div class="bg-dot bg-dot-1"></div>
-    <div class="bg-dot bg-dot-2"></div>
-    <div class="bg-dot bg-dot-3"></div>
-    <div class="bg-dot bg-dot-4"></div>
-    <div class="bg-dot bg-dot-5"></div>
-  </div>
-  {% elif backgroundDecor == "blobs" %}
-  <div class="blob-bg">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
-    <div class="blob blob-4"></div>
-    <div class="blob blob-5"></div>
-    <div class="splat splat-1"></div>
-    <div class="splat splat-2"></div>
-    <div class="splat splat-3"></div>
-    <div class="splat splat-4"></div>
-    <div class="splat splat-5"></div>
-    <div class="splat splat-6"></div>
-  </div>
-  {% endif %}
-
-  <header class="nav-blur fixed top-0 left-0 right-0 z-50" data-nav-root>
-    <nav class="nav-shell max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16" aria-label="{{ primaryNavLabel }}">
-      <div class="flex items-center gap-3">
-        <div class="wordmark-wrap">
-          <a href="{{ homeHref | default(m.prefix + '/') }}" class="flex items-center group" aria-label="{{ homeAriaLabel | default(m.homeAria) }}">
-            <img width="512" height="512" src="/tofu.webp" alt="" class="w-7 h-7 mr-2" aria-hidden="true" style="filter: drop-shadow(0 2px 4px rgba(107,191,89,0.2));" />
-            <span class="font-black text-xl tracking-tight text-[#4A3728] dark:text-[#F0E6D8]">Tofu<span class="text-[#6BBF59] dark:text-[#7DD668]">Pass</span></span>
-          </a>
-          {% if showAnnouncement %}
-          <div class="announcement-note" data-announcement role="status" aria-live="polite">
-            <img width="500" height="500" src="/MisoUN.webp" alt="" class="announcement-mascot" aria-hidden="true" />
-            <div class="announcement-copy">
-              <span class="announcement-kicker">{{ m.announceTitle }}</span>
-              <p>{{ m.announceBody }}</p>
-            </div>
-            <button type="button" class="announcement-close" data-announcement-close aria-label="{{ m.announceDismiss }}">&times;</button>
-          </div>
-          {% endif %}
-        </div>
+  <header class="site-header" data-nav-root>
+    <nav class="nav-shell wrap flex items-center justify-between" aria-label="{{ primaryNavLabel }}">
+      <div>
+        <a href="{{ homeHref | default(m.prefix + '/') }}" class="brand" aria-label="{{ homeAriaLabel | default(m.homeAria) }}">
+          <img width="42" height="42" src="/tofu.webp" alt="" />TofuPass
+        </a>
       </div>
-      <div class="flex items-center gap-2">
-        <div class="nav-links flex items-center gap-1 sm:gap-2" data-nav-menu>
+      <div class="nav-controls">
+        <div class="nav-links" id="site-menu" data-nav-menu>
           {% set primaryNav = navItems | default(localizedNav if isLocalized else nav) %}
           {% for item in primaryNav %}
-            {% if item.key == pageKey %}
-              <a href="{{ item.href }}" class="px-3 py-2 rounded-lg text-[#4A3728] dark:text-[#F0E6D8] font-bold text-sm bg-[#6BBF59]/10 dark:bg-[#7DD668]/15 border-2 border-[#6BBF59]/20 dark:border-[#7DD668]/25">{{ item.label }}</a>
-            {% else %}
-              <a href="{{ item.href }}" class="px-3 py-2 rounded-lg text-[#8B7355] dark:text-[#B8A890] hover:text-[#4A3728] dark:hover:text-[#F0E6D8] font-semibold text-sm hover:bg-[#6BBF59]/5 dark:hover:bg-[#7DD668]/10 transition-all">{{ item.label }}</a>
+            {% if pageKey != 'home' or item.key != 'home' %}
+              <a href="{{ item.href }}"{% if item.key == pageKey %} aria-current="page"{% endif %}>{{ item.label }}</a>
             {% endif %}
           {% endfor %}
         </div>
@@ -246,7 +202,7 @@
             <span class="language-globe" aria-hidden="true">
               <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a13.8 13.8 0 0 1 0 18"></path><path d="M12 3a13.8 13.8 0 0 0 0 18"></path></svg>
             </span>
-            <span class="language-current" data-language-current aria-hidden="true">EN</span>
+            <span class="language-current" data-language-current aria-hidden="true">{{ currentLang.slice(0,2) | upper }}</span>
             <span class="language-caret" aria-hidden="true"></span>
           </button>
           <select id="languageSelect" class="language-select" data-language-select aria-label="{{ m.label }}" tabindex="-1" aria-hidden="true">
@@ -298,7 +254,7 @@
             </button>
           </div>
         </div>
-        <button class="nav-toggle md:hidden" type="button" aria-expanded="false" aria-label="{{ navToggleLabel | default(m.menu) }}" data-nav-toggle>
+        <button class="nav-toggle" aria-controls="site-menu" type="button" aria-expanded="false" aria-label="{{ navToggleLabel | default(m.menu) }}" data-nav-toggle>
           <span class="nav-toggle-icon" aria-hidden="true">
             <span class="nav-toggle-bar"></span>
             <span class="nav-toggle-bar"></span>
@@ -309,17 +265,25 @@
     </nav>
   </header>
 
+  {% set demo = useSampleWords and currentLang == 'en' and (pageKey == 'home' or pageKey == 'passphrases') %}
+  {% if demo %}<p class="preview-note wrap">Local preview uses a sample word list. Don’t use these examples as real passwords.</p>{% endif %}
   {{ content | safe }}
 
-  <footer class="site-footer relative z-10 px-4 border-t-2 border-[#8BC34A]/10 dark:border-[#8BC34A]/15">
-    <div class="footer-shell max-w-6xl mx-auto">
+  <footer class="site-footer">
+    <div class="footer-shell wrap">
+      <img class="footer-miso" width="500" height="500" loading="lazy" src="/MisoUN.webp" alt="" />
       <div class="footer-primary">
         <nav class="footer-links" aria-label="{{ footerNavLabel }}">
+          <div class="footer-tools">
+            {% for item in primaryNav %}<a href="{{ item.href }}">{{ generator[currentLang].title if item.key == 'home' else item.label }}</a>{% endfor %}
+          </div>
           {% set defaultFooterLinks = [
+            { key: "miso", label: "Meet Miso", href: "/miso/" },
+            { key: "why", label: "Why TofuPass", href: "/why/" },
             { key: "good", label: "Guide", href: "/good/" },
             { key: "api", label: "API", href: "/api/" },
             { key: "about", label: "About", href: "/about/" },
-            { key: "for", label: "For", href: "/for/" },
+            { key: "for", label: "Use cases", href: "/for/" },
             { key: "privacy", label: "Privacy", href: "/privacy/" },
             { key: "accessibility", label: "Accessibility", href: "/accessibility/" },
             { key: "source", label: "Source", href: "https://github.com/Tofu-Water-Drinker/tofupass", external: true }
@@ -327,7 +291,7 @@
           {% set footerLinks = footerNavItems | default(localizedFooter if isLocalized else defaultFooterLinks) %}
           {% for link in footerLinks %}
             {% if link.key == pageKey %}
-              <a href="{{ link.href }}" class="footer-link is-active">{{ link.label }}</a>
+              <a href="{{ link.href }}" class="footer-link" aria-current="page">{{ link.label }}</a>
             {% else %}
               <a href="{{ link.href }}"{% if link.external %} target="_blank" rel="noopener noreferrer"{% endif %} class="footer-link">{{ link.label }}</a>
             {% endif %}
@@ -373,7 +337,11 @@
     </div>
   </footer>
 
-  {% for script in pageScripts %}<script src="{{ script }}"></script>
+  {% if pageKey == 'home' or pageKey == 'passphrases' or pageKey == 'api' %}
+    <script src="/assets/js/clipboard.js"></script>
+  {% endif %}
+  {% for script in pageScripts %}
+    <script src="{{ '/assets/js/wordlists.sample.js' if demo and script == '/assets/js/wordlists.js' else script }}"></script>
   {% endfor %}
   <script src="/assets/js/nav.js"></script>
   <script src="/assets/js/language.js"></script>

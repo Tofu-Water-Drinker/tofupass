@@ -11,6 +11,8 @@ module.exports = {
     { key: "stresstest", label: "Probador", href: "/es/stresstest/" },
   ],
   footerNavItems: [
+    { key: "miso", label: "Conoce a Miso", href: "/es/miso/" },
+    { key: "why", label: "Por qué TofuPass", href: "/es/why/" },
     { key: "good", label: "Guía", href: "/es/good/" },
     { key: "api", label: "API", href: "/es/api/" },
     { key: "about", label: "Acerca de", href: "/es/about/" },

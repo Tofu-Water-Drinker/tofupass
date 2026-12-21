@@ -22,8 +22,8 @@ lang: fr
       <div class="api-hero mb-10">
         <div>
           <div class="api-kicker">API de génération de mots de passe open source</div>
-          <h1 class="text-4xl sm:text-5xl font-black mb-4 text-[#4A3728] dark:text-[#F0E6D8]">API <span class="gradient-text">Référence</span></h1>
-          <p class="text-[#8B7355] dark:text-[#B8A890] text-base max-w-2xl leading-relaxed">Accès programmatique à la génération de mots de passe et de phrases de passe TofuPass. L’API génère côté serveur et renvoie du texte brut. Aucun compte ni clé API n’est nécessaire, avec découverte des langues et limites de débit respectueuses de la confidentialité.</p>
+          <h1 class="text-4xl sm:text-5xl font-black mb-4 text-primary">API <span class="gradient-text">Référence</span></h1>
+          <p class="text-secondary text-base max-w-2xl leading-relaxed">Accès programmatique à la génération de mots de passe et de phrases de passe TofuPass. L’API génère côté serveur et renvoie du texte brut. Aucun compte ni clé API n’est nécessaire, avec découverte des langues et limites de débit respectueuses de la confidentialité.</p>
         </div>
         <div class="api-hero-actions">
           <a href="/assets/docs/tofupass-api-guide.pdf" class="api-action-link" target="_blank" rel="noopener noreferrer">
@@ -59,9 +59,9 @@ lang: fr
 
       <!-- Try it -->
       <section class="api-section mb-8">
-        <div class="text-[#8B7355]/60 dark:text-[#B8A890]/60 text-xs font-bold tracking-widest uppercase mb-3">Début rapide</div>
+        <div class="text-secondary text-xs font-bold tracking-widest uppercase mb-3">Début rapide</div>
         <div class="code-block">
-          <button class="copy-code-btn" type="button" onclick="copyCode(this, 'curl https://tofupass.com/api/password')">Copier</button>
+          <button class="copy-code-btn" type="button" onclick="copyCode(this, 'curl https://tofupass.com/api/password')" aria-live="polite" data-copy="Copier" data-copied="Copié" data-failed="Échec de la copie">Copier</button>
           <pre><span class="tok-comment"># Un mot de passe généré</span>
 curl <span class="tok-url">https://tofupass.com/api/password</span>
 
@@ -77,9 +77,9 @@ curl <span class="tok-url">https://tofupass.com/api/languages</span></pre>
       <section class="api-section mb-8">
         <div class="flex flex-col sm:flex-row sm:items-start gap-4">
           <div class="flex-1">
-            <div class="text-[#8B7355]/60 dark:text-[#B8A890]/60 text-xs font-bold tracking-widest uppercase mb-3">Appui linguistique</div>
-            <p class="text-[#8B7355] dark:text-[#B8A890] text-sm leading-relaxed mb-4">La sortie de l'API est par défaut en anglais. Ajouter l'option <code class="text-[#4A3728]/70 dark:text-[#F0E6D8]/70 mono">lang</code> paramètre de requête pour générer des mots de passe ou des mots de passe à partir d'une autre liste de mots de langue prise en charge.</p>
-            <p class="text-[#8B7355] dark:text-[#B8A890] text-sm leading-relaxed">Codes pris en charge: <code class="mono">en</code>, <code class="mono">es</code>, <code class="mono">pt</code>, <code class="mono">fr</code>, <code class="mono">de</code>, <code class="mono">ja</code>, <code class="mono">zh-cn</code>, <code class="mono">ar</code>, <code class="mono">id</code>, <code class="mono">hi</code>et <code class="mono">ru</code>. Si <code class="mono">lang</code> est manquant, vide, ou non pris en charge, l'API utilise l'anglais.</p>
+            <div class="text-secondary text-xs font-bold tracking-widest uppercase mb-3">Appui linguistique</div>
+            <p class="text-secondary text-sm leading-relaxed mb-4">La sortie de l'API est par défaut en anglais. Ajouter l'option <code class="text-primary mono">lang</code> paramètre de requête pour générer des mots de passe ou des mots de passe à partir d'une autre liste de mots de langue prise en charge.</p>
+            <p class="text-secondary text-sm leading-relaxed">Codes pris en charge: <code class="mono">en</code>, <code class="mono">es</code>, <code class="mono">pt</code>, <code class="mono">fr</code>, <code class="mono">de</code>, <code class="mono">ja</code>, <code class="mono">zh-cn</code>, <code class="mono">ar</code>, <code class="mono">id</code>, <code class="mono">hi</code>et <code class="mono">ru</code>. Si <code class="mono">lang</code> est manquant, vide, ou non pris en charge, l'API utilise l'anglais.</p>
           </div>
           <div class="api-mini-code">
             <pre><span class="tok-comment"># Mot de passe espagnol</span>
@@ -96,15 +96,15 @@ curl <span class="tok-url">https://tofupass.com/api/passphrase?count=4&amp;lang=
         <div class="endpoint-head">
           <div class="endpoint-title">
             <span class="method-get text-xs font-bold px-3 py-1 rounded-lg mono tracking-wide">GET</span>
-            <span class="mono text-[#4A3728]/80 dark:text-[#F0E6D8]/80 font-semibold text-sm sm:text-base">/api/password</span>
+            <span class="mono text-primary font-semibold text-sm sm:text-base">/api/password</span>
           </div>
           <span class="endpoint-desc">Obtenez un mot de passe</span>
         </div>
         <div class="px-6 py-6">
-          <p class="text-[#8B7355] dark:text-[#B8A890] text-sm mb-5 leading-relaxed">Renvoie un mot de passe lisible généré côté serveur. Le format actuel de l'API est deux mots conviviaux, un caractère spécial et un nombre à deux chiffres, avec majuscules et placement du symbole aléatoires. Cet endpoint est séparé des recettes Soft, Firm et Extra Firm du générateur web.</p>
+          <p class="text-secondary text-sm mb-5 leading-relaxed">Renvoie un mot de passe lisible généré côté serveur. Le format actuel de l'API est deux mots conviviaux, un caractère spécial et un nombre à deux chiffres, avec majuscules et placement du symbole aléatoires. Cet endpoint est séparé des recettes Soft, Firm et Extra Firm du générateur web.</p>
 
           <div class="mb-5">
-            <div class="text-xs font-bold text-[#8B7355]/50 dark:text-[#B8A890]/50 uppercase tracking-widest mb-3">Paramètres de requête</div>
+            <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-3">Paramètres de requête</div>
             <div class="param-table">
               <div class="param-row param-head">
                 <div>Dénomination</div>
@@ -113,18 +113,18 @@ curl <span class="tok-url">https://tofupass.com/api/passphrase?count=4&amp;lang=
                 <div>Désignation des marchandises</div>
               </div>
               <div class="param-row">
-                <div class="mono text-[#9B6DD7]">lang</div>
+                <div class="mono text-accent">lang</div>
                 <div>string</div>
-                <div class="mono text-[#E6A800]">en</div>
+                <div class="mono text-accent">en</div>
                 <div>Code linguistique optionnel pour les mots générés</div>
               </div>
             </div>
           </div>
 
           <div class="mb-5">
-            <div class="text-xs font-bold text-[#8B7355]/50 dark:text-[#B8A890]/50 uppercase tracking-widest mb-2">Demande</div>
+            <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-2">Demande</div>
             <div class="code-block">
-              <button class="copy-code-btn" type="button" onclick="copyCode(this, 'curl https://tofupass.com/api/password')">Copier</button>
+              <button class="copy-code-btn" type="button" onclick="copyCode(this, 'curl https://tofupass.com/api/password')" aria-live="polite" data-copy="Copier" data-copied="Copié" data-failed="Échec de la copie">Copier</button>
               <pre><span class="tok-comment"># Utiliser la boucle</span>
 curl <span class="tok-url">https://tofupass.com/api/password</span>
 
@@ -135,7 +135,7 @@ curl <span class="tok-url">https://tofupass.com/api/password</span>
           </div>
 
           <div>
-            <div class="text-xs font-bold text-[#8B7355]/50 dark:text-[#B8A890]/50 uppercase tracking-widest mb-2">Réponses</div>
+            <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-2">Réponses</div>
             <div class="space-y-3">
               <div>
                 <div class="flex items-center gap-2 mb-1.5">
@@ -165,15 +165,15 @@ curl <span class="tok-url">https://tofupass.com/api/password</span>
         <div class="endpoint-head">
           <div class="endpoint-title">
             <span class="method-get text-xs font-bold px-3 py-1 rounded-lg mono tracking-wide">GET</span>
-            <span class="mono text-[#4A3728]/80 dark:text-[#F0E6D8]/80 font-semibold text-sm sm:text-base">/api/passphrase</span>
+            <span class="mono text-primary font-semibold text-sm sm:text-base">/api/passphrase</span>
           </div>
           <span class="endpoint-desc">Obtenez une phrase de passe</span>
         </div>
         <div class="px-6 py-6">
-          <p class="text-[#8B7355] dark:text-[#B8A890] text-sm mb-5 leading-relaxed">Retourne une phrase de passe séparée par un trait d'union générée à partir de mots uniques dans la liste de mots sélectionnée. Contrôler le nombre de mots avec <code class="text-[#4A3728]/70 dark:text-[#F0E6D8]/70 mono">count</code>, et choisir une langue avec <code class="text-[#4A3728]/70 dark:text-[#F0E6D8]/70 mono">lang</code>.</p>
+          <p class="text-secondary text-sm mb-5 leading-relaxed">Retourne une phrase de passe séparée par un trait d'union générée à partir de mots uniques dans la liste de mots sélectionnée. Contrôler le nombre de mots avec <code class="text-primary mono">count</code>, et choisir une langue avec <code class="text-primary mono">lang</code>.</p>
 
           <div class="mb-5">
-            <div class="text-xs font-bold text-[#8B7355]/50 dark:text-[#B8A890]/50 uppercase tracking-widest mb-3">Paramètres de requête</div>
+            <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-3">Paramètres de requête</div>
             <div class="param-table">
               <div class="param-row param-head">
                 <div>Dénomination</div>
@@ -182,24 +182,24 @@ curl <span class="tok-url">https://tofupass.com/api/password</span>
                 <div>Désignation des marchandises</div>
               </div>
               <div class="param-row">
-                <div class="mono text-[#9B6DD7]">count</div>
+                <div class="mono text-accent">count</div>
                 <div>integer</div>
-                <div class="mono text-[#E6A800]">4</div>
+                <div class="mono text-accent">4</div>
                 <div>Nombre de mots uniques, de 4 à 30</div>
               </div>
               <div class="param-row">
-                <div class="mono text-[#9B6DD7]">lang</div>
+                <div class="mono text-accent">lang</div>
                 <div>string</div>
-                <div class="mono text-[#E6A800]">en</div>
+                <div class="mono text-accent">en</div>
                 <div>Code linguistique optionnel pour les mots générés</div>
               </div>
             </div>
           </div>
 
           <div class="mb-5">
-            <div class="text-xs font-bold text-[#8B7355]/50 dark:text-[#B8A890]/50 uppercase tracking-widest mb-2">Demande</div>
+            <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-2">Demande</div>
             <div class="code-block">
-              <button class="copy-code-btn" type="button" onclick="copyCode(this, 'curl https://tofupass.com/api/passphrase?count=4')">Copier</button>
+              <button class="copy-code-btn" type="button" onclick="copyCode(this, 'curl https://tofupass.com/api/passphrase?count=4')" aria-live="polite" data-copy="Copier" data-copied="Copié" data-failed="Échec de la copie">Copier</button>
               <pre><span class="tok-comment"># Par défaut, 4 mots</span>
 curl <span class="tok-url">https://tofupass.com/api/passphrase</span>
 
@@ -213,7 +213,7 @@ curl <span class="tok-url">https://tofupass.com/api/passphrase?count=6&amp;lang=
           </div>
 
           <div>
-            <div class="text-xs font-bold text-[#8B7355]/50 dark:text-[#B8A890]/50 uppercase tracking-widest mb-2">Réponses</div>
+            <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-2">Réponses</div>
             <div class="space-y-3">
               <div>
                 <div class="flex items-center gap-2 mb-1.5">
@@ -252,24 +252,24 @@ curl <span class="tok-url">https://tofupass.com/api/passphrase?count=6&amp;lang=
         <div class="endpoint-head">
           <div class="endpoint-title">
             <span class="method-get text-xs font-bold px-3 py-1 rounded-lg mono tracking-wide">GET</span>
-            <span class="mono text-[#4A3728]/80 dark:text-[#F0E6D8]/80 font-semibold text-sm sm:text-base">/api/languages</span>
+            <span class="mono text-primary font-semibold text-sm sm:text-base">/api/languages</span>
           </div>
           <span class="endpoint-desc">Découvrez les langues</span>
         </div>
         <div class="px-6 py-6">
-          <p class="text-[#8B7355] dark:text-[#B8A890] text-sm mb-5 leading-relaxed">Renvoie la langue par défaut et chaque code de langue accepté par <code class="text-[#4A3728]/70 dark:text-[#F0E6D8]/70 mono">lang</code>. Utilisez ce paramètre lors de la construction d'un choix de langue ou de la validation d'une intégration côté client.</p>
+          <p class="text-secondary text-sm mb-5 leading-relaxed">Renvoie la langue par défaut et chaque code de langue accepté par <code class="text-primary mono">lang</code>. Utilisez ce paramètre lors de la construction d'un choix de langue ou de la validation d'une intégration côté client.</p>
 
           <div class="mb-5">
-            <div class="text-xs font-bold text-[#8B7355]/50 dark:text-[#B8A890]/50 uppercase tracking-widest mb-2">Demande</div>
+            <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-2">Demande</div>
             <div class="code-block">
-              <button class="copy-code-btn" type="button" onclick="copyCode(this, 'curl https://tofupass.com/api/languages')">Copier</button>
+              <button class="copy-code-btn" type="button" onclick="copyCode(this, 'curl https://tofupass.com/api/languages')" aria-live="polite" data-copy="Copier" data-copied="Copié" data-failed="Échec de la copie">Copier</button>
               <pre>curl <span class="tok-url">https://tofupass.com/api/languages</span></pre>
             </div>
           </div>
 
           <div>
             <div class="flex items-center gap-2 mb-2">
-              <div class="text-xs font-bold text-[#8B7355]/50 dark:text-[#B8A890]/50 uppercase tracking-widest">Réponse</div>
+              <div class="text-xs font-bold text-secondary uppercase tracking-widest">Réponse</div>
               <span class="status-200 text-xs px-2 py-0.5 rounded font-bold mono">200 OK</span>
               <span class="response-type">Content-Type: application/json</span>
             </div>
@@ -291,24 +291,24 @@ curl <span class="tok-url">https://tofupass.com/api/passphrase?count=6&amp;lang=
         <div class="endpoint-head">
           <div class="endpoint-title">
             <span class="method-get text-xs font-bold px-3 py-1 rounded-lg mono tracking-wide">GET</span>
-            <span class="mono text-[#4A3728]/80 dark:text-[#F0E6D8]/80 font-semibold text-sm sm:text-base">/api/stats</span>
+            <span class="mono text-primary font-semibold text-sm sm:text-base">/api/stats</span>
           </div>
           <span class="endpoint-desc">Statistiques d'utilisation</span>
         </div>
         <div class="px-6 py-6">
-          <p class="text-[#8B7355] dark:text-[#B8A890] text-sm mb-5 leading-relaxed">Retourne les compteurs en mémoire pour l'API TofuPass. Ces compteurs se réinitialisent lorsque le serveur redémarre. Aucun mot de passe, mots de passe, données utilisateur ou sessions générés ne sont suivis.</p>
+          <p class="text-secondary text-sm mb-5 leading-relaxed">Retourne les compteurs en mémoire pour l'API TofuPass. Ces compteurs se réinitialisent lorsque le serveur redémarre. Aucun mot de passe, mots de passe, données utilisateur ou sessions générés ne sont suivis.</p>
 
           <div class="mb-5">
-            <div class="text-xs font-bold text-[#8B7355]/50 dark:text-[#B8A890]/50 uppercase tracking-widest mb-2">Demande</div>
+            <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-2">Demande</div>
             <div class="code-block">
-              <button class="copy-code-btn" type="button" onclick="copyCode(this, 'curl https://tofupass.com/api/stats')">Copier</button>
+              <button class="copy-code-btn" type="button" onclick="copyCode(this, 'curl https://tofupass.com/api/stats')" aria-live="polite" data-copy="Copier" data-copied="Copié" data-failed="Échec de la copie">Copier</button>
               <pre>curl <span class="tok-url">https://tofupass.com/api/stats</span></pre>
             </div>
           </div>
 
           <div>
             <div class="flex items-center gap-2 mb-2">
-              <div class="text-xs font-bold text-[#8B7355]/50 dark:text-[#B8A890]/50 uppercase tracking-widest">Réponse</div>
+              <div class="text-xs font-bold text-secondary uppercase tracking-widest">Réponse</div>
               <span class="status-200 text-xs px-2 py-0.5 rounded font-bold mono">200 OK</span>
               <span class="response-type">Content-Type: application/json</span>
             </div>
@@ -326,11 +326,11 @@ curl <span class="tok-url">https://tofupass.com/api/passphrase?count=6&amp;lang=
       <!-- Rate limits -->
       <div class="endpoint-card mb-6 overflow-hidden">
         <div class="px-6 py-5 border-b border-[#6BBF59]/10">
-          <div class="text-xs font-bold text-[#8B7355]/50 dark:text-[#B8A890]/50 uppercase tracking-widest mb-2">Limites tarifaires</div>
-          <h2 class="text-2xl font-black text-[#4A3728] dark:text-[#F0E6D8]">Limites équitables et privées</h2>
+          <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-2">Limites tarifaires</div>
+          <h2 class="text-2xl font-black text-primary">Limites équitables et privées</h2>
         </div>
         <div class="px-6 py-6">
-          <p class="text-[#8B7355] dark:text-[#B8A890] text-sm leading-relaxed mb-5">Les paramètres de génération en direct permettent de maintenir un mot de passe ou une phrase de passe par seconde, un petit coussin d'éclatement de 10 requêtes et 1 000 requêtes de génération par heure. Demandes dépassant ces limites <code class="text-[#4A3728]/70 dark:text-[#F0E6D8]/70 mono">429 Too Many Requests</code> avec un indice de réessayer.</p>
+          <p class="text-secondary text-sm leading-relaxed mb-5">Les paramètres de génération en direct permettent de maintenir un mot de passe ou une phrase de passe par seconde, un petit coussin d'éclatement de 10 requêtes et 1 000 requêtes de génération par heure. Demandes dépassant ces limites <code class="text-primary mono">429 Too Many Requests</code> avec un indice de réessayer.</p>
 
           <div class="rate-grid rate-grid-single">
             <div>
@@ -346,10 +346,10 @@ curl <span class="tok-url">https://tofupass.com/api/passphrase?count=6&amp;lang=
       <!-- Privacy Note -->
       <div class="api-note p-5 border border-[#6BBF59]/15">
         <div class="flex items-start gap-3">
-          <div class="text-[#6BBF59] text-xl mt-0.5"><span class="inline-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 1 1 8 0v3"></path></svg></span></div>
+          <div class="text-accent text-xl mt-0.5"><span class="inline-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 1 1 8 0v3"></path></svg></span></div>
           <div>
-            <div class="font-semibold text-[#6BBF59] text-sm mb-1">Confidentialité de l'API</div>
-            <p class="text-[#8B7355] dark:text-[#B8A890] text-sm leading-relaxed">Toutes les réponses de l'API sont générées en temps réel en utilisant la cryptographie de Node <code class="text-[#4A3728]/70 dark:text-[#F0E6D8]/70 mono">crypto.randomInt</code>. Aucun mot de passe, passphrases ou données utilisateur générés ne sont enregistrés, stockés ou transmis au-delà de la réponse immédiate.</p>
+            <div class="font-semibold text-accent text-sm mb-1">Confidentialité de l'API</div>
+            <p class="text-secondary text-sm leading-relaxed">Toutes les réponses de l'API sont générées en temps réel en utilisant la cryptographie de Node <code class="text-primary mono">crypto.randomInt</code>. Aucun mot de passe, passphrases ou données utilisateur générés ne sont enregistrés, stockés ou transmis au-delà de la réponse immédiate.</p>
           </div>
         </div>
       </div>
@@ -357,10 +357,10 @@ curl <span class="tok-url">https://tofupass.com/api/passphrase?count=6&amp;lang=
       <!-- Open Source Note -->
       <div class="api-note p-5 border border-[#6BBF59]/15 mt-4">
         <div class="flex items-start gap-3">
-          <div class="text-[#6BBF59] text-xl mt-0.5"><span class="inline-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></span></div>
+          <div class="text-accent text-xl mt-0.5"><span class="inline-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></span></div>
           <div>
-            <div class="font-semibold text-[#6BBF59] text-sm mb-1">Source ouverte (GPL v3)</div>
-            <p class="text-[#8B7355] dark:text-[#B8A890] text-sm leading-relaxed">Ce serveur API est open source. Vérification de la mise en œuvre <a href="https://github.com/Tofu-Water-Drinker/tofupass-api" target="_blank" rel="noopener noreferrer" class="text-[#6BBF59] dark:text-[#7DD668] underline underline-offset-2 font-bold">GitHub</a>. Les <a href="https://github.com/Tofu-Water-Drinker/tofupass" target="_blank" rel="noopener noreferrer" class="text-[#6BBF59] dark:text-[#7DD668] underline underline-offset-2 font-bold">Frontend site</a> C'est aussi le cas. Les deux sont sous GPL v3. Le nom et la mascotte TofuPass sont des actifs de marque.</p>
+            <div class="font-semibold text-accent text-sm mb-1">Source ouverte (GPL v3)</div>
+            <p class="text-secondary text-sm leading-relaxed">Ce serveur API est open source. Vérification de la mise en œuvre <a href="https://github.com/Tofu-Water-Drinker/tofupass-api" target="_blank" rel="noopener noreferrer" class="text-accent underline underline-offset-2 font-bold">GitHub</a>. Les <a href="https://github.com/Tofu-Water-Drinker/tofupass" target="_blank" rel="noopener noreferrer" class="text-accent underline underline-offset-2 font-bold">Frontend site</a> C'est aussi le cas. Les deux sont sous GPL v3. Le nom et la mascotte TofuPass sont des actifs de marque.</p>
           </div>
         </div>
       </div>

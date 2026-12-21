@@ -13,31 +13,27 @@ lang: pt-BR
 ---
 
 
-  <div class="passphrase-band" aria-hidden="true"></div>
 
   <main id="main-content" class="relative z-10 pt-24 pb-20 px-4">
     <div class="max-w-5xl mx-auto">
       <section class="passphrase-stage">
         <div class="passphrase-copy">
           <img width="500" height="500" src="/excited.webp" alt="Miso parece animado" class="w-20 h-20 mb-5 mascot-glow" />
-          <p class="passphrase-kicker">Longos segredos legíveis</p>
-          <h1 class="text-4xl sm:text-5xl font-black mb-4 text-[#4A3728] dark:text-[#F0E6D8]">Frases-passe</h1>
-          <p class="text-[#8B7355] dark:text-[#B8A890] text-base leading-relaxed max-w-md">Segredos longos e de baixa fricção para lugares onde o comprimento é bem-vindo e memorizabilidade importa mais do que cumprir regras de símbolos exigentes.</p>
-          <div class="passphrase-example" aria-hidden="true">flor-tigre-folha-nevoeiro</div>
+          <h1 class="text-4xl sm:text-5xl font-black mb-4 text-primary">Frases-passe</h1>
+          <p class="text-secondary text-base leading-relaxed max-w-md">Segredos longos e de baixa fricção para lugares onde o comprimento é bem-vindo e memorizabilidade importa mais do que cumprir regras de símbolos exigentes.</p>
         </div>
 
-        <div class="passphrase-tool" aria-labelledby="passphraseToolTitle">
+        <div class="passphrase-tool paper" aria-labelledby="passphraseToolTitle">
           <div class="passphrase-tool-head">
             <div>
-              <p class="passphrase-kicker">Gerador</p>
-              <h2 id="passphraseToolTitle" class="text-xl font-black text-[#4A3728] dark:text-[#F0E6D8]">Frase- senha fresca</h2>
+              <h2 id="passphraseToolTitle" class="text-xl font-black text-primary">Frase- senha fresca</h2>
             </div>
             <span class="passphrase-badge" id="passphraseCountBadge">4 palavras</span>
           </div>
 
           <button type="button" id="passphrasePanel" class="passphrase-panel" aria-labelledby="passphraseLabel passphraseDisplay" aria-describedby="passphraseHint">
             <span id="passphraseLabel" class="sr-only">Frase-senha gerada</span>
-            <output id="passphraseDisplay" class="passphrase-display" aria-labelledby="passphraseLabel">Gerando...</output>
+            <output id="passphraseDisplay" class="passphrase-display" dir="auto" aria-labelledby="passphraseLabel">Gerando...</output>
             <span id="passphraseHint" class="passphrase-hint">Clique na frase- senha para copiar</span>
           </button>
 
@@ -46,7 +42,7 @@ lang: pt-BR
           </div>
           <div id="passphraseStatus" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
-          <div class="passphrase-controls" aria-label="Opções da frase- senha">
+          <div class="passphrase-controls perforated" aria-label="Opções da frase- senha">
             <div>
               <div class="control-label" id="passphraseWordsLabel">Palavras</div>
               <div class="segmented-control" data-control="count" role="group" aria-labelledby="passphraseWordsLabel">

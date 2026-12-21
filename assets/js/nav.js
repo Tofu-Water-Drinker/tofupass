@@ -12,6 +12,7 @@ document.querySelectorAll('[data-nav-root]').forEach((root) => {
   const openMenu = () => {
     toggle.setAttribute('aria-expanded', 'true');
     menu.classList.add('is-open');
+    menu.querySelector('a')?.focus();
   };
 
   toggle.addEventListener('click', () => {
@@ -28,14 +29,20 @@ document.querySelectorAll('[data-nav-root]').forEach((root) => {
   });
 
   document.addEventListener('click', (event) => {
-    if (!root.contains(event.target)) {
+    if (!menu.contains(event.target) && !toggle.contains(event.target)) {
       closeMenu();
     }
   });
 
-  window.addEventListener('resize', () => {
-    if (window.innerWidth >= 768) {
+  document.addEventListener('focusin', (event) => {
+    if (!menu.contains(event.target) && !toggle.contains(event.target)) closeMenu();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.classList.contains('is-open')) {
       closeMenu();
+      toggle.focus();
     }
   });
+  matchMedia('(max-width: 860px)').addEventListener('change', closeMenu);
 });

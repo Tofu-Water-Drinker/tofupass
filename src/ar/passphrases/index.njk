@@ -13,31 +13,27 @@ lang: ar
 ---
 
 
-  <div class="passphrase-band" aria-hidden="true"></div>
 
   <main id="main-content" class="relative z-10 pt-24 pb-20 px-4">
     <div class="max-w-5xl mx-auto">
       <section class="passphrase-stage">
         <div class="passphrase-copy">
           <img width="500" height="500" src="/excited.webp" alt="Miso يَبْدو متحمس" class="w-20 h-20 mb-5 mascot-glow" />
-          <p class="passphrase-kicker">أسرار طويلة قابلة للقراءة</p>
-          <h1 class="text-4xl sm:text-5xl font-black mb-4 text-[#4A3728] dark:text-[#F0E6D8]">التصاريح</h1>
-          <p class="text-[#8B7355] dark:text-[#B8A890] text-base leading-relaxed max-w-md">أسرار طويلة، أقل انحرافاً للأماكن التي يكون فيها طولها موضع ترحيب، والاحتفال يُهم أكثر من مقابلة قواعد رمزية غامضة.</p>
-          <div class="passphrase-example" aria-hidden="true">bloom-tiger-leaf-fog</div>
+          <h1 class="text-4xl sm:text-5xl font-black mb-4 text-primary">التصاريح</h1>
+          <p class="text-secondary text-base leading-relaxed max-w-md">أسرار طويلة، أقل انحرافاً للأماكن التي يكون فيها طولها موضع ترحيب، والاحتفال يُهم أكثر من مقابلة قواعد رمزية غامضة.</p>
         </div>
 
-        <div class="passphrase-tool" aria-labelledby="passphraseToolTitle">
+        <div class="passphrase-tool paper" aria-labelledby="passphraseToolTitle">
           <div class="passphrase-tool-head">
             <div>
-              <p class="passphrase-kicker">مولدات كهربائية</p>
-              <h2 id="passphraseToolTitle" class="text-xl font-black text-[#4A3728] dark:text-[#F0E6D8]">تمرير جديد</h2>
+              <h2 id="passphraseToolTitle" class="text-xl font-black text-primary">تمرير جديد</h2>
             </div>
             <span class="passphrase-badge" id="passphraseCountBadge">4 كلمات</span>
           </div>
 
           <button type="button" id="passphrasePanel" class="passphrase-panel" aria-labelledby="passphraseLabel passphraseDisplay" aria-describedby="passphraseHint">
             <span id="passphraseLabel" class="sr-only">عبارة المرور التي تم إنشاؤها</span>
-            <output id="passphraseDisplay" class="passphrase-display" aria-labelledby="passphraseLabel">تولد...</output>
+            <output id="passphraseDisplay" class="passphrase-display" dir="auto" aria-labelledby="passphraseLabel">تولد...</output>
             <span id="passphraseHint" class="passphrase-hint">ترجمة</span>
           </button>
 
@@ -46,7 +42,7 @@ lang: ar
           </div>
           <div id="passphraseStatus" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
-          <div class="passphrase-controls" aria-label="خيارات الدفن">
+          <div class="passphrase-controls perforated" aria-label="خيارات الدفن">
             <div>
               <div class="control-label" id="passphraseWordsLabel">الكلمات</div>
               <div class="segmented-control" data-control="count" role="group" aria-labelledby="passphraseWordsLabel">

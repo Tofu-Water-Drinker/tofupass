@@ -44,6 +44,8 @@
     '/for/parents/',
     '/for/homelab/',
     '/for/developers/',
+    '/for/students/',
+    '/students/',
     '/teachers/',
     '/helpdesk/',
     '/careers/',
@@ -252,6 +254,10 @@
         const nextIndex = (index + offset + options.length) % options.length;
         options[nextIndex].focus();
       });
+    });
+
+    document.addEventListener('focusin', (event) => {
+      if (!switcher.contains(event.target)) closeMenu();
     });
 
     document.addEventListener('click', (event) => {

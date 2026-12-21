@@ -20,8 +20,8 @@ lang: zh-CN
       <div class="api-hero mb-10">
         <div>
           <div class="api-kicker">开源密码生成 API</div>
-          <h1 class="text-4xl sm:text-5xl font-black mb-4 text-[#4A3728] dark:text-[#F0E6D8]">API <span class="gradient-text">参考</span></h1>
-          <p class="text-[#8B7355] dark:text-[#B8A890] text-base max-w-2xl leading-relaxed">以编程方式访问 TofuPass 的密码和密码短语生成。API 在服务器端生成并返回纯文本。无需账户或 API 密钥，并内置语言发现和保护隐私的速率限制。</p>
+          <h1 class="text-4xl sm:text-5xl font-black mb-4 text-primary">API <span class="gradient-text">参考</span></h1>
+          <p class="text-secondary text-base max-w-2xl leading-relaxed">以编程方式访问 TofuPass 的密码和密码短语生成。API 在服务器端生成并返回纯文本。无需账户或 API 密钥，并内置语言发现和保护隐私的速率限制。</p>
         </div>
         <div class="api-hero-actions">
           <a href="/assets/docs/tofupass-api-guide.pdf" class="api-action-link" target="_blank" rel="noopener noreferrer">
@@ -57,9 +57,9 @@ lang: zh-CN
 
       <!-- Try it -->
       <section class="api-section mb-8">
-        <div class="text-[#8B7355]/60 dark:text-[#B8A890]/60 text-xs font-bold tracking-widest uppercase mb-3">快速启动</div>
+        <div class="text-secondary text-xs font-bold tracking-widest uppercase mb-3">快速启动</div>
         <div class="code-block">
-          <button class="copy-code-btn" type="button" onclick="copyCode(this, 'curl https://tofupass.com/api/password')">复制</button>
+          <button class="copy-code-btn" type="button" onclick="copyCode(this, 'curl https://tofupass.com/api/password')" aria-live="polite" data-copy="复制" data-copied="已复制" data-failed="复制失败">复制</button>
           <pre><span class="tok-comment"># 一个生成的密码</span>
 curl <span class="tok-url">https://tofupass.com/api/password</span>
 
@@ -75,9 +75,9 @@ curl <span class="tok-url">https://tofupass.com/api/languages</span></pre>
       <section class="api-section mb-8">
         <div class="flex flex-col sm:flex-row sm:items-start gap-4">
           <div class="flex-1">
-            <div class="text-[#8B7355]/60 dark:text-[#B8A890]/60 text-xs font-bold tracking-widest uppercase mb-3">语文支助</div>
-            <p class="text-[#8B7355] dark:text-[#B8A890] text-sm leading-relaxed mb-4">API输出默认为英语. 添加可选内容 <code class="text-[#4A3728]/70 dark:text-[#F0E6D8]/70 mono">lang</code> 从另一个支持的语言单词列表中生成密码或密码句的查询参数。</p>
-            <p class="text-[#8B7355] dark:text-[#B8A890] text-sm leading-relaxed">支持的代码 : <code class="mono">en</code>, <code class="mono">es</code>, <code class="mono">pt</code>, <code class="mono">fr</code>, <code class="mono">de</code>, <code class="mono">ja</code>, <code class="mono">zh-cn</code>, <code class="mono">ar</code>, <code class="mono">id</code>, <code class="mono">hi</code>,以及 <code class="mono">ru</code>如果 <code class="mono">lang</code> API 使用英语。</p>
+            <div class="text-secondary text-xs font-bold tracking-widest uppercase mb-3">语文支助</div>
+            <p class="text-secondary text-sm leading-relaxed mb-4">API输出默认为英语. 添加可选内容 <code class="text-primary mono">lang</code> 从另一个支持的语言单词列表中生成密码或密码句的查询参数。</p>
+            <p class="text-secondary text-sm leading-relaxed">支持的代码 : <code class="mono">en</code>, <code class="mono">es</code>, <code class="mono">pt</code>, <code class="mono">fr</code>, <code class="mono">de</code>, <code class="mono">ja</code>, <code class="mono">zh-cn</code>, <code class="mono">ar</code>, <code class="mono">id</code>, <code class="mono">hi</code>,以及 <code class="mono">ru</code>如果 <code class="mono">lang</code> API 使用英语。</p>
           </div>
           <div class="api-mini-code">
             <pre><span class="tok-comment"># 西班牙密码</span>
@@ -94,15 +94,15 @@ curl <span class="tok-url">https://tofupass.com/api/passphrase?count=4&amp;lang=
         <div class="endpoint-head">
           <div class="endpoint-title">
             <span class="method-get text-xs font-bold px-3 py-1 rounded-lg mono tracking-wide">GET</span>
-            <span class="mono text-[#4A3728]/80 dark:text-[#F0E6D8]/80 font-semibold text-sm sm:text-base">/api/password</span>
+            <span class="mono text-primary font-semibold text-sm sm:text-base">/api/password</span>
           </div>
           <span class="endpoint-desc">获取一个密码</span>
         </div>
         <div class="px-6 py-6">
-          <p class="text-[#8B7355] dark:text-[#B8A890] text-sm mb-5 leading-relaxed">返回一个由服务器端生成的可读密码。当前 API 密码格式为两个易读词、一个特殊字符和一个两位数字，并随机处理大小写和符号位置。此 endpoint 与网页生成器的 Soft、Firm 和 Extra Firm 规则分开。</p>
+          <p class="text-secondary text-sm mb-5 leading-relaxed">返回一个由服务器端生成的可读密码。当前 API 密码格式为两个易读词、一个特殊字符和一个两位数字，并随机处理大小写和符号位置。此 endpoint 与网页生成器的 Soft、Firm 和 Extra Firm 规则分开。</p>
 
           <div class="mb-5">
-            <div class="text-xs font-bold text-[#8B7355]/50 dark:text-[#B8A890]/50 uppercase tracking-widest mb-3">查询参数</div>
+            <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-3">查询参数</div>
             <div class="param-table">
               <div class="param-row param-head">
                 <div>名称</div>
@@ -111,18 +111,18 @@ curl <span class="tok-url">https://tofupass.com/api/passphrase?count=4&amp;lang=
                 <div>说明</div>
               </div>
               <div class="param-row">
-                <div class="mono text-[#9B6DD7]">lang</div>
+                <div class="mono text-accent">lang</div>
                 <div>string</div>
-                <div class="mono text-[#E6A800]">en</div>
+                <div class="mono text-accent">en</div>
                 <div>生成单词的可选语言代码</div>
               </div>
             </div>
           </div>
 
           <div class="mb-5">
-            <div class="text-xs font-bold text-[#8B7355]/50 dark:text-[#B8A890]/50 uppercase tracking-widest mb-2">请求</div>
+            <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-2">请求</div>
             <div class="code-block">
-              <button class="copy-code-btn" type="button" onclick="copyCode(this, 'curl https://tofupass.com/api/password')">复制</button>
+              <button class="copy-code-btn" type="button" onclick="copyCode(this, 'curl https://tofupass.com/api/password')" aria-live="polite" data-copy="复制" data-copied="已复制" data-failed="复制失败">复制</button>
               <pre><span class="tok-comment"># 用卷发 #</span>
 curl <span class="tok-url">https://tofupass.com/api/password</span>
 
@@ -133,7 +133,7 @@ curl <span class="tok-url">https://tofupass.com/api/password</span>
           </div>
 
           <div>
-            <div class="text-xs font-bold text-[#8B7355]/50 dark:text-[#B8A890]/50 uppercase tracking-widest mb-2">回应</div>
+            <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-2">回应</div>
             <div class="space-y-3">
               <div>
                 <div class="flex items-center gap-2 mb-1.5">
@@ -163,15 +163,15 @@ curl <span class="tok-url">https://tofupass.com/api/password</span>
         <div class="endpoint-head">
           <div class="endpoint-title">
             <span class="method-get text-xs font-bold px-3 py-1 rounded-lg mono tracking-wide">GET</span>
-            <span class="mono text-[#4A3728]/80 dark:text-[#F0E6D8]/80 font-semibold text-sm sm:text-base">/api/passphrase</span>
+            <span class="mono text-primary font-semibold text-sm sm:text-base">/api/passphrase</span>
           </div>
           <span class="endpoint-desc">获取密码句</span>
         </div>
         <div class="px-6 py-6">
-          <p class="text-[#8B7355] dark:text-[#B8A890] text-sm mb-5 leading-relaxed">返回选定单词列表中唯一单词生成的连字符分隔密码句。 控制字数 <code class="text-[#4A3728]/70 dark:text-[#F0E6D8]/70 mono">count</code>,并选择一种语言 <code class="text-[#4A3728]/70 dark:text-[#F0E6D8]/70 mono">lang</code>.</p>
+          <p class="text-secondary text-sm mb-5 leading-relaxed">返回选定单词列表中唯一单词生成的连字符分隔密码句。 控制字数 <code class="text-primary mono">count</code>,并选择一种语言 <code class="text-primary mono">lang</code>.</p>
 
           <div class="mb-5">
-            <div class="text-xs font-bold text-[#8B7355]/50 dark:text-[#B8A890]/50 uppercase tracking-widest mb-3">查询参数</div>
+            <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-3">查询参数</div>
             <div class="param-table">
               <div class="param-row param-head">
                 <div>名称</div>
@@ -180,24 +180,24 @@ curl <span class="tok-url">https://tofupass.com/api/password</span>
                 <div>说明</div>
               </div>
               <div class="param-row">
-                <div class="mono text-[#9B6DD7]">count</div>
+                <div class="mono text-accent">count</div>
                 <div>integer</div>
-                <div class="mono text-[#E6A800]">4</div>
+                <div class="mono text-accent">4</div>
                 <div>独有字数,从4个到30个</div>
               </div>
               <div class="param-row">
-                <div class="mono text-[#9B6DD7]">lang</div>
+                <div class="mono text-accent">lang</div>
                 <div>string</div>
-                <div class="mono text-[#E6A800]">en</div>
+                <div class="mono text-accent">en</div>
                 <div>生成单词的可选语言代码</div>
               </div>
             </div>
           </div>
 
           <div class="mb-5">
-            <div class="text-xs font-bold text-[#8B7355]/50 dark:text-[#B8A890]/50 uppercase tracking-widest mb-2">请求</div>
+            <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-2">请求</div>
             <div class="code-block">
-              <button class="copy-code-btn" type="button" onclick="copyCode(this, 'curl https://tofupass.com/api/passphrase?count=4')">复制</button>
+              <button class="copy-code-btn" type="button" onclick="copyCode(this, 'curl https://tofupass.com/api/passphrase?count=4')" aria-live="polite" data-copy="复制" data-copied="已复制" data-failed="复制失败">复制</button>
               <pre><span class="tok-comment"># 默认,4个字</span>
 curl <span class="tok-url">https://tofupass.com/api/passphrase</span>
 
@@ -211,7 +211,7 @@ curl <span class="tok-url">https://tofupass.com/api/passphrase?count=6&amp;lang=
           </div>
 
           <div>
-            <div class="text-xs font-bold text-[#8B7355]/50 dark:text-[#B8A890]/50 uppercase tracking-widest mb-2">回应</div>
+            <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-2">回应</div>
             <div class="space-y-3">
               <div>
                 <div class="flex items-center gap-2 mb-1.5">
@@ -250,24 +250,24 @@ curl <span class="tok-url">https://tofupass.com/api/passphrase?count=6&amp;lang=
         <div class="endpoint-head">
           <div class="endpoint-title">
             <span class="method-get text-xs font-bold px-3 py-1 rounded-lg mono tracking-wide">GET</span>
-            <span class="mono text-[#4A3728]/80 dark:text-[#F0E6D8]/80 font-semibold text-sm sm:text-base">/api/languages</span>
+            <span class="mono text-primary font-semibold text-sm sm:text-base">/api/languages</span>
           </div>
           <span class="endpoint-desc">发现语言</span>
         </div>
         <div class="px-6 py-6">
-          <p class="text-[#8B7355] dark:text-[#B8A890] text-sm mb-5 leading-relaxed">返回默认语言和接受的每个语言代码 <code class="text-[#4A3728]/70 dark:text-[#F0E6D8]/70 mono">lang</code>。在构建语言选择器或验证客户端集成时使用此端点。</p>
+          <p class="text-secondary text-sm mb-5 leading-relaxed">返回默认语言和接受的每个语言代码 <code class="text-primary mono">lang</code>。在构建语言选择器或验证客户端集成时使用此端点。</p>
 
           <div class="mb-5">
-            <div class="text-xs font-bold text-[#8B7355]/50 dark:text-[#B8A890]/50 uppercase tracking-widest mb-2">请求</div>
+            <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-2">请求</div>
             <div class="code-block">
-              <button class="copy-code-btn" type="button" onclick="copyCode(this, 'curl https://tofupass.com/api/languages')">复制</button>
+              <button class="copy-code-btn" type="button" onclick="copyCode(this, 'curl https://tofupass.com/api/languages')" aria-live="polite" data-copy="复制" data-copied="已复制" data-failed="复制失败">复制</button>
               <pre>curl <span class="tok-url">https://tofupass.com/api/languages</span></pre>
             </div>
           </div>
 
           <div>
             <div class="flex items-center gap-2 mb-2">
-              <div class="text-xs font-bold text-[#8B7355]/50 dark:text-[#B8A890]/50 uppercase tracking-widest">回应</div>
+              <div class="text-xs font-bold text-secondary uppercase tracking-widest">回应</div>
               <span class="status-200 text-xs px-2 py-0.5 rounded font-bold mono">200 OK</span>
               <span class="response-type">Content-Type: application/json</span>
             </div>
@@ -289,24 +289,24 @@ curl <span class="tok-url">https://tofupass.com/api/passphrase?count=6&amp;lang=
         <div class="endpoint-head">
           <div class="endpoint-title">
             <span class="method-get text-xs font-bold px-3 py-1 rounded-lg mono tracking-wide">GET</span>
-            <span class="mono text-[#4A3728]/80 dark:text-[#F0E6D8]/80 font-semibold text-sm sm:text-base">/api/stats</span>
+            <span class="mono text-primary font-semibold text-sm sm:text-base">/api/stats</span>
           </div>
           <span class="endpoint-desc">使用统计</span>
         </div>
         <div class="px-6 py-6">
-          <p class="text-[#8B7355] dark:text-[#B8A890] text-sm mb-5 leading-relaxed">返回 TofuPass API 的累计内存计数器。 这些计数器在服务器重启时重设. 没有跟踪生成的密码,密码句,用户数据或会话.</p>
+          <p class="text-secondary text-sm mb-5 leading-relaxed">返回 TofuPass API 的累计内存计数器。 这些计数器在服务器重启时重设. 没有跟踪生成的密码,密码句,用户数据或会话.</p>
 
           <div class="mb-5">
-            <div class="text-xs font-bold text-[#8B7355]/50 dark:text-[#B8A890]/50 uppercase tracking-widest mb-2">请求</div>
+            <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-2">请求</div>
             <div class="code-block">
-              <button class="copy-code-btn" type="button" onclick="copyCode(this, 'curl https://tofupass.com/api/stats')">复制</button>
+              <button class="copy-code-btn" type="button" onclick="copyCode(this, 'curl https://tofupass.com/api/stats')" aria-live="polite" data-copy="复制" data-copied="已复制" data-failed="复制失败">复制</button>
               <pre>curl <span class="tok-url">https://tofupass.com/api/stats</span></pre>
             </div>
           </div>
 
           <div>
             <div class="flex items-center gap-2 mb-2">
-              <div class="text-xs font-bold text-[#8B7355]/50 dark:text-[#B8A890]/50 uppercase tracking-widest">回应</div>
+              <div class="text-xs font-bold text-secondary uppercase tracking-widest">回应</div>
               <span class="status-200 text-xs px-2 py-0.5 rounded font-bold mono">200 OK</span>
               <span class="response-type">Content-Type: application/json</span>
             </div>
@@ -324,11 +324,11 @@ curl <span class="tok-url">https://tofupass.com/api/passphrase?count=6&amp;lang=
       <!-- Rate limits -->
       <div class="endpoint-card mb-6 overflow-hidden">
         <div class="px-6 py-5 border-b border-[#6BBF59]/10">
-          <div class="text-xs font-bold text-[#8B7355]/50 dark:text-[#B8A890]/50 uppercase tracking-widest mb-2">费率限制</div>
-          <h2 class="text-2xl font-black text-[#4A3728] dark:text-[#F0E6D8]">公平、私人限制</h2>
+          <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-2">费率限制</div>
+          <h2 class="text-2xl font-black text-primary">公平、私人限制</h2>
         </div>
         <div class="px-6 py-6">
-          <p class="text-[#8B7355] dark:text-[#B8A890] text-sm leading-relaxed mb-5">实时生成端点允许每秒持续1个密码或密码句,一个有10个请求的破碎小缓冲,以及每小时1000个生成请求. 超过这些限制的要求 <code class="text-[#4A3728]/70 dark:text-[#F0E6D8]/70 mono">429 Too Many Requests</code> 重试提示。</p>
+          <p class="text-secondary text-sm leading-relaxed mb-5">实时生成端点允许每秒持续1个密码或密码句,一个有10个请求的破碎小缓冲,以及每小时1000个生成请求. 超过这些限制的要求 <code class="text-primary mono">429 Too Many Requests</code> 重试提示。</p>
 
           <div class="rate-grid rate-grid-single">
             <div>
@@ -344,10 +344,10 @@ curl <span class="tok-url">https://tofupass.com/api/passphrase?count=6&amp;lang=
       <!-- Privacy Note -->
       <div class="api-note p-5 border border-[#6BBF59]/15">
         <div class="flex items-start gap-3">
-          <div class="text-[#6BBF59] text-xl mt-0.5"><span class="inline-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 1 1 8 0v3"></path></svg></span></div>
+          <div class="text-accent text-xl mt-0.5"><span class="inline-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 1 1 8 0v3"></path></svg></span></div>
           <div>
-            <div class="font-semibold text-[#6BBF59] text-sm mb-1">隐私保障</div>
-            <p class="text-[#8B7355] dark:text-[#B8A890] text-sm leading-relaxed">所有API响应都使用节点加密安全实时生成 <code class="text-[#4A3728]/70 dark:text-[#F0E6D8]/70 mono">crypto.randomInt</code>。没有生成密码、密码句或用户数据被记录、存储或传送到即时反应之外。</p>
+            <div class="font-semibold text-accent text-sm mb-1">隐私保障</div>
+            <p class="text-secondary text-sm leading-relaxed">所有API响应都使用节点加密安全实时生成 <code class="text-primary mono">crypto.randomInt</code>。没有生成密码、密码句或用户数据被记录、存储或传送到即时反应之外。</p>
           </div>
         </div>
       </div>
@@ -355,10 +355,10 @@ curl <span class="tok-url">https://tofupass.com/api/passphrase?count=6&amp;lang=
       <!-- Open Source Note -->
       <div class="api-note p-5 border border-[#6BBF59]/15 mt-4">
         <div class="flex items-start gap-3">
-          <div class="text-[#6BBF59] text-xl mt-0.5"><span class="inline-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></span></div>
+          <div class="text-accent text-xl mt-0.5"><span class="inline-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></span></div>
           <div>
-            <div class="font-semibold text-[#6BBF59] text-sm mb-1">开源( GPL v3)</div>
-            <p class="text-[#8B7355] dark:text-[#B8A890] text-sm leading-relaxed">此 API 服务器为开源 。 审计《公约》执行情况 <a href="https://github.com/Tofu-Water-Drinker/tofupass-api" target="_blank" rel="noopener noreferrer" class="text-[#6BBF59] dark:text-[#7DD668] underline underline-offset-2 font-bold">GitHub 图像</a>编辑 <a href="https://github.com/Tofu-Water-Drinker/tofupass" target="_blank" rel="noopener noreferrer" class="text-[#6BBF59] dark:text-[#7DD668] underline underline-offset-2 font-bold">前端站点</a> 也一样。 两者都在GPL v3之下. TofuPass名称和吉祥物是品牌资产.</p>
+            <div class="font-semibold text-accent text-sm mb-1">开源( GPL v3)</div>
+            <p class="text-secondary text-sm leading-relaxed">此 API 服务器为开源 。 审计《公约》执行情况 <a href="https://github.com/Tofu-Water-Drinker/tofupass-api" target="_blank" rel="noopener noreferrer" class="text-accent underline underline-offset-2 font-bold">GitHub 图像</a>编辑 <a href="https://github.com/Tofu-Water-Drinker/tofupass" target="_blank" rel="noopener noreferrer" class="text-accent underline underline-offset-2 font-bold">前端站点</a> 也一样。 两者都在GPL v3之下. TofuPass名称和吉祥物是品牌资产.</p>
           </div>
         </div>
       </div>

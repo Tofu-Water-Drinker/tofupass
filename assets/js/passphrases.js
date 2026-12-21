@@ -1,14 +1,17 @@
 (function () {
   const locale = window.tofupassPassphraseLocale || {};
-  const text = Object.assign({
-    words: 'words',
-    clickToCopy: 'Click passphrase to copy',
-    copied: 'Copied to clipboard',
-    passphraseGenerated: 'New passphrase generated.',
-    passphraseCopied: 'Passphrase copied.',
-    copyFailed: 'Copy failed. Select the passphrase and copy it manually.',
-    unavailable: 'Word list unavailable'
-  }, locale.text || {});
+  const text = Object.assign(
+    {
+      words: 'words',
+      clickToCopy: 'Click passphrase to copy',
+      copied: 'Copied to clipboard',
+      passphraseGenerated: 'New passphrase generated.',
+      passphraseCopied: 'Passphrase copied.',
+      copyFailed: 'Copy failed. Select the passphrase and copy it manually.',
+      unavailable: 'Word list unavailable',
+    },
+    locale.text || {},
+  );
   const state = {
     count: 4,
     separator: '-',
@@ -16,6 +19,8 @@
   };
   let currentPassphrase = '';
   let wordPool = [];
+  let copyAttempt = 0;
+  let resetTimer;
 
   function announceStatus(message) {
     const status = document.getElementById('passphraseStatus');
@@ -46,8 +51,12 @@
   }
 
   function getWordPool() {
-    const adjectiveList = Array.isArray(window.adjectives) ? window.adjectives : (typeof adjectives !== 'undefined' ? adjectives : []);
-    const nounList = Array.isArray(window.nouns) ? window.nouns : (typeof nouns !== 'undefined' ? nouns : []);
+    const adjectiveList = Array.isArray(window.adjectives)
+      ? window.adjectives
+      : typeof adjectives !== 'undefined'
+        ? adjectives
+        : [];
+    const nounList = Array.isArray(window.nouns) ? window.nouns : typeof nouns !== 'undefined' ? nouns : [];
     return [...new Set([...adjectiveList, ...nounList].filter(Boolean))];
   }
 
@@ -76,6 +85,8 @@
     const hint = document.getElementById('passphraseHint');
     if (!display || !panel || !hint) return;
 
+    clearTimeout(resetTimer);
+    copyAttempt++;
     display.classList.remove('passphrase-refresh');
     void display.offsetWidth;
     display.textContent = passphrase;
@@ -87,6 +98,8 @@
   function generatePassphrase(shouldAnnounce = true) {
     if (!wordPool.length) {
       renderPassphrase(text.unavailable);
+      document.querySelectorAll('.passphrase-tool button').forEach((button) => (button.disabled = true));
+      document.getElementById('passphraseHint').textContent = '';
       return;
     }
 
@@ -100,54 +113,29 @@
     if (shouldAnnounce) announceStatus(text.passphraseGenerated);
   }
 
-  function onCopySuccess() {
+  async function copyPassphrase() {
+    if (!currentPassphrase) return;
+    const attempt = ++copyAttempt;
     const panel = document.getElementById('passphrasePanel');
     const hint = document.getElementById('passphraseHint');
-    if (!panel || !hint) return;
-
-    panel.classList.add('copied');
-    hint.textContent = text.copied;
-    announceStatus(text.passphraseCopied);
-    setTimeout(() => {
+    const copied = await copyToClipboard(currentPassphrase, () => attempt === copyAttempt);
+    if (attempt !== copyAttempt) return;
+    clearTimeout(resetTimer);
+    panel.classList.toggle('copied', copied);
+    hint.textContent = copied ? text.copied : text.copyFailed;
+    announceStatus(copied ? text.passphraseCopied : text.copyFailed);
+    if (!copied) {
+      const range = document.createRange();
+      range.selectNodeContents(document.getElementById('passphraseDisplay'));
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      return;
+    }
+    resetTimer = setTimeout(() => {
       panel.classList.remove('copied');
       hint.textContent = text.clickToCopy;
     }, 1800);
-  }
-
-  function onCopyFailure() {
-    announceStatus(text.copyFailed);
-  }
-
-  function fallbackCopy(text) {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.left = '-9999px';
-    document.body.appendChild(ta);
-    ta.focus();
-    ta.select();
-    try {
-      if (document.execCommand('copy')) {
-        onCopySuccess();
-      } else {
-        onCopyFailure();
-      }
-    } catch (e) {
-      onCopyFailure();
-    }
-    document.body.removeChild(ta);
-  }
-
-  function copyPassphrase() {
-    if (!currentPassphrase) return;
-
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(currentPassphrase).then(onCopySuccess).catch(() => {
-        fallbackCopy(currentPassphrase);
-      });
-    } else {
-      fallbackCopy(currentPassphrase);
-    }
   }
 
   window.addEventListener('DOMContentLoaded', () => {

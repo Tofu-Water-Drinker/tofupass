@@ -7,8 +7,7 @@
       homelab: 'Homelab',
       developers: 'Developers'
     }) %}
-    {% set audienceNavLabel = audienceNavLabel | default('Other TofuPass audiences') %}
-    {% set audienceChooseKicker = audienceChooseKicker | default('Choose another pitch') %}
+    {% set audienceNavLabel = audienceNavLabel | default('More guides') %}
     {% set audienceApiHref = apiHref | default('/api/') %}
     <section class="for-hero for-detail-hero" aria-labelledby="forDetailTitle">
       <div class="for-wrap for-detail-hero-grid">
@@ -26,7 +25,7 @@
         </div>
 
         <nav class="for-mini-nav" aria-label="{{ audienceNavLabel }}">
-          <p class="for-kicker for-kicker-blue">{{ audienceChooseKicker }}</p>
+          <p class="for-kicker for-kicker-blue">{{ audienceNavLabel }}</p>
           <a href="{{ audiencePrefix }}/for/helpdesk/"{% if roleKey == "helpdesk" %} aria-current="page"{% endif %}>{{ audienceLabels.helpdesk }}</a>
           <a href="{{ audiencePrefix }}/for/teachers/"{% if roleKey == "teachers" %} aria-current="page"{% endif %}>{{ audienceLabels.teachers }}</a>
           <a href="{{ audiencePrefix }}/for/parents/"{% if roleKey == "parents" %} aria-current="page"{% endif %}>{{ audienceLabels.parents }}</a>

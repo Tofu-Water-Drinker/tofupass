@@ -585,6 +585,8 @@
     els.next.hidden = true;
     els.next.textContent = state.current === getQuestionCount() - 1 ? text.seeScore : text.next;
     setProgress();
+    els.question.tabIndex = -1;
+    els.question.focus();
   }
 
   function selectOption(index) {
@@ -618,6 +620,7 @@
     els.check.hidden = true;
     els.next.hidden = false;
     setProgress();
+    els.next.focus();
   }
 
   function renderResults() {
@@ -629,6 +632,8 @@
     els.moduleIntro.hidden = true;
     els.resultsPanel.hidden = false;
     els.resultScore.textContent = result.percent + '%';
+    els.resultScore.tabIndex = -1;
+    els.resultScore.focus();
     els.resultLabel.textContent = result.passed ? text.passed : text.retakeNeeded;
     els.resultMessage.textContent = result.passed
       ? text.passedMessage

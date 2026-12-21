@@ -1,6 +1,6 @@
 ---
 layout: base.njk
-title: جوازات السفر - TofuPass
+title: عبارات المرور - TofuPass
 pageKey: passphrases
 extraCss:
 - /assets/css/passphrases.css
@@ -19,30 +19,30 @@ lang: ar
       <section class="passphrase-stage">
         <div class="passphrase-copy">
           <img width="500" height="500" src="/excited.webp" alt="Miso يَبْدو متحمس" class="w-20 h-20 mb-5 mascot-glow" />
-          <h1 class="text-4xl sm:text-5xl font-black mb-4 text-primary">التصاريح</h1>
-          <p class="text-secondary text-base leading-relaxed max-w-md">أسرار طويلة، أقل انحرافاً للأماكن التي يكون فيها طولها موضع ترحيب، والاحتفال يُهم أكثر من مقابلة قواعد رمزية غامضة.</p>
+          <h1 class="text-4xl sm:text-5xl font-black mb-4 text-primary">عبارات المرور</h1>
+          <p class="text-secondary text-base leading-relaxed max-w-md">اختر عدة كلمات يسهل عليك تذكّرها وكتابتها. يمكنك تحديد عدد الكلمات والفاصل بينها وطريقة كتابة الأحرف اللاتينية.</p>
         </div>
 
         <div class="passphrase-tool paper" aria-labelledby="passphraseToolTitle">
           <div class="passphrase-tool-head">
             <div>
-              <h2 id="passphraseToolTitle" class="text-xl font-black text-primary">تمرير جديد</h2>
+              <h2 id="passphraseToolTitle" class="text-xl font-black text-primary">عبارة المرور</h2>
             </div>
             <span class="passphrase-badge" id="passphraseCountBadge">4 كلمات</span>
           </div>
 
           <button type="button" id="passphrasePanel" class="passphrase-panel">
             <span class="sr-only">عبارة المرور التي تم إنشاؤها</span>
-            <span id="passphraseDisplay" class="passphrase-display" dir="auto">تولد...</span>
-            <span id="passphraseHint" class="passphrase-hint">ترجمة</span>
+            <span id="passphraseDisplay" class="passphrase-display" dir="auto">جارٍ الإنشاء…</span>
+            <span id="passphraseHint" class="passphrase-hint">انقر للنسخ</span>
           </button>
 
           <div class="passphrase-actions">
-            <button type="button" id="passphraseGenerate" class="cta-btn passphrase-generate">جائزة جديدة</button>
+            <button type="button" id="passphraseGenerate" class="cta-btn passphrase-generate">عبارة مرور جديدة</button>
           </div>
           <div id="passphraseStatus" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
-          <div class="passphrase-controls perforated" aria-label="خيارات الدفن">
+          <div class="passphrase-controls perforated" aria-label="خيارات عبارة المرور">
             <div>
               <div class="control-label" id="passphraseWordsLabel">الكلمات</div>
               <div class="segmented-control" data-control="count" role="group" aria-labelledby="passphraseWordsLabel">
@@ -54,33 +54,33 @@ lang: ar
             </div>
 
             <div>
-              <div class="control-label" id="passphraseSeparatorLabel">Separator</div>
+              <div class="control-label" id="passphraseSeparatorLabel">الفاصل</div>
               <div class="segmented-control" data-control="separator" role="group" aria-labelledby="passphraseSeparatorLabel">
                 <button type="button" data-separator="-" aria-pressed="true">-</button>
-                <button type="button" data-separator=" " aria-pressed="false">الفضاء</button>
+                <button type="button" data-separator=" " aria-pressed="false">مسافة</button>
                 <button type="button" data-separator="." aria-pressed="false">.</button>
               </div>
             </div>
 
             <div>
-              <div class="control-label" id="passphraseCaseLabel">القضية</div>
+              <div class="control-label" id="passphraseCaseLabel">حالة الأحرف اللاتينية</div>
               <div class="segmented-control" data-control="case" role="group" aria-labelledby="passphraseCaseLabel">
-                <button type="button" data-case="lower" aria-pressed="true">أدنى</button>
-                <button type="button" data-case="title" aria-pressed="false">العنوان</button>
+                <button type="button" data-case="lower" aria-pressed="true">صغيرة</button>
+                <button type="button" data-case="title" aria-pressed="false">أول حرف كبير</button>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="passphrase-notes" aria-label="التوجيه بشأن التصاريح">
+      <section class="passphrase-notes" aria-label="نصائح لعبارات المرور">
         <div class="note-strip note-strip-green">
           <div class="note-icon ui-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
           </div>
           <div>
-            <h2>استخدام الممرات عندما يسمح بالطول</h2>
-            <p>يلمعون لكلمات السر الرئيسية الخزنة، وكلمات السر في الواي فاي، رموز مرور الأجهزة، وعبارات الاسترداد التي تحتاج للطباعة باليد، وأي مكان يقبل الأماكن أو المنفصلين.</p>
+            <h2>استخدم عبارة مرور إذا كان الموقع يسمح بكلمة مرور طويلة</h2>
+            <p>تُسهّل الكلمات المنفصلة كتابة عبارة المرور يدويًا، مثلما تفعل عند توصيل جهاز بشبكة واي فاي. تأكد من أن الخدمة تقبل الفاصل الذي اخترته.</p>
           </div>
         </div>
 
@@ -89,8 +89,8 @@ lang: ar
             <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6l7-3z"></path></svg>
           </div>
           <div>
-            <h2>استعملي "فيرم" أو "فيرم" للحصول على استمارات</h2>
-            <p>وعندما يتطلب الموقع عواصم ورمزا وأرقاما، يحتفظ المولد الرئيسي بتلك المتطلبات التي بنيت في كل حرف وفيرم وكلمة مرور إضافية.</p>
+            <h2>تحقّق من متطلبات الموقع</h2>
+            <p>إذا اشترط الموقع أرقامًا ورموزًا، فجرّب مولّد كلمات المرور الرئيسي. وإذا كان يتطلب أحرفًا لاتينية كبيرة، فتأكد من وجودها قبل النسخ.</p>
           </div>
         </div>
       </section>

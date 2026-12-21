@@ -14,6 +14,20 @@ window.tofupassLocale = {
     "copyFailed": "La copie a échoué. Sélectionnez le mot de passe et copiez-le manuellement.",
     "passwordGenerated": "Nouveau mot de passe généré."
   },
+  "letterNames": {
+    "é": "e accent aigu",
+    "è": "e accent grave",
+    "â": "a circonflexe",
+    "ê": "e circonflexe",
+    "à": "a accent grave",
+    "ô": "o circonflexe",
+    "ï": "i tréma",
+    "œ": "o dans l’e",
+    "î": "i circonflexe",
+    "û": "u circonflexe",
+    "ç": "c cédille",
+    "ë": "e tréma"
+  },
   "kidAlphabet": {
     "a": "avion",
     "b": "ballon",

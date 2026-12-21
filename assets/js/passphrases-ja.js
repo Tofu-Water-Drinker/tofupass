@@ -6,6 +6,7 @@ window.tofupassPassphraseLocale = {
     "unavailable": "単語リストがありません",
     "passphraseGenerated": "新しいパスフレーズを生成しました。",
     "passphraseCopied": "パスフレーズをコピーしました。",
+    "previousCopied": "前のパスフレーズをコピーしました。",
     "copyFailed": "コピーできませんでした。パスフレーズを選択して手動でコピーしてください。"
   }
 };

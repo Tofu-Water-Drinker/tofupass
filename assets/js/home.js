@@ -77,6 +77,7 @@
     '?': 'Question Mark',
     '*': 'Asterisk',
   };
+  const letterNames = localeConfig.letterNames || {};
   const numberNames = localeConfig.numberNames || {
     0: 'zero',
     1: 'one',
@@ -205,7 +206,7 @@
     return {
       char,
       kind: upper ? 'upper' : 'lower',
-      say: [upper && text.capitalPrefix, dict[lower]].filter(Boolean).join(' '),
+      say: [upper && text.capitalPrefix, letterNames[lower] || dict[lower]].filter(Boolean).join(' '),
     };
   }
   const $ = (id) => document.getElementById(id);
@@ -245,7 +246,7 @@
         left += w;
         widest = Math.min(widest, Math.max(left, total - left));
       });
-      // Reserve two lines inside the existing space so New stays under the pointer.
+      // Try two lines before using the extra space reserved on small screens.
       const panel = getComputedStyle(output.parentElement);
       const height =
         parseFloat(panel.minHeight) - parseFloat(panel.paddingBlockStart) - parseFloat(panel.paddingBlockEnd);
@@ -253,6 +254,23 @@
       next = Math.max(floor, Math.min(twoLines, (max * available) / widest));
     }
     output.style.fontSize = Math.min(max, Math.floor(next)) + 'px';
+    if (innerWidth <= 400 && output.offsetHeight > 3 * parseFloat(getComputedStyle(output).lineHeight) + 1) {
+      output.style.fontSize = '20px';
+    }
+  }
+
+  // RTL lays out adjacent inline blocks in reverse order, but a run of digits
+  // reads left to right. Keep a numbered word's suffix with the next digits.
+  function displayParts(parts) {
+    if (!rtl) return parts;
+    const index = parts.findIndex(part => part.type === 'number');
+    const word = parts[index - 1];
+    const suffix = word?.type === 'word' && word.text.match(/\d+$/);
+    if (!suffix) return parts;
+    const display = parts.slice();
+    display[index - 1] = { type: 'word', text: word.text.slice(0, suffix.index) };
+    display[index] = { type: 'number', text: suffix[0] + parts[index].text };
+    return display;
   }
 
   // Some translated words contain digits. Keep each word intact for wrapping and copying.
@@ -407,7 +425,7 @@
     try {
       current = build(selection('level'));
       output.replaceChildren(
-        ...current.parts.map(({ text, type }, i) => {
+        ...displayParts(current.parts).map(({ text, type }, i) => {
           const part = document.createElement('span');
           part.style.setProperty('--i', i);
           part.className = type;

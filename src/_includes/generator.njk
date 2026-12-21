@@ -54,7 +54,7 @@
    <div class="guide-head">
     <div>
      <h2 id="guideTitle"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11.5a9 9 0 0 1-9 9c-1.5 0-3-.4-4.2-1L3 21l1.3-4.8a9 9 0 1 1 16.7-4.7Z"/><path d="M8 11v1m4-4v7m4-5v3"/></svg>{{ g.read }}</h2>
-     <p id="instructions">{{ g.hint }}{% if locale == "en" %}<span class="sr"> Use the left and right arrow keys to move through the password.</span>{% endif %}</p>
+     <p id="instructions">{{ g.hint }}<span class="sr"> {{ g.keyboardHint }}</span></p>
     </div>
     <fieldset class="choices modes" id="modes" disabled>
      <legend class="sr">{{ g.read }}</legend>
@@ -76,8 +76,8 @@
    <p>{{ g.detail }}</p>
    <dl>
     <div class="recipe"><dt>{{ g.soft }}</dt><dd dir="ltr">CalmFern!42</dd></div>
-    <div class="recipe"><dt>{{ g.firm }}</dt><dd dir="ltr">CalmFernIris!42</dd></div>
-    <div class="recipe"><dt>{{ g.extra }}</dt><dd dir="ltr">CalmFernSoftIris!42</dd></div>
+    <div class="recipe"><dt>{{ g.firm }}</dt><dd dir="ltr">CalmFernMoss!42</dd></div>
+    <div class="recipe"><dt>{{ g.extra }}</dt><dd dir="ltr">CalmFernSoftMoss!42</dd></div>
    </dl>
    <p>{% if locale == "en" %}Need a longer string of words? {% endif %}<a href="{{ prefix }}/passphrases/">{{ g.phrase }}</a></p>
   </section>

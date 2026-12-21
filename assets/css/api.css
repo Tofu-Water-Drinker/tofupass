@@ -58,16 +58,16 @@
 .api-spec-item {
   min-width: 0;
   padding: 0.95rem 1rem;
-  border-right: 1px solid rgba(139, 195, 74, 0.14);
+  border-inline-end: 1px solid rgba(139, 195, 74, 0.14);
 }
 
 .api-spec-item:first-child {
-  padding-left: 0;
+  padding-inline-start: 0;
 }
 
 .api-spec-item:last-child {
-  padding-right: 0;
-  border-right: none;
+  padding-inline-end: 0;
+  border-inline-end: none;
 }
 
 .api-spec-label {
@@ -226,7 +226,7 @@
 
 .rate-label {
   color: var(--text-secondary);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -327,7 +327,7 @@ code {
   }
 
   .api-spec-item:nth-child(2) {
-    border-right: none;
+    border-inline-end: none;
   }
 
   .api-spec-item:nth-child(n + 3) {
@@ -354,7 +354,7 @@ code {
   .api-spec-item:first-child,
   .api-spec-item:last-child {
     padding: 0.85rem 0;
-    border-right: none;
+    border-inline-end: none;
     border-top: 1px solid rgba(139, 195, 74, 0.14);
   }
 

@@ -9,12 +9,15 @@
     "build:css": "tailwindcss -c tailwind.config.js -i tailwind.source.css -o assets/css/tailwind.css --minify",
     "build:api-pdf": "electron scripts/render-api-guide-pdf.js",
     "start": "npm run build:css && eleventy --serve",
-    "clean": "rm -rf _site"
+    "clean": "rm -rf _site",
+    "pretest": "npm run build",
+    "test": "node --test tests/generator.test.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.0.0",
     "electron": "^42.1.0",
     "esbuild": "^0.28.1",
+    "playwright-core": "^1.66.1",
     "tailwindcss": "^3.4.19"
   }
 }

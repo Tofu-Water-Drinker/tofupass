@@ -21,6 +21,7 @@
   document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var next = !isDark();
+      btn.classList.add('theme-changed');
       setTheme(next);
       try {
         localStorage.setItem(STORAGE_KEY, next ? 'dark' : 'light');

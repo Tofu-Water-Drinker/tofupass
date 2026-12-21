@@ -29,7 +29,7 @@ No accounts. No ads. No analytics. No tracking pixels. The web generator works l
 
 ## Local development
 
-Requires Node.js 18+.
+Use Node.js 22.12 or newer for the development tools.
 
 ```bash
 npm install
@@ -38,6 +38,8 @@ npm run build  # local static build -> _site/
 NODE_ENV=production npm run build  # deployment build, requires private English lists
 npm run clean  # remove _site/
 ```
+
+Run `npm test` to build the site and check the generator, clipboard feedback and quiz in headless Chrome. Set `CHROME_PATH` to use a specific Chromium executable. The tests intercept word-list and clipboard requests locally.
 
 ## Project structure
 

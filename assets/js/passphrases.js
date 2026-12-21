@@ -7,6 +7,7 @@
       copied: 'Copied to clipboard',
       passphraseGenerated: 'New passphrase generated.',
       passphraseCopied: 'Passphrase copied.',
+      previousCopied: 'Previous passphrase copied.',
       copyFailed: 'Copy failed. Select the passphrase and copy it manually.',
       unavailable: 'Word list unavailable',
     },
@@ -21,12 +22,14 @@
   let wordPool = [];
   let copyAttempt = 0;
   let resetTimer;
+  let statusTimer;
 
   function announceStatus(message) {
     const status = document.getElementById('passphraseStatus');
     if (!status) return;
     status.textContent = '';
-    window.setTimeout(() => {
+    clearTimeout(statusTimer);
+    statusTimer = window.setTimeout(() => {
       status.textContent = message;
     }, 20);
   }
@@ -118,12 +121,14 @@
     const attempt = ++copyAttempt;
     const panel = document.getElementById('passphrasePanel');
     const hint = document.getElementById('passphraseHint');
-    const copied = await copyToClipboard(currentPassphrase, () => attempt === copyAttempt);
-    if (attempt !== copyAttempt) return;
+    const source = currentPassphrase;
+    const copied = await copyToClipboard(source, () => attempt === copyAttempt);
+    const previous = source !== currentPassphrase;
+    if (attempt !== copyAttempt && (!copied || !previous)) return;
     clearTimeout(resetTimer);
-    panel.classList.toggle('copied', copied);
-    hint.textContent = copied ? text.copied : text.copyFailed;
-    announceStatus(copied ? text.passphraseCopied : text.copyFailed);
+    panel.classList.toggle('copied', copied && !previous);
+    hint.textContent = previous ? text.previousCopied : copied ? text.copied : text.copyFailed;
+    announceStatus(previous ? text.previousCopied : copied ? text.passphraseCopied : text.copyFailed);
     if (!copied) {
       const range = document.createRange();
       range.selectNodeContents(document.getElementById('passphraseDisplay'));

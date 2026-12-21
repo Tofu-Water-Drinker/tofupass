@@ -1,4 +1,4 @@
-function copyToClipboard(text, isCurrent = () => true) {
+async function copyToClipboard(text, isCurrent = () => true) {
   function fallback() {
     if (!isCurrent()) return false;
     const ta = document.createElement('textarea');
@@ -21,15 +21,13 @@ function copyToClipboard(text, isCurrent = () => true) {
     if (previous) previous.focus({ preventScroll: true });
     return ok;
   }
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    return navigator.clipboard.writeText(text).then(
-      function () {
-        return true;
-      },
-      function () {
-        return fallback();
-      },
-    );
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // Restricted browsers may throw synchronously or reject the write.
   }
-  return Promise.resolve(fallback());
+  return fallback();
 }

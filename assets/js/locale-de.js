@@ -14,6 +14,13 @@ window.tofupassLocale = {
     "copyFailed": "Kopieren fehlgeschlagen. Wählen Sie das Passwort aus und kopieren Sie es manuell.",
     "passwordGenerated": "Neues Passwort generiert."
   },
+  "letterNames": {
+    "ü": "U-Umlaut",
+    "ä": "A-Umlaut",
+    "ö": "O-Umlaut",
+    "ß": "Eszett",
+    "é": "E mit Akut"
+  },
   "kidAlphabet": {
     "a": "Apfel",
     "b": "Ball",

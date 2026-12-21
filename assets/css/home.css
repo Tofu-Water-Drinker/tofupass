@@ -488,6 +488,9 @@ dd {
   .recipe {
     display: block;
   }
+  [dir="rtl"] .recipe dd {
+    text-align: right;
+  }
   .recipe:after {
     display: none;
   }
@@ -659,6 +662,12 @@ dd {
   }
   .closing {
     margin: 56px auto;
+  }
+}
+@media (max-width: 400px) {
+  /* Allow three lines at 24px or four at 20px without moving the actions. */
+  .output {
+    min-height: 116px;
   }
 }
 @media (max-width: 375px) {

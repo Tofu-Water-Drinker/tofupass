@@ -34,11 +34,11 @@
    <div class="work">
     <fieldset class="choices levels" id="levels" disabled>
      <legend class="sr">{{ g.choose }}</legend>
-     <label><input class="sr" type="radio" name="level" value="soft" checked>{{ g.soft }} <span>2 {{ g.words }}</span></label>
+     <label><input class="sr" type="radio" name="level" value="soft" checked>{{ g.soft }} <span>{{ g.twoWords or ("2 " + g.words) }}</span></label>
      <label><input class="sr" type="radio" name="level" value="firm">{{ g.firm }} <span>3 {{ g.words }}</span></label>
      <label><input class="sr" type="radio" name="level" value="extra">{{ g.extra }} <span>4 {{ g.words }}</span></label>
     </fieldset>
-    <div class="output"><output id="password" aria-label="{{ g.title }}" aria-live="off"></output></div>
+    <div class="output"><output id="password" dir="auto" aria-label="{{ g.title }}" aria-live="off"></output></div>
     <div class="actions">
      <button class="primary action" id="copy" data-copied="{{ g.copied }}" disabled><svg class="sheets" aria-hidden="true"><use href="#copy-icon"/></svg><svg class="tick" aria-hidden="true" viewBox="0 0 24 24"><path pathLength="1" d="m4 12 5 5L20 6"/></svg><span>{{ g.copy }}</span></button>
      <button class="action" id="another" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v6h-6M4 20v-6h6M4.5 8A8.3 8.3 0 0 1 20 10M4 14a8.3 8.3 0 0 0 15.5 2"/></svg><span><span class="wide">{{ g.generate }}</span><span class="compact">{{ g.short }}</span></span></button>

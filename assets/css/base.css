@@ -165,7 +165,7 @@ pre,
 .skip-link {
   position: fixed;
   top: 8px;
-  left: 8px;
+  inset-inline-start: 8px;
   transform: translateY(-160%);
   z-index: 100;
   background: var(--paper);

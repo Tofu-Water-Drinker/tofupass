@@ -61,13 +61,13 @@ lang: ar
         <div class="text-secondary text-xs font-bold tracking-widest uppercase mb-3">البداية السريعة</div>
         <div class="code-block">
           <button class="copy-code-btn" type="button" onclick="copyCode(this, 'curl https://tofupass.com/api/password')" aria-live="polite" data-copy="نسخ" data-copied="تم النسخ" data-failed="تعذّر النسخ">نسخ</button>
-          <pre><span class="tok-comment"># One generated password</span>
+          <pre><span class="tok-comment"># إنشاء كلمة مرور واحدة</span>
 curl <span class="tok-url">https://tofupass.com/api/password</span>
 
-<span class="tok-comment"># ستّة كلمات سرّية</span>
+<span class="tok-comment"># عبارة مرور من ست كلمات</span>
 curl <span class="tok-url">https://tofupass.com/api/passphrase?count=6</span>
 
-<span class="tok-comment"># Discover supported language codes</span>
+<span class="tok-comment"># عرض رموز اللغات المدعومة</span>
 curl <span class="tok-url">https://tofupass.com/api/languages</span></pre>
         </div>
       </section>
@@ -81,10 +81,10 @@ curl <span class="tok-url">https://tofupass.com/api/languages</span></pre>
             <p class="text-secondary text-sm leading-relaxed">الرموز الداعمة: <code class="mono">en</code>, <code class="mono">es</code>, <code class="mono">pt</code>, <code class="mono">fr</code>, <code class="mono">de</code>, <code class="mono">ja</code>, <code class="mono">zh-cn</code>, <code class="mono">ar</code>, <code class="mono">id</code>, <code class="mono">hi</code>و <code class="mono">ru</code>إذا <code class="mono">lang</code> مفقودة، فارغة، أو غير مدعومة، تستخدم الوكالة الإنكليزية.</p>
           </div>
           <div class="api-mini-code">
-            <pre><span class="tok-comment">كلمة السر الاسبانية</span>
+            <pre><span class="tok-comment"># كلمة مرور بالإسبانية</span>
 curl <span class="tok-url">https://tofupass.com/api/password?lang=es</span>
 
-<span class="tok-comment">♪ Japanese passphrase</span>
+<span class="tok-comment"># عبارة مرور باليابانية</span>
 curl <span class="tok-url">https://tofupass.com/api/passphrase?count=4&amp;lang=ja</span></pre>
           </div>
         </div>
@@ -124,10 +124,10 @@ curl <span class="tok-url">https://tofupass.com/api/passphrase?count=4&amp;lang=
             <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-2">الطلب</div>
             <div class="code-block">
               <button class="copy-code-btn" type="button" onclick="copyCode(this, 'curl https://tofupass.com/api/password')" aria-live="polite" data-copy="نسخ" data-copied="تم النسخ" data-failed="تعذّر النسخ">نسخ</button>
-              <pre><span class="tok-comment"># باستخدام العنب #</span>
+              <pre><span class="tok-comment"># باستخدام curl</span>
 curl <span class="tok-url">https://tofupass.com/api/password</span>
 
-<span class="tok-comment"># يَستعملُ جافاسكريبت جلبة</span>
+<span class="tok-comment"># باستخدام fetch في JavaScript</span>
 <span class="tok-key">const</span> res = <span class="tok-key">await</span> fetch(<span class="tok-str">'https://tofupass.com/api/password'</span>);
 <span class="tok-key">const</span> password = <span class="tok-key">await</span> res.text();</pre>
             </div>
@@ -199,13 +199,13 @@ curl <span class="tok-url">https://tofupass.com/api/password</span>
             <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-2">الطلب</div>
             <div class="code-block">
               <button class="copy-code-btn" type="button" onclick="copyCode(this, 'curl https://tofupass.com/api/passphrase?count=4')" aria-live="polite" data-copy="نسخ" data-copied="تم النسخ" data-failed="تعذّر النسخ">نسخ</button>
-              <pre><span class="tok-comment">الفشل، 4 كلمات</span>
+              <pre><span class="tok-comment"># افتراضيًا، أربع كلمات</span>
 curl <span class="tok-url">https://tofupass.com/api/passphrase</span>
 
-<span class="tok-comment">عدد الكلمات العرفية واللغة</span>
+<span class="tok-comment"># تحديد عدد الكلمات واللغة</span>
 curl <span class="tok-url">https://tofupass.com/api/passphrase?count=6&amp;lang=fr</span>
 
-<span class="tok-comment"># JavaScript fetch</span>
+<span class="tok-comment"># باستخدام fetch في JavaScript</span>
 <span class="tok-key">const</span> res = <span class="tok-key">await</span> fetch(<span class="tok-str">'https://tofupass.com/api/passphrase?count=4'</span>);
 <span class="tok-key">const</span> phrase = <span class="tok-key">await</span> res.text();</pre>
             </div>

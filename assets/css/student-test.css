@@ -201,14 +201,6 @@
   background: var(--accent);
 }
 
-.module-card:focus-visible,
-.quiz-option:focus-visible,
-.quiz-primary:focus-visible,
-.quiz-secondary:focus-visible {
-  outline: 3px solid rgba(91, 159, 214, 0.45);
-  outline-offset: 3px;
-}
-
 .module-card span {
   grid-column: 1;
   grid-row: 1 / span 2;
@@ -348,6 +340,10 @@
 .quiz-option.is-wrong {
   border-color: var(--symbol);
   background: var(--paper);
+}
+.quiz-option.is-selected:not(:disabled) .option-letter,
+.quiz-option.is-correct .option-letter {
+  color: inherit;
 }
 .quiz-option.is-correct .option-letter::after {
   content: '✓';

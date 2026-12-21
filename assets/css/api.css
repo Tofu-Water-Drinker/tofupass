@@ -302,6 +302,7 @@ html.dark .status-429 {
   min-width: 0;
 }
 .api-section .mono,
+.endpoint-title .mono,
 code {
   unicode-bidi: isolate;
   direction: ltr;

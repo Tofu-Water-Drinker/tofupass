@@ -127,14 +127,14 @@ lang: ar
             <li>
               <span class="inline-icon text-link mt-0.5 text-lg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18"></path><path d="M5 12h14"></path></svg></span>
               <div>
-                <div class="text-primary text-sm font-semibold">الإجهاد فحص اختراق الاختبار</div>
-                <div class="text-secondary text-xs mt-0.5">"مُختبر الإجهاد" "يرسل فقط أول 5 شخصيات" "لكلمة المرور الخاصة بك" <a href="https://haveibeenpwned.com/API/v3#SearchingPwnedPasswordsByRange" target="_blank" rel="noopener noreferrer" class="text-link underline underline-offset-2">هل تم ربطي النطاق</a>كلمتك المرورية الكاملة والثغرة الكاملة تبقى على جهازك والتطابق يتم محلياً</div>
+                <div class="text-primary text-sm font-semibold">التحقق من تسريب كلمات المرور</div>
+                <div class="text-secondary text-xs mt-0.5">يرسل اختبار قوة كلمة المرور أول 5 رموز فقط من بصمة SHA-1 لكلمة المرور إلى خدمة <a href="https://haveibeenpwned.com/API/v3#SearchingPwnedPasswordsByRange" target="_blank" rel="noopener noreferrer" class="text-link underline underline-offset-2">Have I Been Pwned (Pwned Passwords range API)</a>. تبقى كلمة المرور والبصمة الكاملة على جهازك، وتجري المقارنة محليًا.</div>
               </div>
             </li>
             <li>
               <span class="inline-icon text-link mt-0.5 text-lg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18"></path><path d="M5 12h14"></path></svg></span>
               <div>
-                <div class="text-primary text-sm font-semibold">المكتبات الرئيسية</div>
+                <div class="text-primary text-sm font-semibold">الخطوط ومكتبات الواجهة</div>
                 <div class="text-secondary text-xs mt-0.5">{{ assetNotice[page.url.split('/')[1] or 'en'] }}</div>
               </div>
             </li>
@@ -142,7 +142,7 @@ lang: ar
               <span class="inline-icon text-link mt-0.5 text-lg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18"></path><path d="M5 12h14"></path></svg></span>
               <div>
                 <div class="text-primary text-sm font-semibold">مقدمو خدمات الهياكل الأساسية</div>
-                <div class="text-secondary text-xs mt-0.5">TofuPass is delivered through infrastructure such as <a href="https://www.cloudflare.com/" target="_blank" rel="noopener noreferrer" class="text-link underline underline-offset-2">Cloudflare</a>التي قد تجهز البيانات الفوقية لتوفير المخبأ والأمن وحماية إساءة المعاملة.</div>
+                <div class="text-secondary text-xs mt-0.5">يستعين TofuPass بخدمات مثل <a href="https://www.cloudflare.com/" target="_blank" rel="noopener noreferrer" class="text-link underline underline-offset-2">Cloudflare</a> لتقديم الموقع. قد تعالج هذه الخدمات بيانات الاتصال لأغراض التخزين المؤقت والحماية ومنع إساءة الاستخدام.</div>
               </div>
             </li>
           </ul>
@@ -183,7 +183,7 @@ lang: ar
             <p class="text-secondary text-sm mt-0.5">الدفاع بعمق</p>
           </div>
         </div>
-        <p class="text-secondary text-sm leading-relaxed">جميع الصفحات تُقدّم على جهاز تحديد المواقع ويستخدم TofuPass نظاماً عصرياً لتبريد المستنقعات من أجل الجيل المحلي ويعتمد على حماية الهياكل الأساسية مثل الكلاودفلور من أجل توافرها وأمن الحواف.</p>
+        <p class="text-secondary text-sm leading-relaxed">تُقدَّم جميع الصفحات عبر HTTPS. يستخدم TofuPass أدوات التشفير في المتصفح لتوليد كلمات المرور محليًا، ويستعين بخدمات مثل Cloudflare لحماية الموقع والحفاظ على توفره.</p>
       </div>
 
       <!-- Section 8: Contact -->

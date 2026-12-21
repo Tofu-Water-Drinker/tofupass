@@ -2742,7 +2742,7 @@ const nouns = [
   "pelayaran",
   "yacht",
   "zeppelin",
-  "badaisaljuweatherforecast",
+  "badaisalju",
   "angin2",
   "iklim2",
   "berawan",

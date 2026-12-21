@@ -23,7 +23,7 @@ async function openPage(t, path) {
     if (/\/wordlists(-ar)?\.js$/.test(url.pathname)) {
       return route.fulfill({
         contentType: 'application/javascript',
-        body: 'const adjectives = ["لطيف"], nouns = ["بحر2"], specials = ["!"];',
+        body: 'const adjectives = ["لطيف", "bonny"], nouns = ["بحر2", "alpaca"], specials = ["!"];',
       });
     }
     return route.fulfill({ path: file });
@@ -33,40 +33,75 @@ async function openPage(t, path) {
   return page;
 }
 
-test('Arabic digit positions match the guide and clipboard across a word boundary', async t => {
+test('Arabic, Latin and mixed passwords follow the visual order of the copied string', async t => {
   const page = await openPage(t, '/ar/');
-  const result = await page.evaluate(() => {
-    // Force the number 45 after the noun بحر2, with the symbol at the start.
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const cases = await page.evaluate(async () => {
+    // Compare glyph positions with plain text using the browser's bidi algorithm.
+    function visualOrder(el) {
+      const glyphs = [];
+      const nodes = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      while (nodes.nextNode()) {
+        const node = nodes.currentNode;
+        for (let i = 0; i < node.length; i++) {
+          const range = new Range();
+          range.setStart(node, i);
+          range.setEnd(node, i + 1);
+          glyphs.push([range.getBoundingClientRect().left, node.data[i]]);
+        }
+      }
+      return glyphs.sort((a, b) => a[0] - b[0]).map(g => g[1]).join('');
+    }
+    const output = document.querySelector('#password');
+    const plain = document.createElement('div');
+    plain.dir = 'auto';
+    document.body.append(plain);
+    let copied;
+    navigator.clipboard.writeText = async value => { copied = value; };
+    const results = [];
+    for (const [adjective, noun] of [[1, 1], [0, 1], [1, 0], [0, 0]]) {
+      for (const position of [3, 0, 1, 2]) {
+        const draws = [adjective, noun, 35, 0, position];
+        crypto.getRandomValues = array => {
+          array[0] = draws.shift() ?? 1;
+          return array;
+        };
+        document.querySelector('#another').click();
+        await document.querySelector('#copy').onclick();
+        plain.textContent = copied;
+        results.push({
+          copied,
+          guide: [...document.querySelectorAll('#spell b')].map(el => el.textContent).join(''),
+          visual: visualOrder(output),
+          expected: visualOrder(plain),
+        });
+      }
+    }
+    return results;
+  });
+  assert.equal(cases[0].copied, 'BonnyAlpaca45!');
+  assert.equal(cases[13].copied, '!لطيفبحر245');
+  for (const item of cases) {
+    assert.equal(item.guide, item.copied);
+    assert.equal(item.visual, item.expected, item.copied);
+  }
+});
+
+test('RTL keeps adjacent digits on one line when the password wraps', async t => {
+  const page = await openPage(t, '/ar/');
+  const number = await page.evaluate(() => {
     const draws = [0, 0, 35, 0, 0];
     crypto.getRandomValues = array => {
       array[0] = draws.shift();
       return array;
     };
-    let copied;
-    navigator.clipboard.writeText = async value => { copied = value; };
     document.querySelector('#another').click();
-    document.querySelector('#copy').click();
     const output = document.querySelector('#password');
-    const digits = [];
-    const nodes = document.createTreeWalker(output, NodeFilter.SHOW_TEXT);
-    while (nodes.nextNode()) {
-      const node = nodes.currentNode;
-      for (const match of node.data.matchAll(/\d/g)) {
-        const range = new Range();
-        range.setStart(node, match.index);
-        range.setEnd(node, match.index + 1);
-        digits.push([range.getBoundingClientRect().left, match[0]]);
-      }
-    }
-    return {
-      visual: digits.sort((a, b) => a[0] - b[0]).map(d => d[1]).join(''),
-      guide: [...document.querySelectorAll('#spell b')].map(el => el.textContent).join(''),
-      copied,
-    };
+    output.style.width = '5ch';
+    const digits = output.querySelector('.number');
+    return { text: digits.textContent, lines: digits.getClientRects().length };
   });
-  assert.equal(result.copied, '!لطيفبحر245');
-  assert.equal(result.guide, result.copied);
-  assert.equal(result.visual, '245');
+  assert.deepEqual(number, { text: '245', lines: 1 });
 });
 
 for (const prefix of ['/', '/ar/']) {
@@ -97,12 +132,23 @@ for (const prefix of ['/', '/ar/']) {
   });
 }
 
-test('keyboard focus follows the next quiz question', async t => {
+test('keyboard selection of a module leads to its Start button', async t => {
   const page = await openPage(t, '/students/');
+  await page.locator('.module-card').nth(4).press('Enter');
+  assert(await page.locator('#quizStart').evaluate(el => el === document.activeElement));
+});
+
+test('keyboard focus follows the next quiz question with its scenario', async t => {
+  const page = await openPage(t, '/students/');
+  await page.locator('.module-card').nth(4).click();
   await page.locator('#quizStart').click();
   await page.locator('.quiz-option').first().click();
   await page.locator('#quizCheck').click();
   await page.locator('#quizNext').press('Enter');
+  const question = page.locator('#quizQuestion');
+  assert(await question.evaluate(el => el === document.activeElement));
+  assert.equal(await question.getAttribute('aria-describedby'), 'quizScenario');
+  assert((await page.locator('#quizScenario').innerText()).trim());
   await page.keyboard.press('Tab');
   assert(await page.locator('.quiz-option').first().evaluate(el => el === document.activeElement));
 });
@@ -158,4 +204,35 @@ test('translated quizzes preserve the variables used for questions, answers and 
       assert.deepEqual(actual.sort(), [...fields].sort(), lang + ' ' + key);
     }
   }
+});
+
+test('the sitemap includes every localized Why page and privacy notices name both providers', async t => {
+  const page = await openPage(t, '/privacy/');
+  const urls = await page.evaluate(async () => {
+    const response = await fetch('/sitemap.xml');
+    const xml = new DOMParser().parseFromString(await response.text(), 'application/xml');
+    if (xml.querySelector('parsererror')) throw new Error('Invalid sitemap XML');
+    return [...xml.querySelectorAll('url > loc')].map(el => el.textContent);
+  });
+  assert.equal(urls.length, new Set(urls).size);
+  for (const lang of ['', 'ar', 'de', 'es', 'fr', 'hi', 'id', 'ja', 'pt', 'ru', 'zh-cn']) {
+    const root = lang ? '/' + lang + '/' : '/';
+    assert(urls.includes('https://tofupass.com' + root + 'why/'), root);
+    if (lang) await page.goto('https://test.invalid' + root + 'privacy/');
+    assert.match(await page.locator('a[href^="https://haveibeenpwned.com/API/"]').innerText(), /Have I Been Pwned/);
+    assert.equal(await page.locator('a[href="https://www.cloudflare.com/"]').innerText(), 'Cloudflare');
+  }
+});
+
+test('the language menu exposes each visible language name and marks the current selection', async t => {
+  const page = await openPage(t, '/ar/');
+  await page.locator('[data-language-button]').click();
+  const options = page.getByRole('option');
+  assert.equal(await options.count(), 11);
+  for (const option of await options.all()) {
+    const name = await option.locator('.language-option-name').innerText();
+    assert.equal(await page.getByRole('option', { name, exact: true }).count(), 1);
+    assert.equal(await option.getAttribute('lang'), await option.getAttribute('data-language-code'));
+  }
+  assert.equal(await page.getByRole('option', { selected: true }).getAttribute('lang'), 'ar');
 });

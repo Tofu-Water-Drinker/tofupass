@@ -1,6 +1,6 @@
 ---
 layout: base.njk
-title: سترات الإجهاد
+title: اختبار قوة كلمة المرور - TofuPass
 pageKey: stresstest
 extraCss:
 - /assets/css/stresstest.css
@@ -19,8 +19,8 @@ lang: ar
       <!-- Header -->
       <div class="stress-intro">
         <img width="128" height="128" src="/alert.webp" class="mascot-glow" alt="" />
-        <h1 class="text-4xl sm:text-5xl font-black mb-4 text-primary"><span class="gradient-text">الإجهاد</span> كاتب</h1>
-        <p class="text-secondary text-base max-w-sm mx-auto">كم من الوقت سيستغرق جهاز كمبيوتر لكسر كلمة المرور الخاصة بك؟ وهل تم تسريبها بالفعل؟</p>
+        <h1 class="text-4xl sm:text-5xl font-black mb-4 text-primary">اختبار <span class="gradient-text">قوة كلمة المرور</span></h1>
+        <p class="text-secondary text-base max-w-sm mx-auto">ما الوقت التقريبي لتخمين كلمة المرور؟ وهل ظهرت في تسريبات سابقة؟</p>
       </div>
 
       <!-- MAIN CARD -->
@@ -28,7 +28,7 @@ lang: ar
 
         <!-- Password Input -->
         <div class="mb-6">
-          <label for="password" class="block text-xs font-bold text-secondary uppercase tracking-widest mb-2">كلمة سرك</label>
+          <label for="password" class="block text-xs font-bold text-secondary uppercase tracking-widest mb-2">كلمة المرور</label>
           <input
             id="password"
             type="password"
@@ -70,25 +70,25 @@ lang: ar
         <!-- Hardware Select -->
         <div class="mb-6">
           <div class="flex items-center gap-2 mb-2">
-            <label class="text-xs font-bold text-secondary uppercase tracking-widest" for="hardware">مهاجم هارد واير</label>
+            <label class="text-xs font-bold text-secondary uppercase tracking-widest" for="hardware">عتاد المهاجم</label>
             <div class="tooltip-wrap">
               <button type="button" class="tooltip-toggle" aria-expanded="false" aria-controls="hardwareHelp" aria-label="فتح شرح عتاد الهجوم">?</button>
               <div id="hardwareHelp" class="tooltip-content" hidden>
-                <strong class="text-primary">سرعة الهجوم</strong> تمثّل كم عدد تخمينات كلمة السر في الثانية التي يمكن للمعدات أن تصنعها ويمكن أن تختبر وحدات الإزالة الحديثة مليارات الهزال في الثانية مقابل قواعد البيانات الخارجية.
+                <strong class="text-primary">سرعة الهجوم</strong> هي عدد التخمينات التي يمكن للعتاد تجربتها في الثانية. يتغيّر الوقت الفعلي حسب طريقة تخزين كلمة المرور.
               </div>
             </div>
           </div>
           <select id="hardware" class="hw-select">
-            <option value="1e9">اتحاد المستهلكين (مليار/سيك)</option>
-            <option value="1e10">PC (10 بلايين/سيك)</option>
-            <option value="1e12">Botnet / Cloud Cluster (1 trillion/sec)</option>
-            <option value="1e14">برنامج الأمم المتحدة الإنمائي (100 تريليون/سيك)</option>
+            <option value="1e9">بطاقة رسومات عادية (مليار في الثانية)</option>
+            <option value="1e10">حاسوب ألعاب قوي (10 مليارات في الثانية)</option>
+            <option value="1e12">شبكة أجهزة أو خوادم سحابية (تريليون في الثانية)</option>
+            <option value="1e14">عتاد حكومي متقدم (100 تريليون في الثانية)</option>
           </select>
         </div>
 
         <!-- Time Display -->
         <div class="perforated text-center">
-          <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-3">الوقت التقديري للكوك</div>
+          <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-3">الوقت التقديري لتخمين كلمة المرور</div>
           <div id="time-display">ليس بعد</div>
           <div id="scanning-text" class="text-xs text-secondary mt-2 h-4"></div>
         </div>
@@ -98,9 +98,9 @@ lang: ar
           <div class="flex items-start gap-3">
             <div class="text-2xl">🚨</div>
             <div>
-              <div class="font-bold text-berry text-sm mb-1">عثر عليه في مصحات البيانات</div>
+              <div class="font-bold text-berry text-sm mb-1">ظهرت كلمة المرور في تسريبات بيانات</div>
               <p id="breach-text" class="text-primary text-sm leading-relaxed"></p>
-              <p class="text-secondary text-xs mt-2">توقف عن استخدام كلمة السر هذه فوراً تولد واحدة جديدة فوق.</p>
+              <p class="text-secondary text-xs mt-2">غيّر كلمة المرور في كل حساب استخدمتها فيه، واختر كلمة مرور مختلفة لكل حساب.</p>
             </div>
           </div>
         </div>
@@ -114,13 +114,13 @@ lang: ar
             <div class="tooltip-wrap">
               <button type="button" class="tooltip-toggle tooltip-key" aria-expanded="false" aria-controls="breachHelp" aria-label="فتح شرح فحص التسريبات"><span class="inline-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6q0 5 8 9 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></span></button>
               <div id="breachHelp" class="tooltip-content" hidden>
-                <strong class="text-primary">K-Anonymity</strong>فقط أول 5 شخصيات لبطاقة كلمة السر الخاصة بك SHA-1 أرسلوا ل العجلة الكاملة وكلمة السر الحقيقية لا تترك جهازك أبداً ويعود مكتب المدعي العام إلى جميع الهزات مع تلك المرحلة التمهيدية، ويتم المطابقة محليا.
+                يرسل المتصفح أول 5 رموز فقط من بصمة SHA-1 إلى <bdi>Have I Been Pwned</bdi> ويقارن النتائج محليًا. تبقى كلمة المرور وبصمتها الكاملة على جهازك.
               </div>
             </div>
           </div>
           <div>
             <div class="font-semibold text-primary text-sm mb-1">فحص تسريب يحافظ على الخصوصية</div>
-            <p class="text-secondary text-xs leading-relaxed">استخدامات الكشف عن النفس <strong class="text-primary">K-Anonymity</strong> هل تم رهن لي. كلمة السر الحقيقية لم تُنقل أبداً فقط 5 تاجر عجلات تم إرسالها قم بتغطية المفتاح لتعلم المزيد</p>
+            <p class="text-secondary text-xs leading-relaxed">يستخدم المتصفح تقنية <bdi>k-anonymity</bdi> لفحص التسريبات عبر <bdi>Have I Been Pwned</bdi> من دون إرسال كلمة المرور أو بصمتها الكاملة.</p>
           </div>
         </div>
       </div>
@@ -130,15 +130,15 @@ lang: ar
       <div class="stress-stats">
         <div class="stat-box">
           <div class="text-lg font-black text-primary" id="stat-length">0</div>
-          <div class="text-xs text-secondary mt-1">السمات</div>
+          <div class="text-xs text-secondary mt-1">عدد الأحرف</div>
         </div>
         <div class="stat-box">
           <div class="text-lg font-black text-primary" id="stat-pool">0</div>
-          <div class="text-xs text-secondary mt-1">Pool Size</div>
+          <div class="text-xs text-secondary mt-1">عدد الرموز الممكنة</div>
         </div>
         <div class="stat-box">
           <div class="text-lg font-black text-primary" id="stat-entropy">0</div>
-          <div class="text-xs text-secondary mt-1">Bits of Entropy</div>
+          <div class="text-xs text-secondary mt-1">الإنتروبيا بالبت</div>
         </div>
       </div>
 

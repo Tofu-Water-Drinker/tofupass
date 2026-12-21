@@ -223,7 +223,7 @@
     copyAttempt = 0;
   const selection = (name) => document.querySelector('input[name="' + name + '"]:checked').value;
 
-  // Keep the password as one selectable string, breaking only between its parts.
+  // Measure complete parts without changing the selectable password text.
   // Fit a short recipe on one line when possible. Keep longer ones legible.
   function fitPassword() {
     if (!current) return;
@@ -237,6 +237,9 @@
     output.classList.remove('measuring');
     const total = widths.reduce((a, b) => a + b, 0);
     if (total <= 0) return;
+    const panel = getComputedStyle(output.parentElement);
+    const height =
+      parseFloat(panel.minHeight) - parseFloat(panel.paddingBlockStart) - parseFloat(panel.paddingBlockEnd);
     const floor = Math.min(max, innerWidth <= 700 ? 24 : 32);
     let next = (max * available) / total;
     if (next < floor) {
@@ -247,20 +250,20 @@
         widest = Math.min(widest, Math.max(left, total - left));
       });
       // Try two lines before using the extra space reserved on small screens.
-      const panel = getComputedStyle(output.parentElement);
-      const height =
-        parseFloat(panel.minHeight) - parseFloat(panel.paddingBlockStart) - parseFloat(panel.paddingBlockEnd);
       const twoLines = (height * max) / (2 * parseFloat(getComputedStyle(output).lineHeight));
       next = Math.max(floor, Math.min(twoLines, (max * available) / widest));
     }
-    output.style.fontSize = Math.min(max, Math.floor(next)) + 'px';
-    if (innerWidth <= 400 && output.offsetHeight > 3 * parseFloat(getComputedStyle(output).lineHeight) + 1) {
-      output.style.fontSize = '20px';
+    // Actual wrapping depends on script and font metrics. Keep the buttons still
+    // across recipes, but let exceptional strings grow instead of clipping them.
+    let size = Math.min(max, Math.floor(next));
+    output.style.fontSize = size + 'px';
+    while (size > 20 && output.offsetHeight > height) {
+      size = Math.max(20, size - 2);
+      output.style.fontSize = size + 'px';
     }
   }
 
-  // RTL lays out adjacent inline blocks in reverse order, but a run of digits
-  // reads left to right. Keep a numbered word's suffix with the next digits.
+  // Keep trailing digits on a numbered word and the next number on the same line.
   function displayParts(parts) {
     if (!rtl) return parts;
     const index = parts.findIndex(part => part.type === 'number');
@@ -429,7 +432,6 @@
           const part = document.createElement('span');
           part.style.setProperty('--i', i);
           part.className = type;
-          part.dir = 'auto';
           if (text === '*') part.classList.add('asterisk');
           part.textContent = text;
           return part;

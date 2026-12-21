@@ -144,9 +144,9 @@
 ] %}
 {% set defaultFooterSocialLinks = [
   { key: 'support', label: snackSupportLabel, href: 'https://ko-fi.com/tofupass', external: true, icon: 'kofi' },
-  { key: 'bluesky', label: 'TofuPass on Bluesky', href: 'https://bsky.app/profile/tofupass.com', external: true, icon: 'bluesky' },
-  { key: 'x', label: 'TofuPass on X', href: 'https://x.com/TofuPass', external: true, icon: 'x' },
-  { key: 'linkedin', label: 'TofuPass on LinkedIn', href: 'https://www.linkedin.com/company/tofupass/', external: true, icon: 'linkedin' }
+  { key: 'bluesky', label: 'TofuPass · Bluesky', href: 'https://bsky.app/profile/tofupass.com', external: true, icon: 'bluesky' },
+  { key: 'x', label: 'TofuPass · X', href: 'https://x.com/TofuPass', external: true, icon: 'x' },
+  { key: 'linkedin', label: 'TofuPass · LinkedIn', href: 'https://www.linkedin.com/company/tofupass/', external: true, icon: 'linkedin' }
 ] %}
 <html lang="{{ lang | default(m.lang) }}" dir="{{ m.dir }}">
 <head>
@@ -206,52 +206,20 @@
             <span class="language-caret" aria-hidden="true"></span>
           </button>
           <select id="languageSelect" class="language-select" data-language-select aria-label="{{ m.label }}" tabindex="-1" aria-hidden="true">
-            <option value="en"{% if currentLang == 'en' %} selected{% endif %}>English</option>
-            <option value="es"{% if currentLang == 'es' %} selected{% endif %}>Spanish</option>
-            <option value="pt"{% if currentLang == 'pt' %} selected{% endif %}>Portuguese</option>
-            <option value="fr"{% if currentLang == 'fr' %} selected{% endif %}>French</option>
-            <option value="de"{% if currentLang == 'de' %} selected{% endif %}>German</option>
-            <option value="ja"{% if currentLang == 'ja' %} selected{% endif %}>Japanese</option>
-            <option value="zh-cn"{% if currentLang == 'zh-cn' %} selected{% endif %}>Simplified Chinese</option>
-            <option value="ar"{% if currentLang == 'ar' %} selected{% endif %}>Arabic</option>
-            <option value="id"{% if currentLang == 'id' %} selected{% endif %}>Indonesian</option>
-            <option value="hi"{% if currentLang == 'hi' %} selected{% endif %}>Hindi</option>
-            <option value="ru"{% if currentLang == 'ru' %} selected{% endif %}>Russian</option>
+            {% set languageNames = {
+              en: 'English', es: 'Español', pt: 'Português', fr: 'Français', de: 'Deutsch', ja: '日本語',
+              'zh-cn': '简体中文', ar: 'العربية', id: 'Bahasa Indonesia', hi: 'हिन्दी', ru: 'Русский'
+            } %}
+            {% for code, name in languageNames %}
+            <option value="{{ code }}" lang="{{ code }}"{% if currentLang == code %} selected{% endif %}>{{ name }}</option>
+            {% endfor %}
           </select>
           <div class="language-menu" data-language-menu role="listbox" aria-label="{{ m.label }}" hidden>
-            <button type="button" class="language-option" data-language-option data-language-code="en" role="option" aria-label="English" aria-selected="{% if currentLang == 'en' %}true{% else %}false{% endif %}">
-              <span class="language-option-code" aria-hidden="true">EN</span><span class="language-option-name">English</span>
+            {% for code, name in languageNames %}
+            <button type="button" class="language-option" data-language-option data-language-code="{{ code }}" lang="{{ code }}" role="option" aria-selected="{{ 'true' if currentLang == code else 'false' }}">
+              <span class="language-option-code" aria-hidden="true">{{ code.slice(0,2) | upper }}</span><span class="language-option-name">{{ name }}</span>
             </button>
-            <button type="button" class="language-option" data-language-option data-language-code="es" role="option" aria-label="Spanish" aria-selected="{% if currentLang == 'es' %}true{% else %}false{% endif %}">
-              <span class="language-option-code" aria-hidden="true">ES</span><span class="language-option-name">Español</span>
-            </button>
-            <button type="button" class="language-option" data-language-option data-language-code="pt" role="option" aria-label="Portuguese" aria-selected="{% if currentLang == 'pt' %}true{% else %}false{% endif %}">
-              <span class="language-option-code" aria-hidden="true">PT</span><span class="language-option-name">Português</span>
-            </button>
-            <button type="button" class="language-option" data-language-option data-language-code="fr" role="option" aria-label="French" aria-selected="{% if currentLang == 'fr' %}true{% else %}false{% endif %}">
-              <span class="language-option-code" aria-hidden="true">FR</span><span class="language-option-name">Français</span>
-            </button>
-            <button type="button" class="language-option" data-language-option data-language-code="de" role="option" aria-label="German" aria-selected="{% if currentLang == 'de' %}true{% else %}false{% endif %}">
-              <span class="language-option-code" aria-hidden="true">DE</span><span class="language-option-name">Deutsch</span>
-            </button>
-            <button type="button" class="language-option" data-language-option data-language-code="ja" role="option" aria-label="Japanese" aria-selected="{% if currentLang == 'ja' %}true{% else %}false{% endif %}">
-              <span class="language-option-code" aria-hidden="true">JA</span><span class="language-option-name">日本語</span>
-            </button>
-            <button type="button" class="language-option" data-language-option data-language-code="zh-cn" role="option" aria-label="Simplified Chinese" aria-selected="{% if currentLang == 'zh-cn' %}true{% else %}false{% endif %}">
-              <span class="language-option-code" aria-hidden="true">ZH</span><span class="language-option-name">简体中文</span>
-            </button>
-            <button type="button" class="language-option" data-language-option data-language-code="ar" role="option" aria-label="Arabic" aria-selected="{% if currentLang == 'ar' %}true{% else %}false{% endif %}">
-              <span class="language-option-code" aria-hidden="true">AR</span><span class="language-option-name">العربية</span>
-            </button>
-            <button type="button" class="language-option" data-language-option data-language-code="id" role="option" aria-label="Indonesian" aria-selected="{% if currentLang == 'id' %}true{% else %}false{% endif %}">
-              <span class="language-option-code" aria-hidden="true">ID</span><span class="language-option-name">Indonesia</span>
-            </button>
-            <button type="button" class="language-option" data-language-option data-language-code="hi" role="option" aria-label="Hindi" aria-selected="{% if currentLang == 'hi' %}true{% else %}false{% endif %}">
-              <span class="language-option-code" aria-hidden="true">HI</span><span class="language-option-name">हिन्दी</span>
-            </button>
-            <button type="button" class="language-option" data-language-option data-language-code="ru" role="option" aria-label="Russian" aria-selected="{% if currentLang == 'ru' %}true{% else %}false{% endif %}">
-              <span class="language-option-code" aria-hidden="true">RU</span><span class="language-option-name">Русский</span>
-            </button>
+            {% endfor %}
           </div>
         </div>
         <button class="nav-toggle" aria-controls="site-menu" type="button" aria-expanded="false" aria-label="{{ navToggleLabel | default(m.menu) }}" data-nav-toggle>

@@ -1,6 +1,6 @@
 ---
 layout: base.njk
-title: Tester de estrés - TofuPass
+title: Prueba de contraseñas - TofuPass
 pageKey: stresstest
 extraCss:
 - /assets/css/stresstest.css
@@ -19,7 +19,7 @@ lang: es-MX
       <!-- Header -->
       <div class="stress-intro">
         <img width="128" height="128" src="/alert.webp" class="mascot-glow" alt="" />
-        <h1 class="text-4xl sm:text-5xl font-black mb-4 text-primary"><span class="gradient-text">Stress</span> Tester</h1>
+        <h1 class="text-4xl sm:text-5xl font-black mb-4 text-primary">Prueba de <span class="gradient-text">contraseñas</span></h1>
         <p class="text-secondary text-base max-w-sm mx-auto">¿Cuánto tardaría una computadora en romper su contraseña? ¿Y ya se ha filtrado?</p>
       </div>
 
@@ -98,9 +98,9 @@ lang: es-MX
           <div class="flex items-start gap-3">
             <div class="text-2xl">🚨</div>
             <div>
-              <div class="font-bold text-berry text-sm mb-1">encontrado en Data Breaches</div>
+              <div class="font-bold text-berry text-sm mb-1">Contraseña filtrada</div>
               <p id="breach-text" class="text-primary text-sm leading-relaxed"></p>
-              <p class="text-secondary text-xs mt-2">Deja de usar esta contraseña inmediatamente. Genera uno nuevo arriba.</p>
+              <p class="text-secondary text-xs mt-2">Cambie esta contraseña en todas las cuentas donde la haya usado. Elija una distinta para cada cuenta.</p>
             </div>
           </div>
         </div>
@@ -114,13 +114,13 @@ lang: es-MX
             <div class="tooltip-wrap">
               <button type="button" class="tooltip-toggle tooltip-key" aria-expanded="false" aria-controls="breachHelp" aria-label="Abrir explicación de la comprobación de filtraciones"><span class="inline-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6q0 5 8 9 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></span></button>
               <div id="breachHelp" class="tooltip-content" hidden>
-                <strong class="text-primary">k-Anonymity</strong>: Sólo los primeros 5 caracteres del hash SHA-1 de su contraseña son enviados a Haber sido Pwned. El hash completo y tu contraseña real nunca dejan tu dispositivo. La API devuelve todos los hashes con ese prefijo, y la coincidencia se hace localmente.
+                Con el método de k-anonimato, Have I Been Pwned devuelve los hashes que comparten ese prefijo. Su navegador comprueba si alguno coincide.
               </div>
             </div>
           </div>
           <div>
-            <div class="font-semibold text-primary text-sm mb-1">Comprobación de brechas con privacidad preservada</div>
-            <p class="text-secondary text-xs leading-relaxed">Usos de detección de estómago <strong class="text-primary">k-Anonymity</strong> He sido Pwned. Su contraseña real nunca se transmite. Sólo se envía un prefijo de 5 caracteres. Abra el icono clave para aprender más.</p>
+            <div class="font-semibold text-primary text-sm mb-1">Comprobación privada de filtraciones</div>
+            <p class="text-secondary text-xs leading-relaxed">El navegador envía a Have I Been Pwned solo los primeros 5 caracteres del hash SHA-1 de su contraseña. La contraseña y el hash completo permanecen en su dispositivo.</p>
           </div>
         </div>
       </div>
@@ -130,15 +130,15 @@ lang: es-MX
       <div class="stress-stats">
         <div class="stat-box">
           <div class="text-lg font-black text-primary" id="stat-length">0</div>
-          <div class="text-xs text-secondary mt-1">Personajes</div>
+          <div class="text-xs text-secondary mt-1">Caracteres</div>
         </div>
         <div class="stat-box">
           <div class="text-lg font-black text-primary" id="stat-pool">0</div>
-          <div class="text-xs text-secondary mt-1">Tamaño de la piscina</div>
+          <div class="text-xs text-secondary mt-1">Caracteres posibles</div>
         </div>
         <div class="stat-box">
           <div class="text-lg font-black text-primary" id="stat-entropy">0</div>
-          <div class="text-xs text-secondary mt-1">Bits of Entropy</div>
+          <div class="text-xs text-secondary mt-1">Bits de entropía</div>
         </div>
       </div>
 

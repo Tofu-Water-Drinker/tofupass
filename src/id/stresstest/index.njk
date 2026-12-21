@@ -1,6 +1,6 @@
 ---
 layout: base.njk
-title: Stres Tester - TofuPass
+title: Uji kata sandi - TofuPass
 pageKey: stresstest
 extraCss:
 - /assets/css/stresstest.css
@@ -19,7 +19,7 @@ lang: id
       <!-- Header -->
       <div class="stress-intro">
         <img width="128" height="128" src="/alert.webp" class="mascot-glow" alt="" />
-        <h1 class="text-4xl sm:text-5xl font-black mb-4 text-primary"><span class="gradient-text">Stres</span> Tester</h1>
+        <h1 class="text-4xl sm:text-5xl font-black mb-4 text-primary">Uji <span class="gradient-text">kata sandi</span></h1>
         <p class="text-secondary text-base max-w-sm mx-auto">Berapa lama waktu yang dibutuhkan komputer untuk memecahkan password Anda? Dan apakah sudah bocor?</p>
       </div>
 
@@ -98,9 +98,9 @@ lang: id
           <div class="flex items-start gap-3">
             <div class="text-2xl">🚨</div>
             <div>
-              <div class="font-bold text-berry text-sm mb-1">Ditemukan di Breaks Data</div>
+              <div class="font-bold text-berry text-sm mb-1">Kata sandi ditemukan dalam kebocoran data</div>
               <p id="breach-text" class="text-primary text-sm leading-relaxed"></p>
-              <p class="text-secondary text-xs mt-2">Berhenti menggunakan sandi ini segera. Buat yang baru diatas.</p>
+              <p class="text-secondary text-xs mt-2">Ganti kata sandi ini di setiap akun yang menggunakannya. Pilih kata sandi berbeda untuk setiap akun.</p>
             </div>
           </div>
         </div>
@@ -114,13 +114,13 @@ lang: id
             <div class="tooltip-wrap">
               <button type="button" class="tooltip-toggle tooltip-key" aria-expanded="false" aria-controls="breachHelp" aria-label="Buka penjelasan pemeriksaan kebocoran"><span class="inline-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6q0 5 8 9 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></span></button>
               <div id="breachHelp" class="tooltip-content" hidden>
-                <strong class="text-primary">k- anonimitas</strong>Hanya 5 karakter pertama dari hash SHA-1 passwordmu yang dikirim ke Have I Been Pwned. Hash penuh dan password aktual Anda tidak pernah meninggalkan perangkat Anda. API mengembalikan semua hash dengan awalan itu, dan pencocokan dilakukan secara lokal.
+                Dengan metode k-anonimitas, Have I Been Pwned mengirimkan daftar hash dengan awalan yang sama. Peramban mencocokkannya di perangkat Anda.
               </div>
             </div>
           </div>
           <div>
             <div class="font-semibold text-primary text-sm mb-1">Pemeriksaan kebocoran yang menjaga privasi</div>
-            <p class="text-secondary text-xs leading-relaxed">Deteksi jangkauan memakai <strong class="text-primary">k- anonimitas</strong> via Have I Been Pwned. Sandi aktual Anda tidak pernah ditransmisikan. Hanya 5-karakter awalan hash dikirim. Hover ikon kunci untuk belajar lebih banyak.</p>
+            <p class="text-secondary text-xs leading-relaxed">Peramban hanya mengirimkan 5 karakter pertama hash SHA-1 ke Have I Been Pwned. Kata sandi dan hash lengkap tetap berada di perangkat Anda.</p>
           </div>
         </div>
       </div>
@@ -134,11 +134,11 @@ lang: id
         </div>
         <div class="stat-box">
           <div class="text-lg font-black text-primary" id="stat-pool">0</div>
-          <div class="text-xs text-secondary mt-1">Ukuran Kolam</div>
+          <div class="text-xs text-secondary mt-1">Pilihan karakter</div>
         </div>
         <div class="stat-box">
           <div class="text-lg font-black text-primary" id="stat-entropy">0</div>
-          <div class="text-xs text-secondary mt-1">Bit Entropi</div>
+          <div class="text-xs text-secondary mt-1">Bit entropi</div>
         </div>
       </div>
 

@@ -1,6 +1,6 @@
 ---
 layout: base.njk
-title: Testeur de stress - TofuPass
+title: Test de mot de passe - TofuPass
 pageKey: stresstest
 extraCss:
 - /assets/css/stresstest.css
@@ -19,7 +19,7 @@ lang: fr
       <!-- Header -->
       <div class="stress-intro">
         <img width="128" height="128" src="/alert.webp" class="mascot-glow" alt="" />
-        <h1 class="text-4xl sm:text-5xl font-black mb-4 text-primary"><span class="gradient-text">Stress</span> Testeur</h1>
+        <h1 class="text-4xl sm:text-5xl font-black mb-4 text-primary">Test de <span class="gradient-text">mot de passe</span></h1>
         <p class="text-secondary text-base max-w-sm mx-auto">Combien de temps ça prendrait un ordinateur pour casser votre mot de passe ? Et a-t-elle déjà fui ?</p>
       </div>
 
@@ -98,9 +98,9 @@ lang: fr
           <div class="flex items-start gap-3">
             <div class="text-2xl">🚨</div>
             <div>
-              <div class="font-bold text-berry text-sm mb-1">Trouvé dans Breaches de données</div>
+              <div class="font-bold text-berry text-sm mb-1">Mot de passe compromis</div>
               <p id="breach-text" class="text-primary text-sm leading-relaxed"></p>
-              <p class="text-secondary text-xs mt-2">Arrêtez d'utiliser ce mot de passe immédiatement. Générez une nouvelle.</p>
+              <p class="text-secondary text-xs mt-2">Changez ce mot de passe sur tous les comptes où vous l’avez utilisé. Choisissez-en un différent pour chaque compte.</p>
             </div>
           </div>
         </div>
@@ -114,13 +114,13 @@ lang: fr
             <div class="tooltip-wrap">
               <button type="button" class="tooltip-toggle tooltip-key" aria-expanded="false" aria-controls="breachHelp" aria-label="Ouvrir l’explication de la vérification des fuites"><span class="inline-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6q0 5 8 9 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></span></button>
               <div id="breachHelp" class="tooltip-content" hidden>
-                <strong class="text-primary">k-Anonymité</strong>: Seuls les 5 premiers caractères du hachage SHA-1 de votre mot de passe sont envoyés à Have I Been Pwned. Le hachage complet et votre mot de passe réel ne quittent jamais votre appareil. L'API retourne tous les hashes avec ce préfixe, et la correspondance est faite localement.
+                Grâce au k-anonymat, Have I Been Pwned renvoie les empreintes qui commencent par ces caractères. Votre navigateur les compare sur votre appareil.
               </div>
             </div>
           </div>
           <div>
-            <div class="font-semibold text-primary text-sm mb-1">Vérification des fuites respectueuse de la vie privée</div>
-            <p class="text-secondary text-xs leading-relaxed">Utilisations de détection de rupture <strong class="text-primary">k-Anonymité</strong> Par l'intermédiaire d'Ave I Been Pwned. Votre mot de passe n'est jamais transmis. Seul un préfixe de hachage à 5 caractères est envoyé. Déplacez l'icône clé pour en savoir plus.</p>
+            <div class="font-semibold text-primary text-sm mb-1">Vérification confidentielle des fuites</div>
+            <p class="text-secondary text-xs leading-relaxed">Votre navigateur transmet à Have I Been Pwned uniquement les 5 premiers caractères de l’empreinte SHA-1. Le mot de passe et son empreinte complète restent sur votre appareil.</p>
           </div>
         </div>
       </div>
@@ -130,15 +130,15 @@ lang: fr
       <div class="stress-stats">
         <div class="stat-box">
           <div class="text-lg font-black text-primary" id="stat-length">0</div>
-          <div class="text-xs text-secondary mt-1">Personnages</div>
+          <div class="text-xs text-secondary mt-1">Caractères</div>
         </div>
         <div class="stat-box">
           <div class="text-lg font-black text-primary" id="stat-pool">0</div>
-          <div class="text-xs text-secondary mt-1">Taille de la piscine</div>
+          <div class="text-xs text-secondary mt-1">Caractères possibles</div>
         </div>
         <div class="stat-box">
           <div class="text-lg font-black text-primary" id="stat-entropy">0</div>
-          <div class="text-xs text-secondary mt-1">Morceaux d'entropie</div>
+          <div class="text-xs text-secondary mt-1">Bits d’entropie</div>
         </div>
       </div>
 

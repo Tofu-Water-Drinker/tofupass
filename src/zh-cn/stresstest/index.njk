@@ -1,6 +1,6 @@
 ---
 layout: base.njk
-title: 压力测试器 - TofuPass
+title: 密码强度测试 - TofuPass
 pageKey: stresstest
 extraCss:
 - /assets/css/stresstest.css
@@ -19,7 +19,7 @@ lang: zh-CN
       <!-- Header -->
       <div class="stress-intro">
         <img width="128" height="128" src="/alert.webp" class="mascot-glow" alt="" />
-        <h1 class="text-4xl sm:text-5xl font-black mb-4 text-primary"><span class="gradient-text">压力</span> 测试器</h1>
+        <h1 class="text-4xl sm:text-5xl font-black mb-4 text-primary"><span class="gradient-text">密码</span>强度测试</h1>
         <p class="text-secondary text-base max-w-sm mx-auto">电脑要多久才能破解密码? 它已经泄漏了吗?</p>
       </div>
 
@@ -98,9 +98,9 @@ lang: zh-CN
           <div class="flex items-start gap-3">
             <div class="text-2xl">🚨</div>
             <div>
-              <div class="font-bold text-berry text-sm mb-1">在数据突破中找到</div>
+              <div class="font-bold text-berry text-sm mb-1">密码已泄露</div>
               <p id="breach-text" class="text-primary text-sm leading-relaxed"></p>
-              <p class="text-secondary text-xs mt-2">立即停止使用此密码 。 生成上新一经.</p>
+              <p class="text-secondary text-xs mt-2">请更改所有使用此密码的账号的密码。每个账号都应使用不同的密码。</p>
             </div>
           </div>
         </div>
@@ -114,13 +114,13 @@ lang: zh-CN
             <div class="tooltip-wrap">
               <button type="button" class="tooltip-toggle tooltip-key" aria-expanded="false" aria-controls="breachHelp" aria-label="打开泄露检查说明"><span class="inline-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6q0 5 8 9 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></span></button>
               <div id="breachHelp" class="tooltip-content" hidden>
-                <strong class="text-primary">k- 匿名</strong>:只有您密码SHA-1散列的前5个字符被发送到Have I been Pwned. 完整的散列和你的密码 永远不能离开你的设备。 API返回所有带有该前缀的散列,匹配是局部完成的.
+                通过 k-匿名机制，Have I Been Pwned 会返回以相同字符开头的哈希值列表。浏览器在你的设备上完成比对。
               </div>
             </div>
           </div>
           <div>
             <div class="font-semibold text-primary text-sm mb-1">保护隐私的泄露检查</div>
-            <p class="text-secondary text-xs leading-relaxed">破解检测用途 <strong class="text-primary">k- 匿名</strong> 通过我被鞭打。 您的实际密码从未传输 。 只发送了5个特征的散列前缀. 绕过关键图标学习更多.</p>
+            <p class="text-secondary text-xs leading-relaxed">浏览器只会将 SHA-1 哈希值的前 5 个字符发送给 Have I Been Pwned。密码和完整的哈希值都会保留在你的设备上。</p>
           </div>
         </div>
       </div>
@@ -130,15 +130,15 @@ lang: zh-CN
       <div class="stress-stats">
         <div class="stat-box">
           <div class="text-lg font-black text-primary" id="stat-length">0</div>
-          <div class="text-xs text-secondary mt-1">字符</div>
+          <div class="text-xs text-secondary mt-1">字符数</div>
         </div>
         <div class="stat-box">
           <div class="text-lg font-black text-primary" id="stat-pool">0</div>
-          <div class="text-xs text-secondary mt-1">池大小</div>
+          <div class="text-xs text-secondary mt-1">可用字符数</div>
         </div>
         <div class="stat-box">
           <div class="text-lg font-black text-primary" id="stat-entropy">0</div>
-          <div class="text-xs text-secondary mt-1">元素的位数</div>
+          <div class="text-xs text-secondary mt-1">熵值（比特）</div>
         </div>
       </div>
 

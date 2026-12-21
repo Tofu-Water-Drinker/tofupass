@@ -126,8 +126,8 @@ window.tofupassStudentTestLocale = {
     },
     {
       "id": "reuse-managers",
-      "title": "उपयोग और प्रबंधक",
-      "shortTitle": "Reuse",
+      "title": "पासवर्ड का दोबारा इस्तेमाल और पासवर्ड मैनेजर",
+      "shortTitle": "दोबारा इस्तेमाल",
       "kicker": "प्रश्नोत्तरी 2",
       "description": "प्रत्येक खाते को अपने पासवर्ड की आवश्यकता क्यों होती है और पासवर्ड मैनेजर कैसे मदद करते हैं।",
       "questions": [

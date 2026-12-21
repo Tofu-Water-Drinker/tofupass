@@ -414,9 +414,6 @@
 
 .quiz-primary {
   border: 0;
-  background: var(--accent);
-  color: white;
-  box-shadow: none;
 }
 
 .quiz-secondary {

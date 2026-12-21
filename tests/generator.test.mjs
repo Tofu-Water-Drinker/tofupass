@@ -236,3 +236,34 @@ test('the language menu exposes each visible language name and marks the current
   }
   assert.equal(await page.getByRole('option', { selected: true }).getAttribute('lang'), 'ar');
 });
+
+test('stress tester uses local time units and names the breach provider in every language', async t => {
+  const page = await openPage(t, '/stresstest/');
+  for (const lang of ['', 'ar', 'de', 'es', 'fr', 'hi', 'id', 'ja', 'pt', 'ru', 'zh-cn']) {
+    if (lang) await page.goto('https://test.invalid/' + lang + '/stresstest/');
+    assert.match(await page.locator('#breachHelp').textContent(), /Have I Been Pwned/);
+    assert.match(await page.locator('.stress-privacy p').textContent(), /Have I Been Pwned/);
+    const result = await page.evaluate(() => {
+      renderResults(2 * 86400, false, 0);
+      const time = document.getElementById('time-display').textContent;
+      renderResults(0, true, 42);
+      return { time, breach: document.getElementById('breach-text').textContent };
+    });
+    if (lang === 'ar') assert.equal(result.time, 'يومان');
+    if (lang === 'ru') assert.equal(result.time, '2 дня');
+    assert.notEqual(result.time, '2 d');
+    assert(result.breach.includes((42).toLocaleString(await page.locator('html').getAttribute('lang'))));
+    assert.doesNotMatch(result.breach, /Found in .* breaches/);
+  }
+});
+
+test('a revealed Latin password reads left to right on the Arabic stress tester', async t => {
+  const page = await openPage(t, '/ar/stresstest/');
+  const input = page.locator('#password');
+  await input.fill('BonnyAlpaca45!');
+  await page.locator('#visBtn').click();
+  assert.equal(await input.evaluate(el => getComputedStyle(el).direction), 'ltr');
+  assert.equal(await input.inputValue(), 'BonnyAlpaca45!');
+  await input.fill('مثال45!');
+  assert.equal(await input.evaluate(el => getComputedStyle(el).direction), 'rtl');
+});

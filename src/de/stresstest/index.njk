@@ -1,6 +1,6 @@
 ---
 layout: base.njk
-title: Stresstester - TofuPass
+title: Passwort testen - TofuPass
 pageKey: stresstest
 extraCss:
 - /assets/css/stresstest.css
@@ -19,7 +19,7 @@ lang: de
       <!-- Header -->
       <div class="stress-intro">
         <img width="128" height="128" src="/alert.webp" class="mascot-glow" alt="" />
-        <h1 class="text-4xl sm:text-5xl font-black mb-4 text-primary"><span class="gradient-text">Stress</span> Prüfer</h1>
+        <h1 class="text-4xl sm:text-5xl font-black mb-4 text-primary"><span class="gradient-text">Passwort</span> testen</h1>
         <p class="text-secondary text-base max-w-sm mx-auto">Wie lange dauert es einen Computer, um Ihr Passwort zu knacken? Und ist es schon passiert?</p>
       </div>
 
@@ -98,9 +98,9 @@ lang: de
           <div class="flex items-start gap-3">
             <div class="text-2xl">🚨</div>
             <div>
-              <div class="font-bold text-berry text-sm mb-1">Gefunden in Data Breaches</div>
+              <div class="font-bold text-berry text-sm mb-1">Passwort in Datenlecks gefunden</div>
               <p id="breach-text" class="text-primary text-sm leading-relaxed"></p>
-              <p class="text-secondary text-xs mt-2">Stoppen Sie sofort mit diesem Passwort. Generieren Sie eine neue oben.</p>
+              <p class="text-secondary text-xs mt-2">Ändern Sie das Passwort überall, wo Sie es verwendet haben. Wählen Sie für jedes Konto ein eigenes Passwort.</p>
             </div>
           </div>
         </div>
@@ -114,13 +114,13 @@ lang: de
             <div class="tooltip-wrap">
               <button type="button" class="tooltip-toggle tooltip-key" aria-expanded="false" aria-controls="breachHelp" aria-label="Erklärung zur Leak-Prüfung öffnen"><span class="inline-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6q0 5 8 9 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></span></button>
               <div id="breachHelp" class="tooltip-content" hidden>
-                <strong class="text-primary">k-Anonymität</strong>: Nur die ersten 5 Zeichen der SHA-1 Hash Ihres Passworts werden an Have I Been Pwned gesendet. Die volle Hash und Ihr tatsächliches Passwort verlassen nie Ihr Gerät. Die API gibt alle Hashes mit diesem Präfix zurück, und das Matching erfolgt lokal.
+                Beim Verfahren der k-Anonymität liefert Have I Been Pwned Hashwerte mit demselben Anfang zurück. Ihr Browser vergleicht sie auf Ihrem Gerät.
               </div>
             </div>
           </div>
           <div>
-            <div class="font-semibold text-primary text-sm mb-1">Datenschutzschonende Breach-Prüfung</div>
-            <p class="text-secondary text-xs leading-relaxed">Verwendung von Breach-Erkennungen <strong class="text-primary">k-Anonymität</strong> via Have I Been Pwned. Ihr tatsächliches Passwort wird nie übertragen. Nur ein 5-Charakter Hash-Präfix wird gesendet. Hover das Schlüsselsymbol, um mehr zu erfahren.</p>
+            <div class="font-semibold text-primary text-sm mb-1">Datenschutz beim Abgleich</div>
+            <p class="text-secondary text-xs leading-relaxed">Ihr Browser sendet nur die ersten 5 Zeichen des SHA-1-Hashwerts an Have I Been Pwned. Das Passwort und der vollständige Hashwert bleiben auf Ihrem Gerät.</p>
           </div>
         </div>
       </div>
@@ -134,11 +134,11 @@ lang: de
         </div>
         <div class="stat-box">
           <div class="text-lg font-black text-primary" id="stat-pool">0</div>
-          <div class="text-xs text-secondary mt-1">Größe des Pools</div>
+          <div class="text-xs text-secondary mt-1">Mögliche Zeichen</div>
         </div>
         <div class="stat-box">
           <div class="text-lg font-black text-primary" id="stat-entropy">0</div>
-          <div class="text-xs text-secondary mt-1">Bits der Entropie</div>
+          <div class="text-xs text-secondary mt-1">Entropie in Bit</div>
         </div>
       </div>
 

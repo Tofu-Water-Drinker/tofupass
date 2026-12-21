@@ -31,6 +31,9 @@ main {
   color: var(--text-secondary);
   text-wrap: balance;
 }
+:lang(ja):is(.privacy-note, #instructions) {
+  word-break: auto-phrase;
+}
 .privacy-note svg {
   vertical-align: -0.18em;
   margin-inline-end: 7px;
@@ -137,6 +140,11 @@ main {
   align-content: center;
   min-height: 246px;
 }
+.choices,
+.actions {
+  width: 100%;
+  max-width: 570px;
+}
 /* The track and thumb share the same proportions at every size. */
 .choices {
   --slot: 30%;
@@ -146,8 +154,6 @@ main {
   border-radius: 999px;
   background: var(--tint);
   border: 5px solid var(--tint);
-  width: 100%;
-  max-width: 570px;
 }
 .choices:before {
   content: '';
@@ -273,12 +279,10 @@ output::highlight(spoken) {
   display: flex;
   gap: 14px;
   justify-content: center;
-  width: 100%;
 }
 .action {
   background: var(--tint);
   font-size: clamp(16px, 1.35vw, 20px);
-  max-width: 260px;
   min-height: 60px;
   border-radius: 100px;
   flex: 1 1 0;

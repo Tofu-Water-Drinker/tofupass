@@ -1,8 +1,7 @@
 ---
 layout: base.njk
-title: API Reference - TofuPass
-description: Generate TofuPass passwords and passphrases from a small, open source
-  API with language discovery, plain-text responses, and privacy-preserving rate limits.
+title: مرجع واجهة البرمجة - TofuPass
+description: أنشئ كلمات وعبارات مرور باستخدام واجهة TofuPass المفتوحة المصدر، مع دعم استكشاف اللغات والردود النصية وحدود الطلبات التي تراعي الخصوصية.
 pageKey: api
 extraCss:
 - /assets/css/api.css
@@ -20,9 +19,9 @@ lang: ar
       <!-- Header -->
       <div class="api-hero mb-10">
         <div>
-          <div class="api-kicker">جيل كلمة السر المفتوحة</div>
-          <h1 class="text-4xl sm:text-5xl font-black mb-4 text-primary">API <span class="gradient-text">المرجع</span></h1>
-          <p class="text-secondary text-base max-w-2xl leading-relaxed">وصول برمجي إلى توليد كلمات المرور وعبارات المرور في TofuPass. تقوم API بالتوليد على الخادم وتعيد نصا عاديا. لا حاجة إلى حساب أو مفتاح API، مع اكتشاف للغات وحدود معدل تراعي الخصوصية.</p>
+          <div class="api-kicker">واجهة مفتوحة المصدر لتوليد كلمات المرور</div>
+          <h1 class="text-4xl sm:text-5xl font-black mb-4 text-primary">مرجع <span class="gradient-text">واجهة البرمجة</span></h1>
+          <p class="text-secondary text-base max-w-2xl leading-relaxed">تولّد واجهة TofuPass كلمات المرور وعبارات المرور على الخادم وتعيدها كنص عادي. يمكنك استخدامها من دون حساب أو مفتاح API، والاستعلام عن اللغات المتاحة. تراعي حدود الطلبات خصوصيتك.</p>
         </div>
         <div class="api-hero-actions">
           <a href="/assets/docs/tofupass-api-guide.pdf" class="api-action-link" target="_blank" rel="noopener noreferrer">
@@ -77,15 +76,15 @@ curl <span class="tok-url">https://tofupass.com/api/languages</span></pre>
         <div class="flex flex-col sm:flex-row sm:items-start gap-4">
           <div class="flex-1">
             <div class="text-secondary text-xs font-bold tracking-widest uppercase mb-3">الدعم اللغوي</div>
-            <p class="text-secondary text-sm leading-relaxed mb-4">(ب) قصور ناتج مؤشر الأداء التطبيقي إلى الإنكليزية. يضاف الخيار الاختياري <code class="text-primary mono">lang</code> الاستفسار عن البارامترات لتوليد كلمات السر أو بطاقات المرور من قائمة كلمات أخرى مدعومة باللغات.</p>
-            <p class="text-secondary text-sm leading-relaxed">الرموز الداعمة: <code class="mono">en</code>, <code class="mono">es</code>, <code class="mono">pt</code>, <code class="mono">fr</code>, <code class="mono">de</code>, <code class="mono">ja</code>, <code class="mono">zh-cn</code>, <code class="mono">ar</code>, <code class="mono">id</code>, <code class="mono">hi</code>و <code class="mono">ru</code>إذا <code class="mono">lang</code> مفقودة، فارغة، أو غير مدعومة، تستخدم الوكالة الإنكليزية.</p>
+            <p class="text-secondary text-sm leading-relaxed mb-4">تستخدم واجهة البرمجة قائمة الكلمات الإنجليزية افتراضيًا. لاختيار لغة أخرى عند توليد كلمة مرور أو عبارة مرور، أضف المعامل الاختياري <code class="text-primary mono">lang</code> إلى الطلب.</p>
+            <p class="text-secondary text-sm leading-relaxed">الرموز المتاحة هي <bdi dir="ltr"><code class="mono">en</code>, <code class="mono">es</code>, <code class="mono">pt</code>, <code class="mono">fr</code>, <code class="mono">de</code>, <code class="mono">ja</code>, <code class="mono">zh-cn</code>, <code class="mono">ar</code>, <code class="mono">id</code>, <code class="mono">hi</code>, <code class="mono">ru</code></bdi>. إذا غاب المعامل <code class="mono">lang</code> أو كانت قيمته فارغة أو غير مدعومة، تُستخدم الإنجليزية.</p>
           </div>
           <div class="api-mini-code">
             <pre><span class="tok-comment"># كلمة مرور بالإسبانية</span>
 curl <span class="tok-url">https://tofupass.com/api/password?lang=es</span>
 
 <span class="tok-comment"># عبارة مرور باليابانية</span>
-curl <span class="tok-url">https://tofupass.com/api/passphrase?count=4&amp;lang=ja</span></pre>
+curl "<span class="tok-url">https://tofupass.com/api/passphrase?count=4&amp;lang=ja</span>"</pre>
           </div>
         </div>
       </section>
@@ -203,7 +202,7 @@ curl <span class="tok-url">https://tofupass.com/api/password</span>
 curl <span class="tok-url">https://tofupass.com/api/passphrase</span>
 
 <span class="tok-comment"># تحديد عدد الكلمات واللغة</span>
-curl <span class="tok-url">https://tofupass.com/api/passphrase?count=6&amp;lang=fr</span>
+curl "<span class="tok-url">https://tofupass.com/api/passphrase?count=6&amp;lang=fr</span>"
 
 <span class="tok-comment"># باستخدام fetch في JavaScript</span>
 <span class="tok-key">const</span> res = <span class="tok-key">await</span> fetch(<span class="tok-str">'https://tofupass.com/api/passphrase?count=4'</span>);

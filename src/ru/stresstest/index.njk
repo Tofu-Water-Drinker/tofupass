@@ -1,6 +1,6 @@
 ---
 layout: base.njk
-title: Тестер стресса - TofuPass
+title: Проверка пароля - TofuPass
 pageKey: stresstest
 extraCss:
 - /assets/css/stresstest.css
@@ -19,7 +19,7 @@ lang: ru
       <!-- Header -->
       <div class="stress-intro">
         <img width="128" height="128" src="/alert.webp" class="mascot-glow" alt="" />
-        <h1 class="text-4xl sm:text-5xl font-black mb-4 text-primary"><span class="gradient-text">Стресс</span> экзаменатор</h1>
+        <h1 class="text-4xl sm:text-5xl font-black mb-4 text-primary">Проверка <span class="gradient-text">пароля</span></h1>
         <p class="text-secondary text-base max-w-sm mx-auto">Сколько времени потребуется компьютеру, чтобы взломать пароль? И она уже просочилась?</p>
       </div>
 
@@ -98,9 +98,9 @@ lang: ru
           <div class="flex items-start gap-3">
             <div class="text-2xl">🚨</div>
             <div>
-              <div class="font-bold text-berry text-sm mb-1">Найдено в нарушениях данных</div>
+              <div class="font-bold text-berry text-sm mb-1">Пароль найден в утечках</div>
               <p id="breach-text" class="text-primary text-sm leading-relaxed"></p>
-              <p class="text-secondary text-xs mt-2">Немедленно прекратите использовать этот пароль. Создайте новый выше.</p>
+              <p class="text-secondary text-xs mt-2">Смените пароль во всех аккаунтах, где он использовался. Выберите отдельный пароль для каждого аккаунта.</p>
             </div>
           </div>
         </div>
@@ -114,13 +114,13 @@ lang: ru
             <div class="tooltip-wrap">
               <button type="button" class="tooltip-toggle tooltip-key" aria-expanded="false" aria-controls="breachHelp" aria-label="Открыть объяснение проверки утечек"><span class="inline-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6q0 5 8 9 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></span></button>
               <div id="breachHelp" class="tooltip-content" hidden>
-                <strong class="text-primary">k-анонимность</strong>Только первые 5 символов хэша SHA-1 вашего пароля отправляются на Have I Been Pwned. Полный хэш и фактический пароль никогда не покидают устройство. API возвращает все хэши с этим префиксом, и сопоставление выполняется локально.
+                При проверке методом k-анонимности Have I Been Pwned возвращает хеши с таким же началом. Браузер сравнивает их на вашем устройстве.
               </div>
             </div>
           </div>
           <div>
-            <div class="font-semibold text-primary text-sm mb-1">Проверка утечек с сохранением приватности</div>
-            <p class="text-secondary text-xs leading-relaxed">Использование обнаружения нарушений <strong class="text-primary">k-анонимность</strong> Скачать Have I Been Pwned Ваш фактический пароль никогда не передается. Отправляется только хеш-приставка из 5 символов. Нажмите на ключевую иконку, чтобы узнать больше.</p>
+            <div class="font-semibold text-primary text-sm mb-1">Конфиденциальная проверка утечек</div>
+            <p class="text-secondary text-xs leading-relaxed">Браузер отправляет в Have I Been Pwned только первые 5 символов хеша SHA-1. Пароль и полный хеш остаются на вашем устройстве.</p>
           </div>
         </div>
       </div>
@@ -130,15 +130,15 @@ lang: ru
       <div class="stress-stats">
         <div class="stat-box">
           <div class="text-lg font-black text-primary" id="stat-length">0</div>
-          <div class="text-xs text-secondary mt-1">Персонажи</div>
+          <div class="text-xs text-secondary mt-1">Символы</div>
         </div>
         <div class="stat-box">
           <div class="text-lg font-black text-primary" id="stat-pool">0</div>
-          <div class="text-xs text-secondary mt-1">Размер бассейна</div>
+          <div class="text-xs text-secondary mt-1">Набор символов</div>
         </div>
         <div class="stat-box">
           <div class="text-lg font-black text-primary" id="stat-entropy">0</div>
-          <div class="text-xs text-secondary mt-1">Биты энтропии</div>
+          <div class="text-xs text-secondary mt-1">Энтропия в битах</div>
         </div>
       </div>
 

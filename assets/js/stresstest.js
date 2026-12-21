@@ -10,12 +10,6 @@ const stressLocale = window.tofupassStressLocale || {};
       instantCompromised: 'Instant (Compromised)',
       compromised: 'Compromised',
       instantaneous: 'Instantaneous',
-      seconds: 'Seconds',
-      minutes: 'Minutes',
-      hours: 'Hours',
-      days: 'Days',
-      years: 'Years',
-      millionYears: 'Million Years',
       eons: 'Eons',
       veryWeak: 'Very Weak',
       weak: 'Weak',
@@ -138,9 +132,26 @@ const pwdInput = document.getElementById('password');
       } catch(e) { return 0; }
     }
 
+    const pageLanguage = document.documentElement.lang || 'en';
+
+    function formatDuration(seconds) {
+      if (seconds < 1) return stressText.instantaneous;
+      if (seconds >= 1e15) return stressText.eons;
+
+      const duration = (value, unit) => new Intl.NumberFormat(pageLanguage, {
+        style: 'unit', unit, unitDisplay: 'long', maximumSignificantDigits: 5,
+      }).format(Math.floor(value));
+
+      if (seconds < 60) return duration(seconds, 'second');
+      if (seconds < 3600) return duration(seconds / 60, 'minute');
+      if (seconds < 86400) return duration(seconds / 3600, 'hour');
+      if (seconds < 31536000) return duration(seconds / 86400, 'day');
+      return duration(seconds / 31536000, 'year');
+    }
+
     function renderResults(seconds, isBreached, breachCount) {
       if (isBreached) {
-        breachText.innerHTML = stressText.breached.replace('{count}', breachCount.toLocaleString());
+        breachText.innerHTML = stressText.breached.replace('{count}', breachCount.toLocaleString(pageLanguage));
         breachCard.style.display = 'block';
         meterFill.style.width = '100%';
         meterFill.style.background = 'var(--symbol)';
@@ -153,19 +164,10 @@ const pwdInput = document.getElementById('password');
           meterTrack.setAttribute('aria-valuenow', '0');
           meterTrack.setAttribute('aria-valuetext', stressText.compromised);
         }
-        announce(formatText(stressText.breachedSummary, { count: breachCount.toLocaleString() }));
+        announce(formatText(stressText.breachedSummary, { count: breachCount.toLocaleString(pageLanguage) }));
       } else {
         breachCard.style.display = 'none';
-        let timeStr;
-        if (seconds < 1) timeStr = stressText.instantaneous;
-        else if (seconds < 60) timeStr = Math.floor(seconds) + ' ' + stressText.seconds;
-        else if (seconds < 3600) timeStr = Math.floor(seconds/60) + ' ' + stressText.minutes;
-        else if (seconds < 86400) timeStr = Math.floor(seconds/3600) + ' ' + stressText.hours;
-        else if (seconds < 31536000) timeStr = Math.floor(seconds/86400) + ' ' + stressText.days;
-        else if (seconds < 1e12) timeStr = Math.floor(seconds/31536000).toLocaleString() + ' ' + stressText.years;
-        else if (seconds < 1e15) timeStr = (seconds/31536000/1e6).toFixed(1) + ' ' + stressText.millionYears;
-        else timeStr = stressText.eons;
-
+        const timeStr = formatDuration(seconds);
         timeDisplay.textContent = timeStr;
 
         const score = Math.min(100, (Math.log10(seconds+1)/14)*100);

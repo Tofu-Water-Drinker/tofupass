@@ -1,6 +1,6 @@
 ---
 layout: base.njk
-title: ストレステスター - TofuPass
+title: パスワードの強度チェック - TofuPass
 pageKey: stresstest
 extraCss:
 - /assets/css/stresstest.css
@@ -19,7 +19,7 @@ lang: ja
       <!-- Header -->
       <div class="stress-intro">
         <img width="128" height="128" src="/alert.webp" class="mascot-glow" alt="" />
-        <h1 class="text-4xl sm:text-5xl font-black mb-4 text-primary"><span class="gradient-text">ストレス</span> テスター</h1>
+        <h1 class="text-4xl sm:text-5xl font-black mb-4 text-primary"><span class="gradient-text">パスワード</span>の強度チェック</h1>
         <p class="text-secondary text-base max-w-sm mx-auto">コンピュータがパスワードをクラックするのにどれくらいの時間がかかりますか? 既に漏れてしまいましたか?</p>
       </div>
 
@@ -98,9 +98,9 @@ lang: ja
           <div class="flex items-start gap-3">
             <div class="text-2xl">🚨</div>
             <div>
-              <div class="font-bold text-berry text-sm mb-1">Data Breachesで発見された</div>
+              <div class="font-bold text-berry text-sm mb-1">パスワードの漏えいが見つかりました</div>
               <p id="breach-text" class="text-primary text-sm leading-relaxed"></p>
-              <p class="text-secondary text-xs mt-2">すぐにこのパスワードを使用して停止します。 上記の新しいものを生成します。</p>
+              <p class="text-secondary text-xs mt-2">このパスワードを使用しているすべてのアカウントで、別々の新しいパスワードに変更してください。</p>
             </div>
           </div>
         </div>
@@ -114,13 +114,13 @@ lang: ja
             <div class="tooltip-wrap">
               <button type="button" class="tooltip-toggle tooltip-key" aria-expanded="false" aria-controls="breachHelp" aria-label="漏えいチェックの説明を開く"><span class="inline-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6q0 5 8 9 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></span></button>
               <div id="breachHelp" class="tooltip-content" hidden>
-                <strong class="text-primary">k-匿名性</strong>: パスワードの SHA-1 ハッシュの先頭 5 文字のみが、I Been Pwned に送信されます。 フルハッシュと実際のパスワードはデバイスを離れません。 API は、そのプレフィックスですべてのハッシュを返し、マッチングはローカルで行われます。
+                k-匿名性を利用し、Have I Been Pwned から先頭が一致するハッシュ値の一覧を取得します。ブラウザが端末内で照合します。
               </div>
             </div>
           </div>
           <div>
             <div class="font-semibold text-primary text-sm mb-1">プライバシーを守る漏えいチェック</div>
-            <p class="text-secondary text-xs leading-relaxed">漂流の検出の使用 <strong class="text-primary">k-匿名性</strong> 経由して、私はPwned. 実際のパスワードは送信されません。 5文字のハッシュプレフィックスのみが送信されます。 キーアイコンをハバーして、もっと学びましょう。</p>
+            <p class="text-secondary text-xs leading-relaxed">ブラウザは SHA-1 ハッシュ値の先頭 5 文字だけを Have I Been Pwned に送信します。パスワードとハッシュ値の全体は端末内にとどまります。</p>
           </div>
         </div>
       </div>
@@ -130,15 +130,15 @@ lang: ja
       <div class="stress-stats">
         <div class="stat-box">
           <div class="text-lg font-black text-primary" id="stat-length">0</div>
-          <div class="text-xs text-secondary mt-1">キャラクター</div>
+          <div class="text-xs text-secondary mt-1">文字数</div>
         </div>
         <div class="stat-box">
           <div class="text-lg font-black text-primary" id="stat-pool">0</div>
-          <div class="text-xs text-secondary mt-1">プールのサイズ</div>
+          <div class="text-xs text-secondary mt-1">文字の種類数</div>
         </div>
         <div class="stat-box">
           <div class="text-lg font-black text-primary" id="stat-entropy">0</div>
-          <div class="text-xs text-secondary mt-1">Entropyのビット</div>
+          <div class="text-xs text-secondary mt-1">エントロピー（ビット）</div>
         </div>
       </div>
 

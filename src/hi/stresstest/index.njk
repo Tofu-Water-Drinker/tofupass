@@ -1,6 +1,6 @@
 ---
 layout: base.njk
-title: तनाव परीक्षक - TofuPass
+title: पासवर्ड की जाँच - TofuPass
 pageKey: stresstest
 extraCss:
 - /assets/css/stresstest.css
@@ -19,7 +19,7 @@ lang: hi
       <!-- Header -->
       <div class="stress-intro">
         <img width="128" height="128" src="/alert.webp" class="mascot-glow" alt="" />
-        <h1 class="text-4xl sm:text-5xl font-black mb-4 text-primary"><span class="gradient-text">तनाव</span> परीक्षक</h1>
+        <h1 class="text-4xl sm:text-5xl font-black mb-4 text-primary"><span class="gradient-text">पासवर्ड</span> की जाँच</h1>
         <p class="text-secondary text-base max-w-sm mx-auto">आपके पासवर्ड को क्रैक करने में कितना समय लगता है? क्या यह पहले से ही लीक हो चुका है?</p>
       </div>
 
@@ -98,9 +98,9 @@ lang: hi
           <div class="flex items-start gap-3">
             <div class="text-2xl">🚨</div>
             <div>
-              <div class="font-bold text-berry text-sm mb-1">डेटा ब्रेच में पाया गया</div>
+              <div class="font-bold text-berry text-sm mb-1">पासवर्ड लीक हो चुका है</div>
               <p id="breach-text" class="text-primary text-sm leading-relaxed"></p>
-              <p class="text-secondary text-xs mt-2">तुरंत इस पासवर्ड का उपयोग करना बंद करें। ऊपर एक नया जनरेट करें।</p>
+              <p class="text-secondary text-xs mt-2">यह पासवर्ड जहाँ भी इस्तेमाल किया है, वहाँ इसे बदलें। हर खाते के लिए अलग पासवर्ड चुनें।</p>
             </div>
           </div>
         </div>
@@ -114,13 +114,13 @@ lang: hi
             <div class="tooltip-wrap">
               <button type="button" class="tooltip-toggle tooltip-key" aria-expanded="false" aria-controls="breachHelp" aria-label="ब्रीच जांच की व्याख्या खोलें"><span class="inline-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6q0 5 8 9 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></span></button>
               <div id="breachHelp" class="tooltip-content" hidden>
-                <strong class="text-primary">K-Anonymity</strong>केवल आपके पासवर्ड के पहले 5 अक्षरों को मैं Been Pwned हूँ। पूर्ण हैश और आपका वास्तविक पासवर्ड कभी भी आपके डिवाइस को छोड़ नहीं देता है। एपीआई उस उपसर्ग के साथ सभी हैश लौटाता है और मिलान स्थानीय रूप से किया जाता है।
+                k-anonymity विधि में Have I Been Pwned उसी तरह शुरू होने वाले हैश की सूची लौटाता है। ब्राउज़र आपके डिवाइस पर उनका मिलान करता है।
               </div>
             </div>
           </div>
           <div>
-            <div class="font-semibold text-primary text-sm mb-1">गोपनीयता-संरक्षित ब्रीच जांच</div>
-            <p class="text-secondary text-xs leading-relaxed">ब्रीच डिटेक्शन का उपयोग करता है <strong class="text-primary">K-Anonymity</strong> I Been Pwned. आपका वास्तविक पासवर्ड कभी संचारित नहीं होता है। केवल 5-character hash prefix भेजा जाता है। अधिक जानने के लिए कुंजी आइकन होवर करें।</p>
+            <div class="font-semibold text-primary text-sm mb-1">गोपनीय तरीके से लीक की जाँच</div>
+            <p class="text-secondary text-xs leading-relaxed">ब्राउज़र आपके पासवर्ड के SHA-1 हैश के सिर्फ़ पहले 5 अक्षर Have I Been Pwned को भेजता है। पासवर्ड और पूरा हैश आपके डिवाइस पर ही रहते हैं।</p>
           </div>
         </div>
       </div>
@@ -130,15 +130,15 @@ lang: hi
       <div class="stress-stats">
         <div class="stat-box">
           <div class="text-lg font-black text-primary" id="stat-length">0</div>
-          <div class="text-xs text-secondary mt-1">वर्ण</div>
+          <div class="text-xs text-secondary mt-1">अक्षर</div>
         </div>
         <div class="stat-box">
           <div class="text-lg font-black text-primary" id="stat-pool">0</div>
-          <div class="text-xs text-secondary mt-1">पूल का आकार</div>
+          <div class="text-xs text-secondary mt-1">संभव अक्षर</div>
         </div>
         <div class="stat-box">
           <div class="text-lg font-black text-primary" id="stat-entropy">0</div>
-          <div class="text-xs text-secondary mt-1">Entropy के बिट्स</div>
+          <div class="text-xs text-secondary mt-1">एंट्रॉपी (बिट)</div>
         </div>
       </div>
 

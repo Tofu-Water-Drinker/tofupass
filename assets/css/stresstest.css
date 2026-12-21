@@ -85,6 +85,7 @@
   background: var(--tint);
 }
 #time-display {
+  overflow-wrap: anywhere;
   font-size: clamp(2rem, 3.6vw, 2.8rem);
   font-weight: 950;
   color: var(--accent);
